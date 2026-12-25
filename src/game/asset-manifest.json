@@ -224,22 +224,6 @@
     "bytes": 151834
   },
   {
-    "path": "release/garden-grass.webp",
-    "bytes": 7698
-  },
-  {
-    "path": "release/garden-night.webp",
-    "bytes": 5564
-  },
-  {
-    "path": "release/garden-props.webp",
-    "bytes": 65736
-  },
-  {
-    "path": "release/garden-roof.webp",
-    "bytes": 15580
-  },
-  {
     "path": "release/gatling.webp",
     "bytes": 29894
   },
@@ -302,6 +286,62 @@
   {
     "path": "release/mushroom.webp",
     "bytes": 15388
+  },
+  {
+    "path": "release/orchard-book.webp",
+    "bytes": 8326
+  },
+  {
+    "path": "release/orchard-coin.webp",
+    "bytes": 8500
+  },
+  {
+    "path": "release/orchard-gear.webp",
+    "bytes": 8234
+  },
+  {
+    "path": "release/orchard-gem.webp",
+    "bytes": 6624
+  },
+  {
+    "path": "release/orchard-grass.webp",
+    "bytes": 23450
+  },
+  {
+    "path": "release/orchard-growth.webp",
+    "bytes": 6680
+  },
+  {
+    "path": "release/orchard-heart.webp",
+    "bytes": 6884
+  },
+  {
+    "path": "release/orchard-map.webp",
+    "bytes": 9490
+  },
+  {
+    "path": "release/orchard-night.webp",
+    "bytes": 18090
+  },
+  {
+    "path": "release/orchard-pond.webp",
+    "bytes": 12926
+  },
+  {
+    "path": "release/orchard-pot.webp",
+    "bytes": 8094
+  },
+  {
+    "path": "release/orchard-props.webp",
+    "bytes": 133830
+  },
+  {
+    "path": "release/orchard-roof.webp",
+    "bytes": 15454
+  },
+  {
+    "path": "release/orchard-shield.webp",
+    "bytes": 7390
   },
   {
     "path": "release/paper-v2.webp",

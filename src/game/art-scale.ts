@@ -1,6 +1,6 @@
 // Ground and actors use world units independent of screen density. One adult ≈ 78 visible units.
 // Each texture contains many motifs; these are the spans of the whole image, not a single shingle.
-export const terrainPatch = [[272,272],[224,208],[112,80]] as const;
+export const terrainPatch = [[408,408],[396,396],[224,184]] as const;
 export const heroFrameSize={dave:114,flora:100,rusty:104} as const;
 // A sprite's transparent margins do not count toward its standing height.
 export const enemyArt:Record<string,readonly [height:number,opaqueFraction:number]>={

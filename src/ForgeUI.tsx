@@ -1,5 +1,5 @@
 import {useState, type ComponentType, type ReactNode} from 'react';
-import {ChevronLeftIcon, ChevronRightIcon, DoubleArrowRightIcon, FileTextIcon, GearIcon, MixIcon, LockClosedIcon, QuestionMarkCircledIcon, HeartFilledIcon, LightningBoltIcon, StarFilledIcon, CheckIcon} from '@radix-ui/react-icons';
+import {ChevronLeftIcon, ChevronRightIcon, DoubleArrowRightIcon, FileTextIcon, MixIcon, LockClosedIcon, HeartFilledIcon, LightningBoltIcon, StarFilledIcon, CheckIcon} from '@radix-ui/react-icons';
 import {GameScroll} from './GameScroll';
 import {heroIds, heroes, type HeroId} from './game/catalog';
 import {activePlants, plants} from './game/plants';
@@ -22,8 +22,8 @@ export function Gold({children,onClick,disabled=false}:{children:ReactNode;onCli
 
 export function Wallet({Art,save,className=''}:{Art:GameArt;save:Pick<GardenSave,'coins'|'gems'>;className?:string}){
   return <div className={`forge-wallet ${className}`}>
-    <span aria-label={`金币 ${save.coins}`}><Art id="ground-coin"/>{save.coins.toLocaleString('zh-CN')}</span>
-    <span aria-label={`钻石 ${save.gems}`}><Art id="ground-gem"/>{save.gems.toLocaleString('zh-CN')}</span>
+    <span aria-label={`金币 ${save.coins}`}><Art id="orchard-coin"/>{save.coins.toLocaleString('zh-CN')}</span>
+    <span aria-label={`钻石 ${save.gems}`}><Art id="orchard-gem"/>{save.gems.toLocaleString('zh-CN')}</span>
   </div>;
 }
 
@@ -31,16 +31,16 @@ export const stages = ['阳光后院','月光泳池','屋顶花园'];
 
 export function Camp({Art,save,version,ready,resume,onResume,onMap,onPlants,onGuide,onGrowth,onTutorial,onSettings}:{Art:GameArt;save:GardenSave;version:string;ready:boolean;resume:string|null;onResume:()=>void;onMap:()=>void;onPlants:()=>void;onGuide:()=>void;onGrowth:()=>void;onTutorial:()=>void;onSettings:()=>void}){
   const actions = [
-    {label:'花园图鉴', image:'seed-v2', open:onGuide},
-    {label:'局外成长', image:'ground-gem', open:onGrowth},
-    {label:'解锁植物', image:'pea', open:onPlants},
-    {label:'教程', image:null, open:onTutorial},
+    {label:'花园图鉴', image:'orchard-book', open:onGuide},
+    {label:'局外成长', image:'orchard-growth', open:onGrowth},
+    {label:'解锁植物', image:'orchard-pot', open:onPlants},
+    {label:'教程', image:'orchard-map', open:onTutorial},
   ];
   return <div className="page forge-camp">
-    <div className="camp-top"><Sign>营地</Sign><Wallet Art={Art} save={save}/><button className="camp-settings" aria-label="设置" onClick={onSettings}><GearIcon/></button></div>
+    <div className="camp-top"><Sign>营地</Sign><Wallet Art={Art} save={save}/><button className="camp-settings" aria-label="设置" onClick={onSettings}><Art id="orchard-gear"/></button></div>
     <nav className="camp-rail" aria-label="营地菜单">
       {actions.map(({label,image,open})=><button key={label} aria-label={label} onClick={open}>
-        {image?<Art id={image}/>:<QuestionMarkCircledIcon/>}<span>{label}</span>
+        <Art id={image}/><span>{label}</span>
       </button>)}
     </nav>
     <Art id="forge-dave-standing" className="camp-dave" alt="戴夫手持园艺铲站在温室中"/>
@@ -100,7 +100,7 @@ export function HeroSelect({Art,hero,select,back,next}:{Art:GameArt;hero:HeroId;
       <div className="forge-hero-list">
         {heroIds.map(id=>{
           const data=heroes[id];
-          return <button className="forge-hero-card" aria-pressed={hero===id} key={id} aria-label={data.name+"，"+data.description} title={data.description} onClick={()=>select(id)}>
+          return <button className="forge-hero-card" data-hero={id} aria-pressed={hero===id} key={id} aria-label={data.name+"，"+data.description} title={data.description} onClick={()=>select(id)}>
             <span className="forge-hero-portrait"><Art id={"portrait-"+id}/><b>{data.name}</b></span>
             <span className="forge-hero-copy">{heroStats[id].map((line,index)=>{const Icon=statIcons[index];return <span key={line}><Icon/>{line}</span>})}</span>
             {hero===id&&<CheckIcon className="forge-hero-selected"/>}

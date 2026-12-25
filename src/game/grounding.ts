@@ -1,4 +1,4 @@
-import metadata from './prop-metadata.json' with {type:'json'};
+import metadata from './orchard-anchors.json' with {type:'json'};
 import type {Prop} from './scenery';
 /** The opaque base, not the texture center, is the shared world-space sort point. */
 export function propPlacement(p:Prop){const m=metadata[p.index];return {left:p.x-p.size/2,top:p.y-p.size*m.anchor,size:p.size,footY:p.y,shadowWidth:p.size*m.width*.44};}

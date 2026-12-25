@@ -6,10 +6,11 @@ import {awakeningText} from './game/awakening';
 import {useEffect,useRef,useState,type CSSProperties,type PointerEvent} from 'react';
 import {SimulationClock,parsePreferences,encodeCheckpoint,decodeCheckpoint,CHECKPOINT_KEY,PREFERENCES_KEY} from './game/runtime';
 import {versionLabel} from './game/version';
-import {createRun,step,select,replacePassive,reroll,names,descriptions,clock,cooldownState,resizeArena,type Run} from './game/simulation';
+import {createRun,step,select,replacePassive,reroll,hasAlternatives,names,descriptions,clock,cooldownState,resizeArena,type Run} from './game/simulation';
 import './prototype.css';
 import './forge.css';
 import './forge-precision.css';
+import './forge-art.css';
 import {DoubleArrowRightIcon, MixerHorizontalIcon, PlayIcon, ReloadIcon, SpeakerLoudIcon} from '@radix-ui/react-icons';
 import {Camp, ExpeditionMap, Gold, HeroSelect, PlantLoadout, Sign, Tutorial, stages} from './ForgeUI';
 import {renderBattle} from './game/renderer';
@@ -46,22 +47,29 @@ export default function Prototype(){
  const benchmarking=useRef(false);
  const touchRef=useRef<TouchStick|null>(null);
  const run=useRef<Run>(createRun()),canvas=useRef<HTMLCanvasElement>(null),images=useRef<Record<string,HTMLImageElement>>({}),input=useRef({x:0,y:0}),keys=useRef(new Set<string>()),settled=useRef(false),audio=useRef(new GameAudio()),lastEvent=useRef(0),ending=useRef(0);const s=run.current;const saveRef=useRef(save);void revision;
+ const canRefresh=s.status==='upgrade'&&hasAlternatives(s);
  useEffect(()=>{if(!import.meta.env.DEV)return;const api={benchmark:async(name:'normal'|'ceiling'|'extreme')=>{benchmarking.current=true;const {benchmark}=await import('./qa/stress');return benchmark(canvas.current!,images.current,name,state=>{run.current=state;render(n=>n+1)})},stopBenchmark:()=>{benchmarking.current=false},timing:()=>({...runtimeMetrics.current}),audio:()=>audio.current.diagnostics(),captureAudio:()=>audio.current.capture(),snapshot:()=>structuredClone(run.current),fixture:(patch:Partial<Run>)=>{Object.assign(run.current,patch);render(n=>n+1)}};Object.assign(window,{__gardenQA:api});return()=>{delete (window as unknown as Record<string,unknown>).__gardenQA}},[]);
  function persist(next:typeof save){const active=['battle','build','abandon'].includes(page)?run.current:readCheckpoint();saveRef.current=next;setSave(next);try{localStorage.setItem('garden-transaction-v1',JSON.stringify({save:next,checkpoint:active&&['playing','paused','upgrade'].includes(active.status)?encodeCheckpoint(active):null}));localStorage.setItem('garden-save-v2',JSON.stringify(next));}catch{setStorageError(true);}}
  function checkpoint(){const state=run.current;if(!['playing','paused','upgrade'].includes(state.status))return;try{localStorage.setItem('garden-transaction-v1',JSON.stringify({save:saveRef.current,checkpoint:encodeCheckpoint(state)}));checkpointAt.current=state.time;}catch{setStorageError(true)}}
  function continueRun(){if(!resume||saveRef.current.settled.includes(resume.runId))return;reset();run.current=resume;audio.current.syncHit(resume.hitAt);const bank=saveRef.current.bank;if(bank.id===resume.runId){resume.coins=Math.max(resume.coins,bank.coins);resume.gems=Math.max(resume.gems,bank.gems)}setStarter(resume.starter);setHero(resume.hero);setStage(resume.stage);settled.current=false;lastEvent.current=resume.eventId;ending.current=0;void audio.current.unlock(base).catch(()=>setAudioError(true));setPage('battle')}
  function start(){reset();keys.current.clear();run.current=createRun(starter,stage,Date.now()>>>0,hero,{unlockedPlants:[...saveRef.current.plants.filter(id=>!activePlants.includes(id)),...pool.filter(id=>id!==starter).slice(0,7),starter],upgrades:saveRef.current.upgrades,runId:crypto.randomUUID()});settled.current=false;lastEvent.current=0;ending.current=0;void audio.current.unlock(base).then(()=>audio.current.setMusic(true)).catch(()=>setAudioError(true));input.current={x:0,y:0};checkpoint();setPage('battle');}
- function pause(){if(page!=='battle')return;reset();if(run.current.status==='playing'){run.current.status='paused';input.current={x:0,y:0};keys.current.clear();checkpoint();render(n=>n+1);}}
+ function pause(){if(page!=='battle')return;reset();if(run.current.status==='playing'&&!run.current.evolutionNotice){run.current.status='paused';input.current={x:0,y:0};keys.current.clear();checkpoint();render(n=>n+1);}}
  useEffect(()=>{audio.current.enabled=sound;audio.current.musicEnabled=music&&!originalMusic;audio.current.effectsVolume=preferences.effectsVolume;audio.current.warningVolume=preferences.warningVolume;audio.current.musicVolume=preferences.musicVolume;audio.current.setMusic(page==='lobby'||(page==='battle'&&run.current.status==='playing'&&!run.current.evolutionNotice),page==='lobby'?'camp':run.current.enemies.some(e=>e.boss)?'boss':run.current.enemies.some(e=>e.elite)?'elite':'garden');},[sound,music,page,revision,originalMusic,preferences]);
  useEffect(()=>()=>audio.current.dispose(),[]);
  useEffect(()=>{let active=true;setAssetError(false);let imageDone=0,audioDone=0;const update=(label:string)=>{if(active)setLoading({done:imageDone+audioDone,total:imageCount+audioBytes,label});};Promise.all([preloadImages(base,p=>{imageDone=p.done;update(p.label)}).then(result=>{images.current=result}),audio.current.preload(base,(done)=>{audioDone=done;update('加载音乐与战斗音效')}).catch(()=>{audioDone=audioBytes;if(active)setAudioError(true);update('音效暂不可用，可静音开始')})]).then(()=>{if(active)setReady(true)}).catch(()=>{if(active)setAssetError(true)});return()=>{active=false}},[loadAttempt]);
- useEffect(()=>{const down=(e:KeyboardEvent)=>{if(page!=='battle')return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d','W','A','S','D'].includes(e.key)){e.preventDefault();keys.current.add(e.key.toLowerCase())}if(e.key==='Escape')pause()};const up=(e:KeyboardEvent)=>keys.current.delete(e.key.toLowerCase());const blur=()=>{keys.current.clear();input.current={x:0,y:0};pause()};const hidden=()=>{if(document.hidden)blur()};window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',blur);document.addEventListener('visibilitychange',hidden);return()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('blur',blur);document.removeEventListener('visibilitychange',hidden)}},[page]);
+ useEffect(()=>{const down=(e:KeyboardEvent)=>{if(page!=='battle'||run.current.status!=='playing'||run.current.evolutionNotice)return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d','W','A','S','D'].includes(e.key)){e.preventDefault();keys.current.add(e.key.toLowerCase())}if(e.key==='Escape')pause()};const up=(e:KeyboardEvent)=>keys.current.delete(e.key.toLowerCase());const blur=()=>{keys.current.clear();input.current={x:0,y:0};pause()};const hidden=()=>{if(document.hidden)blur()};window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',blur);document.addEventListener('visibilitychange',hidden);return()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('blur',blur);document.removeEventListener('visibilitychange',hidden)}},[page]);
  useEffect(()=>{if(page!=='battle'||!ready)return;let raf=0,last=0,ui=0;const timer=new SimulationClock();let previous={x:run.current.x,y:run.current.y,cameraX:run.current.cameraX,cameraY:run.current.cameraY};
  const paint=()=>{const ctx=canvas.current?.getContext('2d'),state=run.current;const view=state.status==='playing'&&!state.evolutionNotice?{...state,x:previous.x+(state.x-previous.x)*timer.alpha,y:previous.y+(state.y-previous.y)*timer.alpha,cameraX:previous.cameraX+(state.cameraX-previous.cameraX)*timer.alpha,cameraY:previous.cameraY+(state.cameraY-previous.cameraY)*timer.alpha}:state;if(ctx)renderBattle(ctx,view,images.current,ending.current,reduced)};
- if(!benchmarking.current&&(run.current.status==='paused'||run.current.status==='upgrade'||run.current.evolutionNotice)){paint();checkpoint();return;}
+ if(!benchmarking.current&&(run.current.status==='paused'||run.current.status==='upgrade'||run.current.evolutionNotice)){keys.current.clear();reset();paint();checkpoint();return;}
  const draw=(now:number)=>{if(benchmarking.current){last=now;raf=requestAnimationFrame(draw);return;}const state=run.current,dt=last?Math.max(0,(now-last)/1000):0;last=now;const k=keys.current;
  const steps=timer.advance(dt,h=>{previous={x:state.x,y:state.y,cameraX:state.cameraX,cameraY:state.cameraY};step(state,h,{x:input.current.x+(k.has('d')||k.has('arrowright')?1:0)-(k.has('a')||k.has('arrowleft')?1:0),y:input.current.y+(k.has('s')||k.has('arrowdown')?1:0)-(k.has('w')||k.has('arrowup')?1:0)});return state.status==='playing'&&!state.evolutionNotice});if(import.meta.env.DEV){runtimeMetrics.current.frames++;runtimeMetrics.current.steps+=steps;runtimeMetrics.current.overloadSeconds+=timer.overloadSeconds;timer.overloadSeconds=0;}
- audio.current.playerHurt(state.hitAt);const events=state.events.filter(e=>e.id>lastEvent.current);audio.current.events(events);if(events.length)lastEvent.current=events.at(-1)!.id;if(state.moving&&state.status==='playing'&&!state.evolutionNotice)audio.current.play('step',.06);
+ audio.current.playerHurt(state.hitAt);
+ if(state.eventId>lastEvent.current){
+  let first=state.events.length;
+  while(first>0&&state.events[first-1].id>lastEvent.current)first--;
+  audio.current.events(state.events.slice(first));lastEvent.current=state.eventId;
+ }
+ if(state.moving&&state.status==='playing'&&!state.evolutionNotice)audio.current.play('step',.06);
  const bank=saveRef.current.bank;if((state.coins||state.gems)&&(bank.id!==state.runId||bank.coins!==state.coins||bank.gems!==state.gems))persist(bankLoot(saveRef.current,state));
  if(state.time-checkpointAt.current>=2)checkpoint();const terminal=['won','lost'].includes(state.status);if(terminal)ending.current+=Math.min(dt,.1);paint();
  if(terminal&&ending.current>.95){if(!settled.current){settled.current=true;persist(settleRun(saveRef.current,state));}try{localStorage.removeItem(CHECKPOINT_KEY)}catch{}setResume(null);reset();setPage('result');return;}
@@ -123,20 +131,22 @@ export default function Prototype(){
  {page==='heroes'&&<HeroSelect Art={Art} hero={hero} select={setHero} back={()=>setPage('map')} next={()=>setPage('prepare')}/>}
  {page==='prepare'&&<PlantLoadout Art={Art} starter={starter} pool={pool} save={save} select={selectPlant} toggle={togglePool} back={()=>setPage('heroes')} next={start}/>}
  {page==='settings'&&<div className="page forge-settings-page"><Sign back={()=>setPage('lobby')}>设置</Sign><GameScroll>{settings}</GameScroll></div>}
- {page==='battle'&&<div className={`arena live-arena hud-a ${Object.keys(s.plants).length<=6?'compact-dock':''} ${reduced?'reduced-motion':''}`} onPointerDown={drag} onPointerMove={drag} onPointerUp={reset} onPointerCancel={reset} onLostPointerCapture={reset}><canvas data-moving={s.moving} data-events={s.eventId} ref={canvas} width={390} height={680} aria-label="实时花园战场"/><BattleHud run={s} reduced={reduced} onPause={pause}/>{touch&&<div className="joystick floating-stick" aria-hidden="true" style={{left:touch.originX-34,top:touch.originY-34}}><span style={{transform:`translate(${touch.x*22}px,${touch.y*22}px)`}}/></div>}{tutorialText(s)&&!touch&&<div className="touch-hint">{tutorialText(s)}</div>}<div className="weapon-dock minimal-dock">{Object.entries(s.plants).filter(([id])=>plants[id].interval>0).map(([id,level])=>{const cd=cooldownState(s,id);return <button key={id} className="plant-card" aria-label={`${names[id]}，等级 ${level}，${level>=5?'已质变，':''}冷却 ${cd.remaining.toFixed(1)} 秒，查看本局花园`} onClick={()=>{pause();setPage('build')}}><Art id={id}/>{level>=5&&<i className="awakening-dot" aria-hidden="true"/>}<b className="dock-level">Lv.{level}</b><span className="cooldown-track" role="progressbar" aria-label={`${names[id]}充能`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(cd.progress*100)}><i style={{width:`${cd.progress*100}%`}}/></span></button>})}</div>
+ {page==='battle'&&<div className={`arena live-arena hud-a ${Object.keys(s.plants).length<=6?'compact-dock':''} ${reduced?'reduced-motion':''}`} onPointerDown={drag} onPointerMove={drag} onPointerUp={reset} onPointerCancel={reset} onLostPointerCapture={reset}><canvas data-moving={s.moving} data-events={s.eventId} ref={canvas} width={390} height={680} aria-label="实时花园战场"/><BattleHud Art={Art} run={s} reduced={reduced} onPause={pause}/>{touch&&<div className="joystick floating-stick" aria-hidden="true" style={{left:touch.originX-34,top:touch.originY-34}}><span style={{transform:`translate(${touch.x*22}px,${touch.y*22}px)`}}/></div>}{tutorialText(s)&&!touch&&<div className="touch-hint">{tutorialText(s)}</div>}<div className="weapon-dock minimal-dock">{Object.entries(s.plants).filter(([id])=>plants[id].interval>0).map(([id,level])=>{const cd=cooldownState(s,id);return <button key={id} className="plant-card" data-awake={level>=5} aria-label={`${names[id]}，等级 ${level}，${level>=5?'已质变，':''}冷却 ${cd.remaining.toFixed(1)} 秒，查看本局花园`} onClick={()=>{pause();setPage('build')}}><Art id={id}/>{level>=5&&<i className="awakening-dot" aria-hidden="true"/>}<b className="dock-level">Lv.{level}</b><span className="cooldown-track" role="progressbar" aria-label={`${names[id]}充能`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(cd.progress*100)}><i style={{width:`${cd.progress*100}%`}}/></span></button>})}</div>
 
  {s.status==='upgrade'&&<div className="modal-shade upgrade-shade"><section className="upgrade-content" role="dialog" aria-modal="true" aria-label="选择升级"><Sign>选择升级</Sign>
   <div className="upgrade-list">{s.choices.map(id=>{
-    const level=s.plants[id]||0, {summary,detail}=upgradePreview(s,id);
-    return <button className="upgrade-choice" key={id} aria-label={names[id]+`，${level}级升至${level+1}级，`+detail} title={detail} onClick={()=>{select(s,id);reset();render(n=>n+1)}}>
-      <span className="upgrade-art"><Art id={id}/></span><span className="upgrade-copy"><strong>{names[id]} <em>Lv.{level} → {level+1}</em></strong><span>{summary}</span></span>
-    </button>})}</div>{!s.plants.bag&&s.replacements>0&&Object.keys(s.plants).filter(id=>!plants[id].interval).length>=3&&<details className="replacement"><summary>被动槽已满 · 替换一件为弹药袋</summary>{Object.keys(s.plants).filter(id=>!plants[id].interval).map(id=><button key={id} onClick={()=>{replacePassive(s,id);render(n=>n+1)}}>替换 {names[id]}</button>)}</details>}<Gold disabled={!s.rerolls} onClick={()=>{reroll(s);render(n=>n+1)}}><ReloadIcon/>换一批 · {s.rerolls}</Gold></section></div>}
+    const level=s.plants[id]||0, {summary,secondary,badge,detail}=upgradePreview(s,id);
+    return <button className="upgrade-choice" data-evolution={badge==='立即进化'} key={id} aria-label={names[id]+`，${level}级升至${level+1}级，`+detail} title={detail} onClick={()=>{if(select(s,id)){checkpoint();reset();render(n=>n+1)}}}>
+      <span className="upgrade-art"><Art id={id}/>{badge&&<b>{badge}</b>}</span><span className="upgrade-copy"><strong>{names[id]} <em>Lv.{level} → {level+1}</em></strong><span>{summary}<small>{secondary}</small></span></span>
+    </button>})}</div>{!s.evolved&&!s.plants.bag&&s.replacements>0&&Object.keys(s.plants).filter(id=>!plants[id].interval).length>=3&&<details className="replacement"><summary>被动槽已满 · 替换一件为弹药袋</summary>{Object.keys(s.plants).filter(id=>!plants[id].interval).map(id=><button key={id} onClick={()=>{if(replacePassive(s,id)){checkpoint();render(n=>n+1)}}}>替换 {names[id]} Lv.{s.plants[id]}{id==='walnut'?'（上限 −'+25*s.plants[id]+'）':''}</button>)}</details>}<Gold disabled={!s.rerolls||!canRefresh} onClick={()=>{if(reroll(s)){checkpoint();render(n=>n+1)}}}>
+    {canRefresh?<><ReloadIcon/>换一批 · {s.rerolls}</>:'暂无其他选项'}
+  </Gold></section></div>}
  {s.status==='paused'&&<RunPause run={s} base={base} onResume={()=>{s.status='playing';render(n=>n+1)}} onBuild={()=>setPage('build')} settings={<>{settings}<button className="forge-retreat" onClick={()=>setPage('abandon')}>结束本局</button></>}/>}
  {s.evolutionNotice&&s.status==='playing'&&<div className="modal-shade"><section className="game-modal forge-evolution" role="dialog" aria-modal="true" aria-label="武器质变">
   <h1>武器质变！</h1>
   <div className="forge-evolution-art"><Art id={s.starter}/><DoubleArrowRightIcon/><Art id={s.starter==='pea'?'gatling':s.starter}/></div>
   <section className="paper"><h2>{evolutionRecipe(s.starter).name} <span>Lv.5</span></h2><p>{evolutionRecipe(s.starter).effect}</p></section>
-  <Gold onClick={()=>{s.evolutionNotice=false;render(n=>n+1)}}>继续战斗</Gold>
+  <Gold onClick={()=>{s.evolutionNotice=false;checkpoint();render(n=>n+1)}}>继续战斗</Gold>
  </section></div>}
  </div>}
  {page==='build'&&<div className="page forge-build">
@@ -163,9 +173,9 @@ export default function Prototype(){
    <section className="forge-result-take" aria-label="本局收获">
     <h2>本局收获</h2>
     <div className="forge-result-reward">
-     <div><Art id="ground-coin"/><b>×{s.coins}</b><small>金币</small></div>
-     <div><Art id="ground-gem"/><b>×{s.gems}</b><small>钻石</small></div>
-     <div><Art id="seed-v2"/><b>×{s.bossKills}</b><small>击败首领</small></div>
+     <div><Art id="orchard-coin"/><b>×{s.coins}</b><small>金币</small></div>
+     <div><Art id="orchard-gem"/><b>×{s.gems}</b><small>钻石</small></div>
+     <div><Art id="orchard-shield"/><b>×{s.bossKills}</b><small>击败首领</small></div>
     </div>
    </section>
    <p className="forge-result-progress">{stages[s.stage]} · {s.lastDamage||'主动撤退'}</p>
@@ -185,7 +195,7 @@ export default function Prototype(){
     <Art id={id} className="modal-plant"/>
     <h1>解锁植物</h1>
     <section className="paper"><h2>{names[id]}</h2><p>{descriptions[id]}</p><small>Lv.5 质变 · {awakeningText(id)}</small></section>
-    <p className="unlock-cost"><Art id="ground-coin"/>{price.coins} 金币{price.gems>0&&<><Art id="ground-gem"/>{price.gems} 钻石</>}</p>
+    <p className="unlock-cost"><Art id="orchard-coin"/>{price.coins} 金币{price.gems>0&&<><Art id="orchard-gem"/>{price.gems} 钻石</>}</p>
     <small>余额 · {save.coins} 金币 / {save.gems} 钻石</small>
     <Gold disabled={!affordable} onClick={()=>{
      const next=purchase(saveRef.current,id);

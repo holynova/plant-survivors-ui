@@ -8,7 +8,15 @@ export const stageStories=[
 export function landmarks(width:number,height:number,stage:number):Landmark[]{const x=width/2,y=height/2;return[{id:'seed',kind:'cache',x:x+260,y:y-180,progress:0,done:false},{id:'water',kind:'well',x:x-290,y:y+100,progress:0,done:false},{id:'task',kind:'beacon',x:x+80,y:y+440,progress:0,done:false}];}
 export function waveBeat(time:number){const phase=time%40;return phase<9?{name:'收集与恢复',spawn:1.65}:phase<28?{name:'敌群集结',spawn:1}:{name:'守住缺口',spawn:.75};}
 // Local terrain mechanics, shared by simulation and rendering. Bridges remain traversable.
-export function terrainEffect(s:Pick<Run,'x'|'y'|'stage'|'time'|'worldWidth'|'worldHeight'>){const cx=s.worldWidth/2,cy=s.worldHeight/2;const pool=s.stage===1&&s.x>cx-230&&s.x<cx+230&&Math.abs(s.y-(cy-340))<100&&Math.abs(s.x-cx)>38;const sheltered=s.stage===2&&Math.abs(s.x-cx)<75;return{pool,speed:pool?.72:1,wind:s.stage===2&&!sheltered&&s.time%24>17?22:0};}
+export function poolGeometry(s:Pick<Run,'worldWidth'|'worldHeight'>){
+ return {x:s.worldWidth/2,y:s.worldHeight/2-340,halfWidth:230,halfHeight:100,bridge:38};
+}
+export function terrainEffect(s:Pick<Run,'x'|'y'|'stage'|'time'|'worldWidth'|'worldHeight'>){
+ const basin=poolGeometry(s),dx=Math.abs(s.x-basin.x);
+ const pool=s.stage===1&&dx<basin.halfWidth&&Math.abs(s.y-basin.y)<basin.halfHeight&&dx>basin.bridge;
+ const sheltered=s.stage===2&&dx<75;
+ return {pool,speed:pool?.72:1,wind:s.stage===2&&!sheltered&&s.time%24>17?22:0};
+}
 export function stepExpedition(s:Run,dt:number,emit:(s:Run,type:string,x:number,y:number,kind?:string,value?:number)=>void){
  if(s.moving)s.tutorial.moved+=dt;
  for(const point of s.landmarks){if(point.done)continue;const near=Math.hypot(s.x-point.x,s.y-point.y)<42;if(near&&!(s.time-s.hitAt<1)){point.progress=Math.min(1,point.progress+dt/(point.kind==='cache'?1.3:s.hero==='flora'?1.8:3));if(point.progress>=1){point.done=true;s.objectives++;if(point.kind==='well')s.hp=Math.min(s.maxHp,s.hp+45);else{s.coins+=point.kind==='cache'?12:20;s.gems+=point.kind==='beacon'?1:0;s.xp+=point.kind==='cache'?4:7;}s.alert=point.kind==='well'?'水井恢复了生命':point.kind==='cache'?'种子已救回 · 金币 +12':'装置已修复 · 钻石 +1';s.warning=2;emit(s,'treasure',point.x,point.y,point.kind,35);}}}

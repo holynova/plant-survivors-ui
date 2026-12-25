@@ -12,13 +12,15 @@
 
 Plant Survivors is a mobile-first survival game: drag anywhere to move, your plants attack automatically. Three heroes roam three large scrolling worlds with a following camera. 26 plants, 18 enemy types, upgrades, evolutions, and a field guide — endless survival with four bosses rotating in; defeating a boss is a milestone, and dying after a boss kill unlocks the next map.
 
-**v0.15.1** Rescaled terrain, scenery and actors across all three maps. Updated the loading art, character portraits, map cards and reward icons. [See in-game comparisons](https://xiaosang.cc/plant-survivors-ui/qa/scale-art).
+**v0.15.2** repaints the lawn, moonlit pool and rooftop garden, and refreshes camp icons, hero cards, health and cooldowns. The bridge now matches the crossing where you can move at full speed. Upgrade cards preview their actual effects.
 
-**v0.15.0** adds ground collisions, rare healing drops, clearer upgrade and hit feedback, and repacked combat effects. [Mobile battle captures](https://xiaosang.cc/plant-survivors-ui/qa/combat).
+**v0.15.1** Rescaled terrain, scenery and actors across all three maps. Updated the loading art, character portraits, map cards and reward icons. [See in-game comparisons](./docs/reports/scale-art).
 
-**v0.14.1** paints loading, camp and battle scenery to the screen edges while keeping controls inside the safe area. [Viewport checks](https://xiaosang.cc/plant-survivors-ui/qa/full-bleed).
+**v0.15.0** adds ground collisions, rare healing drops, clearer upgrade and hit feedback, and repacked combat effects. [Mobile battle captures](./docs/reports/combat-readability).
 
-**v0.14.0** updates camp navigation, hero portraits, upgrade choices and character scale. [Mobile QA: 252 runtime screenshots across 12 viewports](https://xiaosang.cc/plant-survivors-ui/qa/camp).
+**v0.14.1** paints loading, camp and battle scenery to the screen edges while keeping controls inside the safe area. [Viewport checks](./docs/reports/full-bleed).
+
+**v0.14.0** updates camp navigation, hero portraits, upgrade choices and character scale. [Mobile QA: 252 runtime screenshots across 12 viewports](./docs/reports/camp-refinement).
 
 ## Screenshots
 

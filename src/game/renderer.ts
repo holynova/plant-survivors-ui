@@ -1,21 +1,21 @@
-import {contactShadow,groundedProp,propPlacement,lootPlacement} from './grounding.ts';
+import {contactShadow,groundedProp,lootPlacement} from './grounding.ts';
 import {bossIds} from './bosses.ts';
 import {weaponPosition} from './orbit.ts';
 import {artCell,projectileCell,rasterBurst} from './raster-fx.ts';
-import {nearbyProps} from './scenery.ts';
+import {terrain} from './terrain.ts';
 import {enemyPose} from './enemy-animation.ts';
 import {evolutionRecipe} from './evolutions.ts';
 import {cachedText} from './render-cache.ts';
 import {groundImpacts} from './ground-effects.ts';
 import tokens from '../design/tokens.json' with {type:'json'};
-import {terrainPatch,heroFrameSize,enemyFrameSize} from './art-scale.ts';
+import {heroFrameSize,enemyFrameSize} from './art-scale.ts';
 import type {Run,Enemy} from './simulation.ts';
 import {heroes} from './catalog.ts';
 import {plants,plantIds,activePlants} from './plants.ts';
 import {enemyDefinitions,newEnemyIds} from './enemies.ts';
 import {footAnchors} from './anchors.ts';
 import {visible,clamp} from './world.ts';
-import {enemyTelegraph} from './telegraphs.ts';
+import {enemyTelegraph,castTelegraph} from './telegraphs.ts';
 export const animationAssets=['dave','flora','rusty','zombie','cone','bucket',...bossIds,...newEnemyIds];
 export const sceneAssets=['sun',...plantIds.filter(id=>id!=='bag')];
 export type Images=Record<string,HTMLImageElement>;
@@ -40,22 +40,6 @@ function shadow(c:CanvasRenderingContext2D,x:number,y:number,w:number,air=false)
 const outlines=new WeakMap<HTMLImageElement,Map<string,HTMLCanvasElement>>();
 function heroOutline(c:CanvasRenderingContext2D,s:Run,images:Images,endTime:number,reduced:boolean){const img=images['anim-'+heroes[s.hero].art];if(!img)return;const size=heroFrameSize[s.hero],f=heroAnimationFrame(s,endTime,reduced),anchor=footAnchors[heroes[s.hero].art]?.[f]??.84,key=`${f}-${size}`;let cache=outlines.get(img);if(!cache){cache=new Map();outlines.set(img,cache)}let edge=cache.get(key);if(!edge){edge=document.createElement('canvas');edge.width=edge.height=size+8;const ctx=edge.getContext('2d')!;for(const [dx,dy]of [[-1.5,0],[1.5,0],[0,-1.5],[0,1.5]])frame(ctx,img,f,size/2+4+dx,size*anchor+4+dy,size,size);ctx.globalCompositeOperation='source-in';ctx.fillStyle=tokens.colors['sun-light'];ctx.fillRect(0,0,size+8,size+8);ctx.globalCompositeOperation='destination-out';frame(ctx,img,f,size/2+4,size*anchor+4,size,size);cache.set(key,edge)}c.save();c.translate(s.x,s.y);if(s.facing<0)c.scale(-1,1);c.globalAlpha=.85;c.drawImage(edge,-size/2-4,-size*anchor-4);c.restore();}
 function text(c:CanvasRenderingContext2D,label:string,x:number,y:number,color=tokens.colors.paper,size=11){cachedText(c,label,x,y,color,size);}
-const groundPatterns=new WeakMap<CanvasRenderingContext2D,WeakMap<HTMLImageElement,CanvasPattern>>();
-function terrain(c:CanvasRenderingContext2D,s:Run,images:Images){
- const [w,h]=terrainPatch[s.stage]||terrainPatch[0],im=images[['garden-grass','garden-night','garden-roof'][s.stage]];
- if(im){
-  let pat=groundPatterns.get(c)?.get(im);
-  if(!pat){const tile=document.createElement('canvas');tile.width=4*w;tile.height=4*h;const ctx=tile.getContext('2d')!;
-   for(let iy=0;iy<2;iy++)for(let ix=0;ix<2;ix++){ctx.save();ctx.translate(ix*4*w,iy*4*h);ctx.scale(ix?-1:1,iy?-1:1);ctx.drawImage(im,0,0,2*w,2*h);ctx.restore();}
-   pat=c.createPattern(tile,'repeat')!;pat.setTransform(new DOMMatrix().scale(.5));let cache=groundPatterns.get(c);if(!cache)groundPatterns.set(c,cache=new WeakMap());cache.set(im,pat);}
-  c.fillStyle=pat;c.fillRect(Math.floor(s.cameraX)-1,Math.floor(s.cameraY)-1,s.width+3,s.height+3);
- }
- // Distinct painted biome textures and generated world-space scenery.
- for(const prop of nearbyProps(s)){const box=propPlacement(prop);contactShadow(c,prop.x+3,prop.y+1,box.shadowWidth,s.stage,.8);if(prop.index===7)groundedProp(c,prop,images['garden-props'],s.stage);}
- if(s.stage===1){const x=s.worldWidth/2,y=s.worldHeight/2-340;groundedProp(c,{index:7,x:x-90,y:y+120,size:240},images['garden-props'],s.stage);groundedProp(c,{index:7,x:x+90,y:y+120,size:240},images['garden-props'],s.stage);groundedProp(c,{index:5,x,y:y+80,size:140},images['garden-props'],s.stage);}
- for(const point of s.landmarks){if(!visible(s,point.x,point.y,80))continue;const color=point.kind==='well'?tokens.colors['leaf-light']:tokens.colors.sun;c.save();c.globalAlpha=point.done?.45:1;shadow(c,point.x,point.y,24);sprite(c,images[point.kind==='cache'?'chest-v2':point.kind==='well'?'sunflower':'crystal-v2'],point.x,point.y-14,42);if(point.progress>0&&!point.done){c.strokeStyle=tokens.colors['sun-light'];c.lineWidth=4;c.beginPath();c.arc(point.x,point.y,36,-Math.PI/2,-Math.PI/2+tau*point.progress);c.stroke();}text(c,point.done?'已完成':point.kind==='cache'?'种子箱 · 停留救援':point.kind==='well'?'水井 · 停留恢复':'装置 · 停留修复',point.x,point.y+51,color,11);c.restore();}
- c.strokeStyle='#4d542d';c.lineWidth=24;c.strokeRect(12,12,s.worldWidth-24,s.worldHeight-24);c.strokeStyle='#c4b47e';c.lineWidth=4;c.setLineDash([12,9]);c.strokeRect(25,25,s.worldWidth-50,s.worldHeight-50);c.setLineDash([]);
-}
 function loot(c:CanvasRenderingContext2D,s:Run,images:Images,t:number,reduced=false){for(const d of s.drops){if(!visible(s,d.x,d.y,30))continue;const kind=d.kind||'sun',box=lootPlacement(kind,d.x,d.y,t-(d.born??-10),reduced),im=images['ground-'+kind];contactShadow(c,d.x,d.y,box.shadowWidth,s.stage,1-box.lift*.035);if(im)c.drawImage(im,box.left,box.top,box.size,box.size);}}
 function zones(c:CanvasRenderingContext2D,s:Run,images:Images,t:number){for(const z of s.zones){if(!visible(s,z.x,z.y,350))continue;const progress=1-z.life/z.maxLife;if(['potato','cherry','squash'].includes(z.kind)){shadow(c,z.x,z.y,15);const jump=z.kind==='squash'?Math.sin(progress*Math.PI)*70:0;sprite(c,images[z.kind],z.x,z.y-12-jump,z.kind==='squash'?54:32,undefined,z.kind==='cherry'?Math.sin(t*22)*.12:0);if(z.kind==='potato'&&z.arm<=0)circle(c,z.x+3,z.y-22,2,Math.sin(t*7)>0?'#ff714e':'#ffc16d');continue;}const line=z.kind==='jalapeno';c.save();c.translate(z.x,z.y);c.rotate(z.angle);c.globalAlpha*=Math.min(1,z.life*3);for(let i=0;i<6;i++){const x=i*(line?52:23),y=Math.sin(i*5+t*5)*(line?12:x*.2);artCell(c,images['v10-effects'],8+Math.floor(t*9+i)%4,4,4,x,y,line?72:55,55,0,.7);}c.restore();}}
 function actor(c:CanvasRenderingContext2D,s:Run,e:Enemy,images:Images,t:number,reduced:boolean){if(!visible(s,e.x,e.y))return;const def=enemyDefinitions[e.kind],size=enemyFrameSize(e.kind,!!e.elite,e.boss),air=!!def?.air;shadow(c,e.x,e.y,e.boss?34:e.elite?27:size*.18,air);if(e.burrow!>0){for(let i=0;i<4;i++)circle(c,e.x+Math.sin(i*5+t*6)*10,e.y+Math.cos(i*4)*4,3,'#8a704d');return;}
@@ -66,7 +50,12 @@ function actor(c:CanvasRenderingContext2D,s:Run,e:Enemy,images:Images,t:number,r
  if(e.slow>0||e.stun!>0){artCell(c,images['v10-munitions'],1,4,4,e.x,e.y-3,size*.45,16,0,.5);if(e.stun!>0)for(let i=0;i<3;i++)circle(c,e.x+Math.cos(t*5+i*2)*13,e.y-size*.83,2,'#ffeb88');}
  if(e.burn!>0)artCell(c,images['v10-effects'],8+Math.floor(t*8)%4,4,4,e.x,e.y-18,40,40,0,.6);
  if(e.elite||e.enraged)text(c,e.elite?(e.elite==='runner'?'疾走精英':'重甲精英'):'狂怒',e.x,e.y-size*.88,e.enraged?'#ffbb7e':'#ffe7a0',10);
- if(e.elite||e.hp<e.max){const w=e.elite?50:30;c.fillStyle='#492b22';c.fillRect(e.x-w/2,e.y-size*.81,w,4);c.fillStyle=e.elite?'#efb955':'#a3db54';c.fillRect(e.x-w/2,e.y-size*.81,w*Math.max(0,e.hp/e.max),4);}
+ if(!e.boss&&(e.elite||e.hp<e.max)){
+  const w=e.elite?50:30,x=Math.round(e.x-w/2),y=Math.round(e.y-size*.81-lift),fill=w*Math.max(0,e.hp/e.max);
+  c.fillStyle=tokens.colors['forge-inset'];c.fillRect(x-1,y-1,w+2,6);
+  c.fillStyle=e.elite?tokens.colors['forge-amber']:tokens.colors['leaf-light'];c.fillRect(x,y,fill,4);
+  c.fillStyle=tokens.colors['sun-light'];c.fillRect(x,y,fill,1);
+ }
 }
 function projectiles(c:CanvasRenderingContext2D,s:Run,images:Images,t:number){const atlas=images['v10-munitions'];for(const p of s.shots){if(!visible(s,p.x,p.y,100))continue;const age=p.age||0,jump=p.lob?Math.sin(Math.min(1,age/(p.totalLife||.7))*Math.PI)*85:0,key=p.butter?'butter':p.kind==='pea'&&s.plants.torchwood?'fire':p.kind,index=projectileCell[key]??0,size=p.kind==='mushroom'?32+age*16:p.lob?27:p.kind==='boomerang'?31:p.kind==='cactus'?25:19;
  if(p.lob)shadow(c,p.x,p.y,8);
@@ -85,10 +74,12 @@ function navigation(c:CanvasRenderingContext2D,s:Run){
 }
 function latestShot(s:Run,id:string){for(let i=s.events.length-1;i>=0;i--)if(s.events[i].type==='shoot'&&s.events[i].kind===id)return s.events[i];}
 const actorLists=new WeakMap<CanvasRenderingContext2D,Enemy[]>();
-export function renderBattle(c:CanvasRenderingContext2D,s:Run,images:Images,endTime=0,reduced=false){const t=s.time+endTime;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);c.save();c.scale(c.canvas.width/s.width,c.canvas.height/s.height);c.save();c.translate(-s.cameraX,-s.cameraY);terrain(c,s,images);groundImpacts(c,s,t,images['v10-effects']);for(const e of s.enemies)if(visible(s,e.x,e.y,260))enemyTelegraph(c,e,t);c.save();c.globalAlpha=tokens.combat.friendlyOpacity;zones(c,s,images,reduced?0:t);c.restore();loot(c,s,images,t,reduced);
- const decor=nearbyProps(s).filter(p=>p.index!==7).sort((a,b)=>a.y-b.y);let decorIndex=0;const drawDecor=(y:number)=>{while(decorIndex<decor.length&&decor[decorIndex].y<y){const p=decor[decorIndex++];groundedProp(c,p,images['garden-props'],s.stage,Math.hypot(p.x-s.x,p.y-s.y)<65?.45:1);}};const weapons=Object.keys(s.plants).filter(k=>activePlants.includes(k));const drawWeapons=(front:boolean)=>{for(const id of weapons){const p=weaponPosition(s,id);if((p.y>=s.y-25)!==front)continue;const ev=latestShot(s,id),age=t-(ev?.time??-10),pulse=age>=0&&age<.2?Math.sin(age/.2*Math.PI)*4:0;shadow(c,p.x,p.y+16,10);sprite(c,images[id],p.x,p.y,35+pulse);}};drawWeapons(false);const actors=actorLists.get(c)||[];actorLists.set(c,actors);actors.length=0;for(const enemy of s.enemies)if(visible(s,enemy.x,enemy.y))actors.push(enemy);actors.sort((a,b)=>a.y-b.y);let heroDrawn=false;const drawHero=()=>{shadow(c,s.x,s.y,s.hero==='dave'?19:15);const size=heroFrameSize[s.hero],age=t-s.hitAt,hit=age>=0&&age<.3,force=hit?1-age/.3:0,lean=reduced?0:-s.facing*Math.sin(Math.max(0,age)/.3*Math.PI)*force*.12,img=images['anim-'+heroes[s.hero].art],f=heroAnimationFrame(s,endTime,reduced);c.save();if(hit&&!reduced)c.translate(-s.facing*5*Math.sin(age/.3*Math.PI),-4*Math.sin(age/.3*Math.PI));frame(c,img,f,s.x,s.y,size,size,s.facing<0,!reduced&&s.invulnerable>0&&Math.sin(t*25)>0?.72:1,hit?lean:0);
+export function renderBattle(c:CanvasRenderingContext2D,s:Run,images:Images,endTime=0,reduced=false){const t=s.time+endTime;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);c.save();c.scale(c.canvas.width/s.width,c.canvas.height/s.height);c.save();c.translate(-s.cameraX,-s.cameraY);const decor=terrain(c,s,images,reduced?0:t);groundImpacts(c,s,t,images['v10-effects']);for(const e of s.enemies)if(visible(s,e.x,e.y,260))enemyTelegraph(c,e,t);c.save();c.globalAlpha=tokens.combat.friendlyOpacity;zones(c,s,images,reduced?0:t);c.restore();loot(c,s,images,t,reduced);
+ let decorIndex=0;const drawDecor=(y:number)=>{while(decorIndex<decor.length&&decor[decorIndex].y<y){const p=decor[decorIndex++];groundedProp(c,p,images['orchard-props'],s.stage,Math.hypot(p.x-s.x,p.y-s.y)<65?.45:1);}};const weapons=Object.keys(s.plants).filter(k=>activePlants.includes(k));const drawWeapons=(front:boolean)=>{for(const id of weapons){const p=weaponPosition(s,id);if((p.y>=s.y-25)!==front)continue;const ev=latestShot(s,id),age=t-(ev?.time??-10),pulse=age>=0&&age<.2?Math.sin(age/.2*Math.PI)*4:0;shadow(c,p.x,p.y+16,10);sprite(c,images[id],p.x,p.y,35+pulse);}};drawWeapons(false);const actors=actorLists.get(c)||[];actorLists.set(c,actors);actors.length=0;for(const enemy of s.enemies)if(visible(s,enemy.x,enemy.y))actors.push(enemy);actors.sort((a,b)=>a.y-b.y);let heroDrawn=false;const drawHero=()=>{shadow(c,s.x,s.y,s.hero==='dave'?19:15);const size=heroFrameSize[s.hero],age=t-s.hitAt,hit=age>=0&&age<.3,force=hit?1-age/.3:0,lean=reduced?0:-s.facing*Math.sin(Math.max(0,age)/.3*Math.PI)*force*.12,img=images['anim-'+heroes[s.hero].art],f=heroAnimationFrame(s,endTime,reduced);c.save();if(hit&&!reduced)c.translate(-s.facing*5*Math.sin(age/.3*Math.PI),-4*Math.sin(age/.3*Math.PI));frame(c,img,f,s.x,s.y,size,size,s.facing<0,!reduced&&s.invulnerable>0&&Math.sin(t*25)>0?.72:1,hit?lean:0);
  if(hit){c.save();c.globalCompositeOperation='screen';frame(c,img,f,s.x,s.y,size,size,s.facing<0,force*.8,lean);c.restore();if(!reduced){c.save();c.globalAlpha=force;c.strokeStyle=tokens.colors['danger-light'];c.lineWidth=2;for(let i=0;i<6;i++){const a=i*tau/6,r=19+(1-force)*15;c.beginPath();c.moveTo(s.x+Math.cos(a)*r,s.y-30+Math.sin(a)*r);c.lineTo(s.x+Math.cos(a)*(r+9*force),s.y-30+Math.sin(a)*(r+9*force));c.stroke();}c.restore();}}c.restore();};for(const enemy of actors){if(!heroDrawn&&enemy.y>s.y){drawDecor(s.y);drawHero();heroDrawn=true;}drawDecor(enemy.y);actor(c,s,enemy,images,t,reduced);}if(!heroDrawn){drawDecor(s.y);drawHero();}drawDecor(Infinity);drawWeapons(true);
- c.save();c.globalAlpha=tokens.combat.friendlyOpacity;events(c,s,images,reduced?Math.floor(t*6)/6:t);projectiles(c,s,images,reduced?Math.floor(t*6)/6:t);c.restore();for(const p of s.hostileShots)if(visible(s,p.x,p.y,24))artCell(c,images['v10-munitions'],15,4,4,p.x,p.y,30,30,Math.atan2(p.vy,p.vx));heroOutline(c,s,images,endTime,reduced);
+ c.save();c.globalAlpha=tokens.combat.friendlyOpacity;events(c,s,images,reduced?Math.floor(t*6)/6:t);projectiles(c,s,images,reduced?Math.floor(t*6)/6:t);c.restore();
+ for(const e of s.enemies)if(e.cast!>0)castTelegraph(c,e);
+ for(const p of s.hostileShots)if(visible(s,p.x,p.y,24))artCell(c,images['v10-munitions'],15,4,4,p.x,p.y,30,30,Math.atan2(p.vy,p.vx));heroOutline(c,s,images,endTime,reduced);
  // Draw above enemies and friendly FX, even if the capped combat event queue evicted the hit.
  const hurtAge=t-s.hitAt;
  if(hurtAge>=0&&hurtAge<.65&&s.lastHitAmount){

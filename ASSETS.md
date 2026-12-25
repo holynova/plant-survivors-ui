@@ -4,6 +4,8 @@
 
 ## 素材来源
 
+- v0.15.2 的 4 张地表、16 个场景物件和 9 个界面图标由 ImageGen 生成。原始图集和提示词在 [assets/source-orchard](assets/source-orchard/)，执行 `pnpm run assets:orchard` 重新切图、处理接缝并生成落地锚点与资源清单。
+
 - 原图提取：三个关卡缩略图、出战准备人物插图、进化标题和展示、结算庆祝插图。`scripts/extract-reference.mjs` 记录初始裁切区域；后续缩短进化/结算裁切，以排除下方界面文本。
 - ImageGen生成：lobby-bg、battle-bg、sprites、ui-skin、boss、logo、items、effects。均实际附带第一套参考图，使用内置工具，无CLI/API回退。
 - sprites拆分：pea、sunflower、walnut、ice、boomerang、mushroom、gatling、sun、zombie、cone、bucket、dave。

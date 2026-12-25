@@ -2,11 +2,11 @@ import {nearbyProps} from './scenery.ts';
 import {moveBody,settleBodies} from './bodies.ts';
 import {bosses,bossFor,nextBossAt} from './bosses.ts';
 import {weaponPosition} from './orbit.ts';
-import {damageAt,attackPeriod} from './combat-stats.ts';
+import {damageAt,attackPeriod,weaponPower} from './combat-stats.ts';
 import {canEvolve} from './evolutions.ts';
 import {landmarks,stepExpedition,terrainEffect,waveBeat} from './expedition.ts';
 import {EnemyIndex} from './enemy-index.ts';
-import {attackGeometry as geometry,impactRadius} from './attack-geometry.ts';
+import {attackGeometry as geometry,impactRadius,castTime,rangedVolley} from './attack-geometry.ts';
 import {progression,eliteStats} from './balance.ts';
 import {heroes,type HeroId} from './catalog.ts';
 import {plants,activePlants,basePlants,MAX_ACTIVE,MAX_PASSIVE,names,descriptions} from './plants.ts';
@@ -31,10 +31,45 @@ export function emit(s:Run,type:string,x:number,y:number,kind='',value=0){s.even
 export function random(s:Run){s.seed=(s.seed*1664525+1013904223)>>>0;return s.seed/4294967296;}
 export function attackInterval(s:Run,kind:string){return attackPeriod(s,kind);}
 export function cooldownState(s:Run,kind:string){const total=attackInterval(s,kind),remaining=Math.max(0,s.cooldowns[kind]||0);return {total,remaining,progress:total?clamp(1-remaining/total,0,1):1};}
-export function choices(s:Run){const active=Object.keys(s.plants).filter(k=>activePlants.includes(k)).length,passive=Object.keys(s.plants).length-active;const pool=s.allowedPlants.filter(k=>(s.plants[k]||0)<5&&(s.plants[k]||((activePlants.includes(k)?active<MAX_ACTIVE:passive<MAX_PASSIVE))));for(let i=pool.length-1;i>0;i--){const j=Math.floor(random(s)*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}const result=pool.slice(0,3);if(s.level%2===0&&(s.plants[s.starter]||0)<5&&!result.includes(s.starter))result[result.length?result.length-1:0]=s.starter;return result;}
+function upgradePool(s:Run){
+ const equipped=Object.keys(s.plants);
+ const active=equipped.filter(k=>activePlants.includes(k)).length,passive=equipped.length-active;
+ return s.allowedPlants.filter(k=>(s.plants[k]||0)<5&&
+  (s.plants[k]||(activePlants.includes(k)?active<MAX_ACTIVE:passive<MAX_PASSIVE)));
+}
+function guaranteedStarter(s:Run){return s.level%2===0&&(s.plants[s.starter]||0)<5;}
+export function choices(s:Run){
+ const pool=upgradePool(s);
+ for(let i=pool.length-1;i>0;i--){
+  const j=Math.floor(random(s)*(i+1));
+  [pool[i],pool[j]]=[pool[j],pool[i]];
+ }
+ const result=pool.slice(0,3);
+ if(guaranteedStarter(s)&&!result.includes(s.starter))result[result.length?result.length-1:0]=s.starter;
+ return result;
+}
 export function select(s:Run,id:string){if(s.status!=='upgrade'||!s.choices.includes(id)||!plants[id])return false;s.plants[id]=(s.plants[id]||0)+1;if(id==='walnut'){s.maxHp+=25;s.hp=Math.min(s.maxHp,s.hp+40);}s.tutorial.upgraded=true;if(canEvolve(s)){s.evolved=true;s.evolutionNotice=true;emit(s,'evolution',s.x,s.y,s.starter);}s.status='playing';s.choices=[];emit(s,'upgrade',s.x,s.y,id);return true;}
 export function replacePassive(s:Run,id:string){if(s.status!=='upgrade'||s.replacements<1||s.plants.bag||!s.plants[id]||plants[id]?.interval!==0)return false;const level=s.plants[id];delete s.plants[id];if(id==='walnut'){s.maxHp-=25*level;s.hp=Math.min(s.hp,s.maxHp)}s.replacements--;s.choices=['bag'];return select(s,'bag');}
-export function reroll(s:Run){if(s.status==='upgrade'&&s.rerolls>0){s.rerolls--;s.choices=choices(s);}}
+export function hasAlternatives(s:Run){
+ return upgradePool(s).some(id=>!s.choices.includes(id));
+}
+export function reroll(s:Run){
+ if(s.status!=='upgrade'||s.rerolls<=0||!hasAlternatives(s))return false;
+ // Keep the guaranteed main weapon in its slot. Exhaust unseen options before
+ // reusing any of the current cards, even late in a nearly maxed build.
+ const pinned=guaranteedStarter(s)?s.starter:null;
+ const pool=upgradePool(s).filter(id=>id!==pinned);
+ const next:string[]=[];
+ for(const repeat of [false,true]){
+  const group=pool.filter(id=>s.choices.includes(id)===repeat);
+  while(group.length&&next.length<(pinned?2:3)){
+   next.push(group.splice(Math.floor(random(s)*group.length),1)[0]);
+  }
+ }
+ if(pinned)next.splice(Math.max(0,s.choices.indexOf(pinned)),0,pinned);
+ s.choices=next;s.rerolls--;
+ return true;
+}
 export function dropTreasure(s:Run,e:Enemy){const coinCount=e.boss?10:6,coinValue=e.boss?6:3,gems=e.boss?4:1,bonus=Math.round(coinCount*coinValue*s.fortune);for(let i=0;i<coinCount+gems;i++){const a=i*2.399963229728653,r=24+random(s)*26;s.drops.push({x:clamp(e.x+Math.cos(a)*r,24,s.worldWidth-24),y:clamp(e.y+Math.sin(a)*r,24,s.worldHeight-24),kind:i<coinCount?'coin':'gem',value:i<coinCount?coinValue+Math.floor(bonus/coinCount)+(i<bonus%coinCount?1:0):1,born:s.time,vx:Math.cos(a)*70,vy:Math.sin(a)*70});}emit(s,'treasure',e.x,e.y,e.boss?'boss':'elite',coinCount);}
 export function hitEnemy(s:Run,e:Enemy,damage:number,kind:string,damageOverTime=false){
  if(e.hp<=0||(e.burrow||0)>0)return;
@@ -59,11 +94,25 @@ export function step(s:Run,dt:number,input={x:0,y:0}){
  if(s.time>=nextBossAt(s)&&!s.enemies.some(e=>e.boss)){const kind=bossFor(s.stage,s.bossWaves),def=bosses[kind],at=spawnRing(s,()=>random(s));s.bossWaves++;s.bossSpawned=true;s.bossDead=false;spawnEnemy(s,kind,at.x,at.y,(def.hp+s.stage*500)*(1+(s.bossWaves-1)*.45),def.speed,{boss:true,chargeCooldown:2});emit(s,'boss',at.x,at.y,kind);}s.warning=Math.max(0,s.warning-dt);
  for(const [kind,level] of Object.entries(s.plants)){
   if(!activePlants.includes(kind))continue;s.cooldowns[kind]=Math.max(0,(s.cooldowns[kind]||0)-dt);if(s.cooldowns[kind]>0)continue;
-  let target:Enemy|undefined,nearest=Infinity;for(const e of s.enemies){const d=Math.hypot(e.x-s.x,e.y-s.y);if(e.hp>0&&!(e.burrow!>0)&&d<nearest&&d<480){nearest=d;target=e;}}
-  const range=kind==='mushroom'?140:kind==='bonk'?85:kind==='chomper'?95:kind==='snapdragon'?145:kind==='iceberg'?165:480;
-  if(!target||nearest>range)continue;s.cooldowns[kind]=attackInterval(s,kind);s.attackAt=s.time;const muzzle=weaponPosition(s,kind);emit(s,'shoot',muzzle.x,muzzle.y,kind);s.volley++;s.weaponShots[kind]=(s.weaponShots[kind]||0)+1;if(specialAttack(s,kind,level,target,api))continue;
+  // A ready short-range weapon must not spend its cooldown on an unreachable target.
+  const origin=kind==='laser'?weaponPosition(s,kind):s;
+  const range=kind==='laser'?geometry.laserLength:kind==='jalapeno'?geometry.fireLength:
+   kind==='magnet'?geometry.magnetRadius:kind==='mushroom'?140:kind==='bonk'?85:
+   kind==='chomper'?95:kind==='snapdragon'?geometry.coneRadius:kind==='iceberg'?165:480;
+  const openEdge=kind==='magnet'||kind==='jalapeno'||kind==='snapdragon'||kind==='iceberg';
+  let target:Enemy|undefined,nearest=480**2;
+  for(const e of s.enemies){
+   if(e.hp<=0||e.burrow!>0||(kind==='jalapeno'&&enemyDefinitions[e.kind]?.air))continue;
+   const d=(e.x-s.x)**2+(e.y-s.y)**2;
+   if(d>=nearest)continue;
+   const distance2=origin===s?d:(e.x-origin.x)**2+(e.y-origin.y)**2;
+   if(openEdge?distance2>=range**2:distance2>range**2)continue;
+   nearest=d;target=e;
+  }
+  if(!target)continue;
+  s.cooldowns[kind]=attackInterval(s,kind);s.attackAt=s.time;const muzzle=weaponPosition(s,kind);emit(s,'shoot',muzzle.x,muzzle.y,kind);s.volley++;s.weaponShots[kind]=(s.weaponShots[kind]||0)+1;if(specialAttack(s,kind,level,target,api))continue;
   const volley=s.volley,a=Math.atan2(target.y-muzzle.y,target.x-muzzle.x),evolved=s.evolved&&kind===s.starter,count=kind==='mushroom'?(evolved||level>=5?12:8):((evolved||level>=5?3:kind==='pea'&&level>=3?2:1)+(kind==='boomerang'&&level>=3&&level<5?1:0));
-  for(let i=0;i<count;i++){const angle=kind==='mushroom'?a+i*Math.PI*2/count:a+(i-(count-1)/2)*.2,speed=kind==='mushroom'?125+level*8:kind==='ice'?230:kind==='boomerang'?250:280;s.shots.push({x:muzzle.x,y:muzzle.y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,angle,volley,age:0,returning:false,trail:[],life:kind==='mushroom'?.8:kind==='boomerang'?3:2,damage:damageAt(kind,level)*character.damage*(evolved?1.25:1),kind,pierce:kind==='ice'&&level>=3||kind==='pea'&&level>=4?2:1,hits:[]});}
+  for(let i=0;i<count;i++){const angle=kind==='mushroom'?a+i*Math.PI*2/count:a+(i-(count-1)/2)*.2,speed=kind==='mushroom'?125+level*8:kind==='ice'?230:kind==='boomerang'?250:280;s.shots.push({x:muzzle.x,y:muzzle.y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,angle,volley,age:0,returning:false,trail:[],life:kind==='mushroom'?.8:kind==='boomerang'?3:2,damage:damageAt(kind,level)*weaponPower(s,kind),kind,pierce:kind==='ice'&&level>=3||kind==='pea'&&level>=4?2:1,hits:[]});}
  }
  stepZones(s,dt,api);
  let index:EnemyIndex|undefined;if(s.shots.length*s.enemies.length>2048){index=indexes.get(s);if(!index){index=new EnemyIndex();indexes.set(s,index);}index.rebuild(s.enemies);}
@@ -85,8 +134,13 @@ export function step(s:Run,dt:number,input={x:0,y:0}){
   const dx=s.x-e.x,dy=s.y-e.y,d=Math.hypot(dx,dy)||1;
   if(e.burrow!>0){e.burrow=Math.max(0,e.burrow!-dt);const a=Math.min(1,dt*4);e.x+=(e.aimX!-e.x)*a;e.y+=(e.aimY!-e.y)*a;if(e.burrow===0){e.stun=.3;emit(s,'burst',e.x,e.y,'dirt',34);}continue;}
   if(e.kind==='digger'&&e.skill!<=0&&d<450){const a=random(s)*Math.PI*2;e.aimX=clamp(s.x+Math.cos(a)*115,40,s.worldWidth-40);e.aimY=clamp(s.y+Math.sin(a)*115,40,s.worldHeight-40);e.burrow=2.2;e.skill=8;continue;}
-  if(e.cast!>0){e.cast=Math.max(0,e.cast!-dt);if(e.cast===0){const a=Math.atan2(e.aimY!-e.y,e.aimX!-e.x),marsh=e.kind==='boss-marsh',mech=e.kind==='boss-mech',count=marsh?(e.enraged?12:5):mech?(e.enraged?5:3):e.kind==='jetpack'?2:1;for(let i=0;i<count;i++){const angle=marsh&&e.enraged?i*Math.PI*2/count:a+(i-(count-1)/2)*(mech?.14:.24),speed=mech?220:e.kind==='jetpack'?185:125;s.hostileShots.push({x:e.x,y:e.y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:4,damage:e.boss?20:e.kind==='jetpack'?13:16,kind:e.kind});}emit(s,'enemyShot',e.x,e.y,e.kind);}continue;}
-  if(['wizard','jetpack','boss-marsh','boss-mech'].includes(e.kind)&&e.skill!<=0&&d<480){e.cast=e.kind==='boss-mech'?.9:.65;emit(s,'windup',e.x,e.y,e.kind);e.aimX=s.x;e.aimY=s.y;e.skill=e.boss?(e.enraged?2.1:3):e.kind==='jetpack'?2.7:4;continue;}
+  if(e.cast!>0){e.cast=Math.max(0,e.cast!-dt);if(e.cast===0){const volley=rangedVolley(e);
+   for(let i=0;i<volley.count;i++){
+    const angle=volley.angle(i);
+    s.hostileShots.push({x:e.x,y:e.y,vx:Math.cos(angle)*volley.speed,vy:Math.sin(angle)*volley.speed,life:volley.life,damage:e.boss?20:e.kind==='jetpack'?13:16,kind:e.kind});
+   }
+   emit(s,'enemyShot',e.x,e.y,e.kind);}continue;}
+  if(['wizard','jetpack','boss-marsh','boss-mech'].includes(e.kind)&&e.skill!<=0&&d<480){e.cast=castTime(e.kind);emit(s,'windup',e.x,e.y,e.kind);e.aimX=s.x;e.aimY=s.y;e.skill=e.boss?(e.enraged?2.1:3):e.kind==='jetpack'?2.7:4;continue;}
   if(e.kind==='dancer'&&e.skill!<=0&&s.enemies.length<155){e.skill=8;emit(s,'summon',e.x,e.y,e.kind,55);for(let i=0;i<3;i++){const a=i*Math.PI*2/3;spawnEnemy(s,'imp',clamp(e.x+Math.cos(a)*40,30,s.worldWidth-30),clamp(e.y+Math.sin(a)*40,30,s.worldHeight-30),22+s.stage*6,57);}continue;}
   if(e.chargeWindup!>0){e.chargeWindup=Math.max(0,e.chargeWindup!-dt);if(e.chargeWindup===0){const qx=e.chargeX!-e.x,qy=e.chargeY!-e.y,dist=Math.hypot(qx,qy)||1;e.charge=geometry.chargeDuration;e.chargeVx=qx/dist*geometry.chargeSpeed;e.chargeVy=qy/dist*geometry.chargeSpeed;e.chargeHit=false;emit(s,'swipe',e.x,e.y,e.kind);}continue;}
   if(e.charge!>0){e.charge=Math.max(0,e.charge!-dt);e.x=clamp(e.x+e.chargeVx!*dt,20,s.worldWidth-20);e.y=clamp(e.y+e.chargeVy!*dt,20,s.worldHeight-20);if(!e.chargeHit&&Math.hypot(e.x-s.x,e.y-s.y)<geometry.chargeRadius&&s.invulnerable<=0){hurtPlayer(s,e.elite?22:18,'冲锋路径');e.chargeHit=true;}e.stride=(e.stride||0)+dt*15;continue;}
@@ -101,7 +155,7 @@ export function step(s:Run,dt:number,input={x:0,y:0}){
   if(!e.boss&&!e.elite&&d>Math.max(s.width,s.height)+600){const at=spawnRing(s,()=>random(s));e.x=at.x;e.y=at.y;e.spawnGrace=.6;}
  }
  settleBodies(s,props);
- for(const p of s.hostileShots){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(Math.hypot(p.x-s.x,p.y-s.y)<19){hurtPlayer(s,p.damage,'远程魔法弹');p.life=0;}}s.hostileShots=s.hostileShots.filter(p=>p.life>0).slice(-80);
+ for(const p of s.hostileShots){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(Math.hypot(p.x-s.x,p.y-s.y)<19){hurtPlayer(s,p.damage,(bosses[p.kind]?.name||enemyDefinitions[p.kind]?.name||'敌人')+'的远程攻击');p.life=0;}}s.hostileShots=s.hostileShots.filter(p=>p.life>0).slice(-80);
  s.enemies=s.enemies.filter(e=>e.hp>0);
  s.drops=s.drops.filter(d=>{const age=s.time-(d.born??-10);if(age<.4){d.x=clamp(d.x+(d.vx||0)*dt*(1-age/.4),20,s.worldWidth-20);d.y=clamp(d.y+(d.vy||0)*dt*(1-age/.4),20,s.worldHeight-20);}if(d.kind==='heal'&&s.hp>=s.maxHp)return age<120;const dist=Math.hypot(d.x-s.x,d.y-s.y),reach=70+character.pickup+s.pickupBonus+(s.plants.sunflower||0)*15;if(dist<reach&&age>.25){if(dist<20){collect(s,d);return false;}d.x+=(s.x-d.x)/dist*Math.min(dist,dt*360);d.y+=(s.y-d.y)/dist*Math.min(dist,dt*360);}return d.kind!=='heal'||age<120;});
  // Endless runs compact old uncollected stacks without losing XP or currency value.
