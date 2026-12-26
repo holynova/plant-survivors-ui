@@ -22,7 +22,13 @@ try{
   if(!res.ok()&&res.status()!==304)errors.push(res.status()+' '+res.url());
   if(res.ok())received.add(new URL(res.url()).pathname);
  });
- await p.route('https://cloud.umami.is/**',route=>route.fulfill({status:204,body:''}));
+ // Playwright routing disables browser caching, which can cause 166 fresh
+ // asset requests on every reload. Block analytics without changing HTTP cache.
+ const cdp=await p.context().newCDPSession(p);
+ await cdp.send('Network.enable');
+ await cdp.send('Network.setBlockedURLs',{urls:['*://cloud.umami.is/*']});
+ let cacheHits=0;
+ cdp.on('Network.requestServedFromCache',()=>cacheHits++);
  const tap=q=>p.locator(q).tap();
  const ready=async()=>{
   await p.locator('.camp-actions .gold').waitFor({timeout:25000});
@@ -38,7 +44,6 @@ try{
  await tap('.choose-seed');
  await tap('.prepare-footer button');
  await p.locator('canvas').waitFor();
- const cdp=await p.context().newCDPSession(p);
  const touch=(type,x)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y:480,id:1}]:[]});
  for(const [a,b] of [[72,125],[320,267]]){
   await touch('touchStart',a);await touch('touchMove',b);
@@ -65,7 +70,7 @@ try{
  assert.equal(await p.locator('.forge-shop-row[data-frame]').count(),4);
  assert.deepEqual(errors,[]);
  const report={url:url.href,version,images:images.length,audio:Object.keys(audioWeights).length,
-  dualTouchMovement:true,pauseAndResume:true,savedCheckpoint:true,retreat:true,frames:true,soundSwitch:true,errors};
+  cacheHits,dualTouchMovement:true,pauseAndResume:true,savedCheckpoint:true,retreat:true,frames:true,soundSwitch:true,errors};
  writeFileSync(out+'/result.json',JSON.stringify(report,null,2));console.log(report);
 } catch(e){console.error(errors.slice(0,10),received.size);throw e}
 finally{await browser.close()}
