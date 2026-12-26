@@ -35,7 +35,7 @@
 
 夜晚泳池、屋顶花园使用独立生成背景。弹道拖尾、伤害数字、拾取漂浮、地面阴影、震屏与首领预警由 Canvas 渲染；角色肢体动作使用实际连续帧。
 
-`public/assets/game/audio/` 含 17 个事件音效与 1 个 38.4 秒循环配乐，均由 `scripts/generate-audio.py` 原创合成，无第三方音频。用户点击出发后解锁音频；音效、音乐可分别关闭，暂停和切后台停止配乐。音效限制并发与同类重复频率。
+最初的 17 个事件音效与单曲配乐已由文末的 ChatGPT Sound 录音替换。
 
 ## v0.4.0 主角与稳定步态
 
@@ -49,7 +49,7 @@
 
 Twenty plant icons, eight four-frame zombie walk strips and grass terrain were generated with the built-in image_gen tool. Sources, exact prompts, foot anchors and normalization are recorded in [V06-ART-PROMPTS.md](docs/V06-ART-PROMPTS.md) and [v06-art-sources.json](docs/v06-art-sources.json). Contact shadows, telegraphs, currency facets and projectile trails are native Canvas graphics. New impact/loot timbres use Web Audio synthesis.
 
-Original PvZ music is available through Laura Shigihara's official Bandcamp embed, not a bundled or rehosted recording. Attribution and the official source link are visible in the music box. The existing `garden-loop.wav` remains clearly labeled as the offline garden music.
+The music box retains the optional Laura Shigihara Bandcamp player. It requires a manual load and playback. The game ships its own recordings.
 
 
 ## v0.9 发行资源与功能动作
@@ -58,8 +58,29 @@ Original PvZ music is available through Laura Shigihara's official Bandcamp embe
 
 八种新增敌人的四帧 walk 图集继续用于行走；`enemy-animation.ts` 与渲染器对同一美术切片进行躯干、手臂、腿部姿态变换，表达 windup、strike、hurt、death。没有在本版新绘制攻击/死亡图集，不能把这些运行时姿态描述为新增原画帧。
 
-`scripts/generate-music-states.py` 生成 camp-loop（22.4 秒）、elite-loop（17.28 秒）、boss-loop（15.36 秒）三段原创合成配乐，配合原 garden-loop（38.4 秒）。所有受控音乐都不是 PvZ 原声。原声仅沿用 Laura Shigihara 官方 Bandcamp 播放器，无下载、重新托管或跨域控制。
+旧版营地、花园、精英、首领共四段合成曲已退役。
 
 ## v0.10 generated artwork
 
 `assets/source-v10/` contains the built-in image model outputs: plantless Dave, three bosses, four animated impact families, 16 projectiles, 12 biome props, 2 terrain tiles and 4 pickups. Prompts and sources: `docs/v10-art-sources.json`. `scripts/prepare-v10-assets.mjs` normalizes shared foot anchors and creates runtime WebP atlases. Balloon/imp use the original source with corrected nonuniform row boundaries. No procedural SVG replacements are used for these assets.
+
+## 花园音乐盒与战斗音效
+
+ChatGPT Sound 为项目生成了六首独立的器乐曲和五组音效素材。配乐按整小节循环。营地《温室早茶》40 秒，后院《豌豆快步》48 秒，泳池《月光水纹》48 秒，屋顶《追风舞曲》45 秒，精英《林间伏击》30 秒，首领《巨兽进行曲》40 秒。游戏内的原创素材均可在预加载后离线播放。
+
+五组素材分别为发射、冲击、奖励、元素和短乐句。剪辑按瞬态定位，叠加、移调和均衡后导出 59 个独立音效，覆盖全部 23 种主动植物。发射、回程、落地、护盾挡击和三种元素反应分开触发。受伤和冲锋警告会暂时降低常规战斗声和配乐。首领战优先于精英战，击败首领播放胜利短句，无尽模式继续。
+
+本轮选出 26 个音效重新混音。蓄力改用敲击和低音提示，移除狂怒、召唤和首领录音中的尖声。其余 22 项重配音层并在电平匹配后经过 3.2 kHz 二阶低通和 0.76 增益。其余音效与六首配乐保持不变。试听页的五组中文名称和调整清单在 `src/game/sound-library.ts`，波形与时长直接读取解码结果。
+
+发行资源在 `public/assets/game/audio/`，六个 MP3 采用 44.1 kHz 立体声和 112 kbps，音效采用 24 kHz 单声道 PCM16。制作脚本只需在修改母带时运行，常规构建直接读取成品。原录音在本机单独保留。需要重做时，在含有 camp、garden、pool、roof、elite、boss、shots、impact、reward、powers、bells 同名 WAV 的目录上运行下列命令，需安装 ffmpeg、numpy、scipy 和 soundfile。
+
+```sh
+python3 scripts/master-audio.py .artifacts/sound/raw .artifacts/sound/mix --masters .artifacts/sound/export
+cp .artifacts/sound/mix/*.mp3 .artifacts/sound/mix/*.wav public/assets/game/audio/
+node scripts/prepare-asset-manifest.mjs
+node --test tests/soundtrack.test.mjs tests/audio-priority.test.mjs tests/music-transport.test.mjs
+node scripts/check-av-assets.mjs
+pnpm run build
+```
+
+旧存档曾默认选择手动播放器，也会自动保存这个默认值。首次迁移时启用新版配乐并保留静音、音量、无障碍和出战池设置。之后选择的音乐来源将保留。作者官方播放器需自行载入并手动控制，未打包外部原声。

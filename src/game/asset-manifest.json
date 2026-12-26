@@ -160,10 +160,6 @@
     "bytes": 26364
   },
   {
-    "path": "release/button.webp",
-    "bytes": 12714
-  },
-  {
     "path": "release/cabbage.webp",
     "bytes": 18010
   },
@@ -348,10 +344,6 @@
     "bytes": 1668
   },
   {
-    "path": "release/parchment.webp",
-    "bytes": 42296
-  },
-  {
     "path": "release/pea.webp",
     "bytes": 24444
   },
@@ -374,10 +366,6 @@
   {
     "path": "release/seed-v2.webp",
     "bytes": 40574
-  },
-  {
-    "path": "release/sign.webp",
-    "bytes": 20026
   },
   {
     "path": "release/snapdragon.webp",
@@ -414,9 +402,5 @@
   {
     "path": "release/walnut.webp",
     "bytes": 19774
-  },
-  {
-    "path": "release/wood-v2.webp",
-    "bytes": 2476
   }
 ]

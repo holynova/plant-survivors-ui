@@ -1,198 +1,173 @@
-/* Painted brass and blue enamel. Geometry stays on the reference board. */
-.garden-app.forge-ui {
-  --shine:color-mix(in srgb,var(--forge-white) 36%,transparent);
-  --shade:color-mix(in srgb,var(--color-forge-inset) 70%,transparent);
-  --brass:linear-gradient(180deg,var(--color-sun-light),var(--color-forge-amber-light) 14%,var(--forge-gold) 63%,var(--color-forge-amber-edge));
-  --enamel:linear-gradient(165deg,var(--color-forge-edge),var(--forge-panel) 63%,var(--color-forge-inset));
-  --rays:repeating-conic-gradient(from 5deg at 45% 54%,transparent 0deg 13deg,color-mix(in srgb,var(--color-white) 9%,transparent) 14deg 22deg);
-  --inlay:inset 0 2px var(--shine), inset 0 -3px var(--shade),0 2px 0 var(--color-forge-inset);
+/* Maps and heroes share a single-choice interaction. */
+:is(.forge-map-scroll,.forge-heroes-scroll) .game-scroll-content{height:100%;padding:5px 2px 10px}
+.forge-map-list,.forge-hero-list{display:grid;gap:var(--gap);height:100%;grid-template-rows:repeat(3,minmax(132px,1fr))}
+.garden-app :is(.forge-map-tile,.forge-hero-card){
+ position:relative;isolation:isolate;overflow:hidden;justify-content:flex-start;text-align:left;
+ border:2px solid var(--night);border-radius:22px;background:var(--tile);box-shadow:var(--depth)}
+.garden-app :is(.forge-map-tile,.forge-hero-card)[aria-pressed=true]{border:3px solid var(--lime);box-shadow:0 0 0 2px var(--night),0 4px var(--night);color:var(--cream)}
+.garden-app .forge-map-tile{align-items:flex-end;padding:clamp(12px,3.9vw,23px)}
+.forge-map-tile>.art,.result-scene.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.forge-map-tile::before,.result-hero::before{position:absolute;content:"";inset:0;z-index:-1;
+ background:linear-gradient(to top,var(--night),var(--shadow) 39%,transparent 78%)}
+.forge-map-tile:disabled>.art{filter:saturate(.4) brightness(.78)}
+.map-index,.garden-app :is(.forge-map-tile,.forge-hero-card) .check{position:absolute;top:10px;right:10px;border-radius:18px;background:var(--lime);
+ font-size:13px;padding:3px 8px;border:1px solid var(--night);display:flex;gap:3px;width:auto;height:27px;align-items:center}
+.map-index{left:12px;right:auto;background:var(--night);letter-spacing:.08em;color:var(--honey)}
+.map-tile-caption{display:grid;gap:4px;text-shadow:0 2px 3px var(--night)}
+.map-tile-caption b,.forge-hero-copy b{font-size:clamp(21px,6vw,31px);letter-spacing:.04em}
+.map-tile-caption small,.forge-specimen-lock,.forge-locked,.forge-owned{display:flex;align-items:center;gap:4px;font-size:14px}
+.garden-app :is(.map-tile-caption,.forge-locked,.forge-owned) svg{width:16px;height:16px}
+.forge-hero-portrait{align-self:stretch;width:41%;position:relative;flex:none;
+ background:radial-gradient(ellipse at 46% 66%,var(--edge),transparent 70%)}
+.forge-hero-portrait .art{position:absolute;bottom:0;left:0;width:100%;height:96%;object-position:bottom center;filter:drop-shadow(0 4px 4px var(--shadow))}
+.forge-hero-copy{display:grid;gap:3px;font-size:14px}
+.forge-hero-copy small,.forge-hero-copy>span{color:var(--pale)}
+.forge-hero-copy strong{color:var(--honey)}
+.forge-hero-card[aria-pressed=true] .forge-hero-copy b{color:var(--lime)}
+.route-hint{flex:none;padding:2px 4px 5px}
+@media(orientation:landscape){
+ .page:is(.forge-map,.forge-heroes){width:min(100%,1080px)}
+ .forge-map-list,.forge-hero-list{grid-template-rows:minmax(216px,1fr);grid-template-columns:repeat(3,minmax(0,1fr));max-height:580px}
+ .garden-app .forge-hero-card{flex-direction:column;align-items:stretch}
+ .forge-hero-portrait{flex:auto;width:100%}
+ .forge-hero-copy{text-align:center;padding:8px 3px 16px;background:var(--deep)}
 }
-.forge-ui .game-frame:not(.view-lobby,.view-battle) {
-  background:radial-gradient(ellipse at 18% 0%,var(--forge-border),transparent 56%),
-    radial-gradient(ellipse at 90% 85%,var(--forge-panel),transparent 60%),var(--color-forge-inset);
-}
-.forge-ui .page .sign::before {
-  background:linear-gradient(115deg,transparent 49%,var(--shine) 49.5%,transparent 54%,transparent 57%,var(--shine) 58%,transparent 60%),
-    linear-gradient(164deg,var(--color-forge-electric),var(--color-forge-blue) 42%,var(--forge-panel));
-  box-shadow:inset 0 2px var(--color-forge-line),inset 0 -3px var(--color-forge-amber-light),inset 0 -6px var(--color-forge-inset);
-}
-.forge-ui .page .sign h1 {letter-spacing:.03em;text-shadow:0 2px var(--forge-border),0 4px var(--color-forge-inset);}
-.forge-ui .sign .back,.forge-ui .camp-settings,.forge-ui .camp-rail button,.forge-ui .hud-topline > button {
-  background:var(--enamel);border-color:var(--color-forge-line);box-shadow:var(--inlay);
-}
-.forge-ui .gold,.forge-ui .camp-actions .gold {
-  position:relative;isolation:isolate;
-  background:radial-gradient(ellipse at 50% 96%,var(--color-forge-amber-light),transparent 48%),
-    linear-gradient(170deg,var(--shine) 0 34%,transparent 35%),var(--brass);
-  border-color:var(--color-sun-light);
-  box-shadow:inset 0 2px var(--color-white),inset 0 -5px var(--color-forge-amber-edge),
-    inset 0 -8px var(--forge-gold),0 0 0 2px var(--color-wood-dark),0 5px var(--color-forge-inset),0 9px 13px var(--shade);
-  text-shadow:0 2px var(--color-forge-amber-light);
-}
-.forge-ui .gold:enabled:active,.forge-ui .camp-rail button:active {filter:brightness(1.15);box-shadow:inset 0 4px var(--shade);}
-.forge-ui .camp-actions .gold::after {
-  content:"";position:absolute;inset:5% 2% 10%;border:2px solid var(--shine);border-radius:inherit;
-  background:radial-gradient(circle at 6% 50%,var(--color-sun-light) 2px,var(--color-forge-amber-edge) 3px,transparent 5px),
-    radial-gradient(circle at 94% 50%,var(--color-sun-light) 2px,var(--color-forge-amber-edge) 3px,transparent 5px);
-  pointer-events:none;z-index:-1;
-}
-.forge-ui .camp-scenery::after {
-  background:linear-gradient(0deg,var(--color-forge-inset),transparent 32%),
-    radial-gradient(ellipse at 54% 42%,transparent 40%,var(--shade) 110%);
-}
-.forge-ui .camp-scenery::before {
-  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(circle at 24% 31%,var(--color-sun-light) 1px,transparent 3px),
-    radial-gradient(circle at 76% 22%,var(--color-white) 1px,transparent 2px),
-    radial-gradient(circle at 43% 68%,var(--color-sun-light) 1px,transparent 4px);
-  background-size:163px 194px,195px 267px,237px 315px;
-  mask-image:linear-gradient(transparent 8%,var(--color-black) 30%,transparent 79%);
-}
-@media (prefers-reduced-motion:no-preference) {
-  .forge-ui:not(.reduced) .camp-scenery::before {animation:camp-dust 8s ease-in-out infinite alternate;}
-}
-@keyframes camp-dust {from{opacity:.38;transform:translateY(2%)}to{opacity:.95;transform:translateY(-5%)}}
-.forge-ui .camp-top {background:linear-gradient(165deg,var(--forge-panel),var(--shade));box-shadow:inset 0 -2px var(--forge-border),0 4px 10px var(--shade);}
-.forge-ui .camp-settings .art {width:32px;height:32px;}
-.forge-ui .camp-rail button:first-child {background:var(--brass);border-color:var(--color-sun-light);box-shadow:inset 0 -3px var(--color-forge-amber-edge),0 3px var(--color-forge-inset);}
-.forge-ui .camp-rail button .art {width:clamp(27px,calc(22 * var(--fu,1.5px)),55px);height:clamp(27px,calc(22 * var(--fu,1.5px)),55px);}
-.forge-ui .camp-rail button .art,.forge-ui .forge-wallet .art,.forge-ui .camp-settings .art {filter:drop-shadow(0 2px 1px var(--shade));}
-.forge-ui .forge-wallet > span {background:var(--color-forge-inset);box-shadow:inset 0 2px 4px var(--shade),0 1px 0 var(--shine);}
-
-/* Framed map paintings, character spotlights and collectible plant cards. */
-.forge-ui .forge-map-tile {isolation:isolate;}
-.forge-ui .forge-map-tile::after {
-  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  box-shadow:inset 0 0 0 2px var(--shine),inset 0 -36px 32px var(--shade);
-}
-.forge-ui .forge-map-tile .map-tile-caption {z-index:1;}
-.forge-ui .forge-map-tile[aria-pressed=true],.forge-ui .forge-hero-card[aria-pressed=true] {
-  border-color:var(--forge-gold);box-shadow:inset 0 0 0 2px var(--color-sun-light),0 3px var(--color-wood-dark),0 5px 10px var(--shade);
-}
-.forge-ui .forge-hero-card {
-  --accent:var(--color-forge-amber-edge);
-  background:radial-gradient(ellipse at 20% 40%,var(--accent),transparent 52%),var(--enamel);
-  box-shadow:var(--inlay);
-}
-.forge-ui .forge-hero-card[data-hero=flora] {--accent:var(--color-forge-mint-dark);}
-.forge-ui .forge-hero-card[data-hero=rusty] {--accent:var(--color-forge-blue);}
-.forge-ui .forge-hero-portrait {
-  background:var(--rays),radial-gradient(ellipse at 45% 54%,var(--color-sun-light),transparent 68%);
-  border-radius:inherit;mask-image:linear-gradient(to right,var(--color-black) 78%,transparent 99%);
-}
-.forge-ui .forge-hero-portrait img {filter:drop-shadow(2px 3px 2px var(--shade));}
-.forge-ui .forge-hero-portrait b {background:linear-gradient(transparent,var(--shade) 32%,var(--forge-navy));}
-.forge-ui .forge-hero-card[aria-pressed=true] .forge-hero-portrait b {color:var(--color-sun-light);}
-.forge-ui .forge-hero-selected {background:var(--brass);box-shadow:inset 0 2px var(--color-white),0 2px var(--shade);color:var(--color-wood-dark);}
-.forge-ui .starter-grid .plant-card {
-  background:radial-gradient(ellipse at 50% 34%,var(--forge-border),transparent 53%),var(--enamel);
-  box-shadow:var(--inlay);
-}
-.forge-ui .starter-grid .plant-card.selected {
-  background:var(--rays),radial-gradient(ellipse at 50% 34%,var(--color-leaf-light),var(--color-forge-mint-dark) 38%,var(--forge-navy) 75%);
-  border-color:var(--forge-mint);box-shadow:inset 0 0 0 2px var(--color-leaf-pale),0 2px var(--color-forge-inset);
-}
-.forge-ui .starter-grid .plant-card:not(.plant-locked) .art,.forge-ui .upgrade-art .art {filter:drop-shadow(0 3px 2px var(--shade));}
-.forge-ui .forge-pool-slot {background:radial-gradient(var(--forge-border),var(--color-forge-inset));box-shadow:inset 0 2px 4px var(--shade);}
-.forge-ui .forge-pool-slot.is-starter {background:var(--brass);}
-.forge-ui .upgrade-choice .upgrade-art {background:var(--rays),radial-gradient(var(--color-leaf-pale),var(--color-leaf) 54%,var(--color-leaf-dark));}
-.forge-ui .upgrade-choice[data-evolution=true] {background:var(--brass);border-color:var(--color-sun-light);}
-.forge-ui .upgrade-choice[data-evolution=true] .upgrade-art {background:var(--rays),var(--brass);}
-.forge-ui .upgrade-copy strong {background:linear-gradient(var(--forge-white),var(--forge-paper));}
-.forge-ui .upgrade-copy > span {box-shadow:inset 0 2px 0 var(--color-forge-paper-edge);}
-.forge-ui :is(.forge-settings-card,.tutorial-lesson,.forge-result-reward,.pause-scroll .paper) {
-  box-shadow:inset 0 2px var(--shine),inset 0 -3px var(--color-forge-paper-edge),0 3px var(--color-forge-inset);
-}
-@media (orientation:portrait) {
-  .forge-ui .starter-grid .plant-card {padding-inline:calc(1.5 * var(--fu));}
-  .forge-ui .starter-grid .plant-card b {font-size:calc(8.4 * var(--fu));}
+@media(max-height:510px),(max-width:359px){
+ .forge-hero-copy,.map-tile-caption small,.route-hint{font-size:12px;gap:1px}
+ .map-tile-caption b,.forge-hero-copy b{font-size:19px}
+ .forge-hero-copy{padding-block:4px 8px}
+ .garden-app .forge-hero-card .check{top:5px;right:5px;width:25px;height:25px;justify-content:center}
+ .forge-hero-copy small{font-size:11px}
 }
 
-/* All charge and health fills retain the live simulation's progress and timing. */
-.forge-ui .hud-topline .hud-life,.forge-ui .hud-topline time {
-  background:var(--enamel);box-shadow:var(--inlay);border-radius:var(--radius-control);
+/* Illustrated index, lessons, nursery and seed market. */
+.forge-guide-count{color:var(--pale);font-size:14px}
+.forge-guide-count b{color:var(--lime)}
+.guide-grid .plant-card small{color:var(--pale);font-size:12px}
+.forge-specimen{max-width:590px;margin:auto}
+.forge-specimen-stage{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;
+ background:radial-gradient(closest-side,var(--teal),transparent);padding-block:10px}
+.forge-specimen-stage>.art{height:clamp(140px,32cqh,288px);width:100%;filter:drop-shadow(0 6px 6px var(--shadow))}
+.forge-specimen>h2{text-align:center;margin:0 0 20px;color:var(--honey);font-size:27px}
+.forge-specimen-info,.forge-preview{display:grid;gap:12px;line-height:1.65}
+.forge-tags{display:flex;gap:6px;flex-wrap:wrap}
+.forge-tags span{font-size:14px;background:var(--pine);color:var(--cream);border-radius:12px;padding:3px 10px}
+.forge-specimen-lock{color:var(--color-danger-dark)}
+.forge-preview{border-top:2px dashed var(--sand);padding-top:10px;gap:4px;font-size:15px}
+.forge-preview-art,.forge-evolution-art{display:flex;align-items:center;justify-content:center;gap:14px}
+.forge-preview-art .art{width:30%;height:82px}
+.forge-shop-header{display:grid;gap:8px}
+.forge-shop-header .forge-wallet{justify-content:center}
+.forge-shop-list,.tutorial-lessons,.forge-build-scroll .game-scroll-content,.forge-result-scroll .game-scroll-content{
+ display:grid;gap:var(--gap)}
+.tutorial-lesson,.forge-shop-row,.forge-build-item{display:flex;align-items:center;gap:12px}
+.tutorial-lesson>.art{width:23%;height:74px;border-radius:14px}
+.tutorial-lesson p,.forge-shop-copy p{font-weight:550;font-size:15px;line-height:1.6;margin-top:4px}
+.forge-shop-row{padding:10px 12px 12px 7px;gap:7px}
+.forge-shop-row>.art{width:19%;height:62px}
+.forge-shop-row h2{font-size:16px}.forge-shop-copy small{color:var(--dim);font-size:13px}
+.forge-shop-copy p{font-size:13px}
+.forge-owned,.forge-shop-row .forge-price{margin-left:auto;color:var(--color-leaf-dark);flex:none}
+.forge-shop-row .forge-price{display:grid;gap:0;min-width:86px;padding:6px 8px;border-radius:14px;border:2px solid var(--ink);
+ font-size:15px;color:var(--color-wood-dark);background:var(--bronze);box-shadow:inset 0 -3px var(--ochre),0 2px var(--ink)}
+.forge-price span{display:flex;align-items:center;justify-content:center;gap:2px}
+.forge-price img{width:20px;height:20px}
+.forge-price:has(small){filter:saturate(.6)}
+.shop-notice{min-height:26px;padding:0}
+@media(min-width:760px){
+ .forge-shop-list,.tutorial-lessons{grid-template-columns:1fr 1fr}
+ .forge-shop-header{display:flex;justify-content:space-between}.forge-shop-header h1{margin-left:64px}
 }
-.forge-ui .hud-life > .art {width:calc(12 * var(--fu,1.5px));height:calc(12 * var(--fu,1.5px));}
-.forge-ui .hud-life > b {color:var(--color-sun-light);}
-.forge-ui .hud-life .health-meter {background:var(--color-danger-dark);box-shadow:0 0 0 2px var(--color-forge-inset);}
-.forge-ui .hud-life .health-meter .health-fill {
-  background:linear-gradient(var(--color-danger-light),var(--color-forge-danger) 25%,var(--color-danger) 62%,var(--color-danger-dark));
-}
-.forge-ui .hud-life .health-value {text-shadow:0 1px 2px var(--color-forge-inset),0 -1px 1px var(--color-danger-dark);}
-.forge-ui .hud-life .health-meter.is-low {box-shadow:0 0 0 2px var(--color-danger-light);}
-.forge-ui .live-arena.hud-a .minimal-dock {
-  background:var(--enamel);border-color:var(--color-forge-line);box-shadow:var(--inlay);
-}
-.forge-ui .live-arena.hud-a .minimal-dock .plant-card {
-  background:radial-gradient(ellipse at 50% 40%,var(--forge-border),var(--color-forge-inset) 79%);
-  border-radius:var(--radius-control);box-shadow:inset 0 2px 3px var(--shade),0 1px 1px var(--shine);
-}
-.forge-ui .live-arena.hud-a .minimal-dock .plant-card[data-awake=true] {
-  background:var(--rays),radial-gradient(var(--color-forge-amber-edge),var(--color-forge-inset) 80%);
-  box-shadow:inset 0 0 0 1px var(--forge-gold);
-}
-.forge-ui .minimal-dock .plant-card[data-awake=true] .dock-level {background:var(--brass);color:var(--color-forge-inset);}
-.forge-ui .live-arena.hud-a .minimal-dock .cooldown-track {
-  background:var(--color-leaf-dark);border-radius:var(--radius-pill);box-shadow:0 0 0 1px var(--color-forge-inset),0 2px var(--shine);
-}
-.forge-ui .live-arena.hud-a .minimal-dock .cooldown-track i {background:linear-gradient(var(--color-leaf-pale),var(--forge-mint) 45%,var(--color-leaf));}
-@media (orientation:portrait) {
-  .forge-ui .hud-xp i {background:linear-gradient(var(--forge-paper),var(--color-magic) 45%,color-mix(in srgb,var(--color-magic) 70%,var(--forge-navy)));}
-  .forge-ui .live-arena.hud-a .minimal-dock:not(:has(:nth-child(6))) {
-    width:max-content;max-width:var(--fw);gap:calc(2 * var(--fu));padding-inline:calc(4 * var(--fu));
-  }
+@media(max-width:360px){
+ .forge-shop-row{gap:6px;padding-inline:5px 8px}.forge-shop-row h2{font-size:15px}
+ .forge-shop-row .forge-price{padding-inline:4px;font-size:13px}
+ .forge-price img{width:16px;height:16px}
+ .tutorial-lesson{padding:12px}
 }
 
-/* The hint is a sibling of the dock, so share its board scale explicitly. */
-@media (orientation:portrait) {
-  .forge-ui .live-arena.hud-a .touch-hint {
-    --fu:min(calc(100cqw / 202),calc(100cqh / 408));
-    bottom:calc((100% - 408 * var(--fu)) / 2 + 74 * var(--fu));
-  }
+/* Settings and listening room. */
+.forge-settings{display:grid;gap:14px;width:min(100%,530px);margin:auto}
+.forge-settings-card,.forge-audio-options,.forge-damage,.pause-encounters,.replacement{
+ background:var(--tile);border-radius:18px;box-shadow:var(--rim);border:1px solid var(--night);padding:8px 15px}
+.forge-settings-card h2{color:var(--honey);padding:6px 0}
+.forge-volume,.forge-settings .forge-setting-row{display:flex;justify-content:space-between;align-items:center;
+ width:100%;gap:12px;min-height:58px;font-size:16px;border-top:1px solid var(--line)}
+.forge-volume span{display:flex;gap:6px;align-items:center}
+.forge-volume input{appearance:none;cursor:pointer;min-width:60px;flex:1;max-width:65%;height:44px;margin:0;
+ background:linear-gradient(to right,var(--lime) var(--volume),var(--night) var(--volume)) left center/100% 8px no-repeat}
+.forge-volume input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:var(--cream);border:2px solid var(--night);box-shadow:0 2px var(--shadow)}
+.forge-volume input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--cream);border:2px solid var(--night)}
+.forge-setting-row span{font-size:14px;padding:4px 11px;background:var(--night);color:var(--pale);border-radius:10px}
+.forge-setting-row[aria-checked=true] span{background:var(--lime);color:var(--night)}
+.garden-app summary{line-height:1.5;padding-block:11px}
+.forge-audio-options .forge-music-open{width:100%;margin:7px 0 12px}
+.original-music{position:absolute;inset:0;z-index:var(--layer-music);display:none;
+ padding:calc(var(--safe-top) + 10px) calc(var(--safe-right) + 12px) calc(var(--safe-bottom) + 10px) calc(var(--safe-left) + 12px);
+ background:var(--shadow);place-items:center}
+.original-music.is-open{display:grid;grid-template-rows:minmax(0,1fr)}
+.original-music>.paper{width:min(100%,472px);max-height:100%;display:grid;gap:14px;text-align:center;grid-template-columns:minmax(0,1fr)}
+.original-music :is(select,iframe){width:100%;min-height:44px;border:0;border-radius:10px}
+.original-music iframe{height:200px}.original-music a{color:var(--pine)}
+.music-help{font-size:14px}.score-picker{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.score-picker button{background:var(--pine)}
+@media(max-width:360px){.original-music .paper{padding:10px}.score-picker button svg{width:16px}}
+
+/* In-run details and results. */
+.forge-build .paper h2,.forge-result-take h2{margin-bottom:9px}
+.forge-build-loadout .forge-pool-strip{justify-content:flex-start;gap:10px}
+.forge-build-loadout img{height:52px;width:13%}
+.build-combos article,.forge-build-item{padding:10px 0;border-top:1px solid var(--sand)}
+.build-combos header,.damage-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.build-combos article[data-tier="0"]{color:var(--dim)}
+.build-combos header strong,.combo-results{font-size:14px;color:var(--color-leaf-dark)}
+.forge-build-item img,.damage-row img{width:44px;height:44px}
+.forge-build-item small{display:block;color:var(--dim)}
+.forge-build-item strong{margin-left:auto}
+.forge-abandon{justify-content:center}
+.forge-result{max-width:628px}
+.result-hero{position:relative;overflow:hidden;isolation:isolate;border:2px solid var(--night);
+ border-radius:24px;box-shadow:var(--depth);height:clamp(120px,21cqh,215px);
+ display:flex;align-items:flex-end;justify-content:flex-end;padding:18px;text-align:right;text-shadow:0 2px var(--night)}
+.result-hero .result-portrait{width:43%;height:100%;object-position:center bottom;position:absolute;left:2%;bottom:0}
+.result-hero span{font-size:14px}.result-hero h1{font-size:clamp(28px,8vw,42px);color:var(--honey);margin-top:3px}
+.result-stats,.forge-result-reward{display:flex;align-items:center;justify-content:space-around;text-align:center}
+.result-stats{border-radius:16px;background:var(--tile);padding:10px 0;box-shadow:var(--rim)}
+.result-stats>div{display:grid;width:50%;font-size:14px;color:var(--pale)}
+.result-stats>div+div{border-left:1px solid var(--line)}
+.result-stats strong{font-size:26px;color:var(--cream)}
+.forge-result-take{background:var(--paper);color:var(--ink);border-radius:18px;padding:14px 8px;text-align:center;box-shadow:inset 0 -4px var(--sand)}
+.forge-result-take h2{font-size:16px}
+.forge-result-reward>div{display:grid;justify-items:center;width:33%}
+.forge-result-reward img{height:clamp(38px,6.7cqh,64px);width:60px}
+.forge-result-reward b{font-size:20px}
+.forge-result-progress{color:var(--pale);text-align:center;font-size:14px}
+.forge-result .result-plan{background:var(--tile);color:var(--lime);box-shadow:var(--rim);gap:10px;padding-block:6px}
+.result-plan .art{height:44px;width:44px}
+.damage-row{font-size:14px}.damage-row meter{flex:1;min-width:10px}
+@media(orientation:landscape) and (min-width:760px){
+ .forge-result{max-width:970px}
+ .forge-result-scroll .game-scroll-content{grid-template-columns:1fr 1fr;align-items:start}
+ .result-hero{grid-row:span 2;height:100%}
+ .forge-result-take{grid-column:1}
+ .forge-result .result-plan{grid-column:2;grid-row:2}
+ .forge-damage{grid-column:1/-1}
 }
-@media (orientation:landscape) and (min-height:601px) {
-  .forge-ui .camp-scenery .camp-backdrop {object-position:center 21%;}
-  .forge-ui .game-frame > .page:not(.forge-camp) {max-width:820px;margin-inline:auto;}
-  .forge-ui .forge-camp .camp-dave {
-    width:60%;height:74%;left:20%;right:auto;bottom:12%;object-position:center bottom;
-  }
-  .forge-ui .forge-camp:has(.cream-button) .camp-dave {height:67%;bottom:19%;}
-  .forge-ui .forge-camp .camp-actions {inset:auto 0 4%;width:min(410px,55%);margin:auto;}
-  .forge-ui .forge-camp .camp-rail {left:6%;gap:14px;}
-  .forge-ui .camp-rail button {width:76px;height:74px;}
-  .forge-ui .camp-rail button .art {width:44px;height:44px;}
-  .forge-ui .camp-rail button span {font-size:14px;}
-  .forge-ui .forge-footer {width:min(100%,380px);margin-inline:auto;}
-  .forge-ui .forge-map-list,.forge-ui .forge-hero-list {
-    max-width:610px;margin-inline:auto;gap:clamp(10px,1.6vh,24px);padding:10px;
-  }
-  .forge-ui .forge-map-tile,.forge-ui .forge-hero-card {aspect-ratio:auto;height:clamp(138px,23vh,246px);}
-  .forge-ui .forge-map-condition {max-width:610px;margin-inline:auto;text-align:center;}
-  .forge-ui .map-tile-caption strong,.forge-ui .forge-hero-portrait b {font-size:24px;}
-  .forge-ui .forge-hero-card {grid-template-columns:50% 1fr;}
-  .forge-ui .forge-hero-portrait img {object-position:center bottom;}
-  .forge-ui .forge-hero-copy {gap:12px;}
-  .forge-ui .forge-hero-copy > span {font-size:18px;}
-  .forge-ui .starter-grid {grid-template-columns:repeat(auto-fill,minmax(130px,1fr));}
-  .forge-ui .starter-grid .plant-card {min-height:155px!important;}
-  .forge-ui .starter-grid .art {height:85px;}
-  .forge-ui .hud-topline,.forge-ui .live-arena.hud-a .encounter-bar {max-width:520px;margin-inline:auto;}
-  .forge-ui .hud-life .health-meter {height:18px;}
-  .forge-ui .hud-life .health-value {display:flex;font-size:13px;justify-content:center;align-items:center;}
-  .forge-ui .hud-life .health-value > span {display:none;}
-  .forge-ui .live-arena.hud-a .minimal-dock {height:76px;}
-  .forge-ui .live-arena.hud-a .minimal-dock .plant-card {height:64px;width:58px;}
-  .forge-ui .live-arena.hud-a .minimal-dock .art {height:44px;width:44px;}
-  .forge-ui .live-arena.hud-a .minimal-dock .cooldown-track {height:6px;width:46px;}
-  .forge-ui .live-arena.hud-a .touch-hint {bottom:105px;max-width:400px;margin:auto;}
-}
-.forge-ui .forge-hero-card[data-hero=dave] .forge-hero-portrait img {
-  mask-image:linear-gradient(to right,var(--color-black) 85%,transparent 96%);
-}
-@media (orientation:landscape) and (max-height:600px) {
-  .forge-ui .camp-actions .gold::after {background:none;}
-  .forge-ui .camp-actions .gold span {font-size:clamp(25px,5vw,40px);}
-  .forge-ui .camp-actions .gold svg {width:28px;height:28px;}
-  .forge-ui .live-arena.hud-a .minimal-dock .dock-level {font-size:9px;right:-1px;top:-3px;}
-  .forge-ui .live-arena.hud-a .minimal-dock .art {width:28px;height:28px;margin-top:4px;}
-}
+
+/* Full-bleed splash, with live asset progress. */
+.loading-screen{z-index:var(--layer-loading);background:var(--night)}
+.loading-safe{position:absolute;inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left)}
+.loading-composition{position:relative;width:min(100%,620px);margin:auto;height:100%}
+.loading-composition img{position:absolute;left:50%;transform:translateX(-50%)}
+.loading-composition .forge-loading-logo{top:6%;width:74%;height:26%;z-index:1}
+.forge-loading-dave{bottom:0;max-width:95%;height:72%;object-position:bottom center}
+.forge-loading-content{position:absolute;left:6%;right:6%;bottom:7%;background:var(--tile);
+ padding:14px 18px;border:2px solid var(--night);border-radius:22px;text-align:center;box-shadow:var(--depth)}
+.forge-loading-content h1{font-size:19px}
+.loading-track{position:relative;border-radius:12px;background:var(--night);height:23px;overflow:hidden;margin:9px 0 4px}
+.loading-track i{display:block;background:linear-gradient(var(--lime),var(--mint));height:100%}
+.loading-track b{position:absolute;inset:0;font-size:15px;text-shadow:1px 1px var(--night),-1px -1px var(--night),1px -1px var(--night),-1px 1px var(--night)}
+.forge-loading-content .gold{margin:12px auto 0}
+.garden-app .art[src$="portrait-dave.webp"]{clip-path:inset(0 2% 0 0)}
+.forge-hero-portrait .art{height:98%;width:109%;left:-8%}
+.door-art{display:grid;position:relative;place-items:center}
+.door-art span{position:absolute;background:var(--shadow);bottom:10%;right:20%;font-size:24px}

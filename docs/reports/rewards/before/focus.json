@@ -1,0 +1,2757 @@
+{
+  "variant": "focus",
+  "cap": 360,
+  "summary": {
+    "runs": 27,
+    "firstUpgrade": 21.2,
+    "before30": 25,
+    "level": 15,
+    "kills10": 4,
+    "dead": 5,
+    "bossReached": 27,
+    "firstBoss": 12,
+    "secondBoss": 2,
+    "boosts": 0,
+    "elite": {
+      "count": 168,
+      "within3": 123,
+      "within10": 128,
+      "nextLevel3": 25,
+      "groundAtEnd": 9,
+      "heal": 5,
+      "share": 6.67,
+      "distance": 95.46
+    },
+    "boss": {
+      "count": 14,
+      "within3": 2,
+      "within10": 3,
+      "nextLevel3": 1,
+      "groundAtEnd": 0,
+      "heal": 2,
+      "share": 9.4,
+      "distance": 282.32
+    }
+  },
+  "groups": {
+    "1": {
+      "runs": 27,
+      "firstUpgrade": 21.2,
+      "before30": 25,
+      "level": 15,
+      "kills10": 4,
+      "dead": 5,
+      "bossReached": 27,
+      "firstBoss": 12,
+      "secondBoss": 2,
+      "boosts": 0,
+      "elite": {
+        "count": 168,
+        "within3": 123,
+        "within10": 128,
+        "nextLevel3": 25,
+        "groundAtEnd": 9,
+        "heal": 5,
+        "share": 6.67,
+        "distance": 95.46
+      },
+      "boss": {
+        "count": 14,
+        "within3": 2,
+        "within10": 3,
+        "nextLevel3": 1,
+        "groundAtEnd": 0,
+        "heal": 2,
+        "share": 9.4,
+        "distance": 282.32
+      }
+    }
+  },
+  "runs": [
+    {
+      "stage": 1,
+      "hero": "dave",
+      "starter": "pea",
+      "seed": 431,
+      "time": 360,
+      "status": "playing",
+      "level": 16,
+      "coins": 266,
+      "gems": 8,
+      "total": 1861,
+      "maxDrops": 600,
+      "firstKill": 0.38,
+      "kills10": 5,
+      "firstUpgrade": 20.52,
+      "firstEvolution": 136.45,
+      "bonus": null,
+      "spawns": [
+        165,
+        307
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 85.03,
+          "level": 5,
+          "need": 38,
+          "share": 21.05,
+          "distance": 72.79,
+          "pickup": 0.12,
+          "heal": false,
+          "toLevel": 10.09
+        },
+        {
+          "boss": false,
+          "at": 118.65,
+          "level": 6,
+          "need": 49,
+          "share": 16.33,
+          "distance": 134.69,
+          "pickup": 22.13,
+          "heal": false,
+          "toLevel": 4.28
+        },
+        {
+          "boss": false,
+          "at": 152.67,
+          "level": 9,
+          "need": 97,
+          "share": 8.25,
+          "distance": 122.23,
+          "pickup": 0.51,
+          "heal": false,
+          "toLevel": 13.03
+        },
+        {
+          "boss": false,
+          "at": 213.15,
+          "level": 11,
+          "need": 147,
+          "share": 5.44,
+          "distance": 236.64,
+          "pickup": 83.67,
+          "heal": false,
+          "merged": true,
+          "toLevel": 21.92
+        },
+        {
+          "boss": false,
+          "at": 246.28,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 59.19,
+          "pickup": 0.14,
+          "heal": false,
+          "toLevel": 34.12
+        },
+        {
+          "boss": true,
+          "at": 306.98,
+          "level": 15,
+          "need": 323,
+          "share": 6.19,
+          "distance": 279.94,
+          "pickup": 22.54,
+          "heal": true,
+          "toLevel": 24
+        },
+        {
+          "boss": false,
+          "at": 352.43,
+          "level": 16,
+          "need": 391,
+          "share": 2.05,
+          "distance": 53.73,
+          "pickup": 0.12,
+          "heal": false,
+          "toLevel": null
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "dave",
+      "starter": "ice",
+      "seed": 431,
+      "time": 360,
+      "status": "playing",
+      "level": 14,
+      "coins": 190,
+      "gems": 6,
+      "total": 1756,
+      "maxDrops": 600,
+      "firstKill": 0.47,
+      "kills10": 5,
+      "firstUpgrade": 21.75,
+      "firstEvolution": 191.02,
+      "bonus": null,
+      "spawns": [
+        165
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 92.9,
+          "level": 6,
+          "need": 49,
+          "share": 16.33,
+          "distance": 89.34,
+          "pickup": 0.33,
+          "heal": false,
+          "toLevel": 11.23
+        },
+        {
+          "boss": false,
+          "at": 155.72,
+          "level": 8,
+          "need": 78,
+          "share": 10.26,
+          "distance": 182.16,
+          "pickup": 62.15,
+          "heal": false,
+          "toLevel": 8.58
+        },
+        {
+          "boss": false,
+          "at": 163.45,
+          "level": 8,
+          "need": 78,
+          "share": 10.26,
+          "distance": 107.32,
+          "pickup": 0.85,
+          "heal": false,
+          "toLevel": 0.85
+        },
+        {
+          "boss": false,
+          "at": 206.48,
+          "level": 10,
+          "need": 120,
+          "share": 6.67,
+          "distance": 83.31,
+          "pickup": 0.2,
+          "heal": false,
+          "toLevel": 13.62
+        },
+        {
+          "boss": false,
+          "at": 253.4,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 155.58,
+          "pickup": 43.62,
+          "heal": false,
+          "toLevel": 47.68
+        },
+        {
+          "boss": false,
+          "at": 334.22,
+          "level": 13,
+          "need": 219,
+          "share": 3.65,
+          "distance": 83.33,
+          "pickup": null,
+          "heal": false,
+          "toLevel": 16.3
+        },
+        {
+          "boss": false,
+          "at": 338.78,
+          "level": 13,
+          "need": 219,
+          "share": 3.65,
+          "distance": 49.45,
+          "pickup": 0.07,
+          "heal": false,
+          "toLevel": 11.74
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "dave",
+      "starter": "boomerang",
+      "seed": 431,
+      "time": 360,
+      "status": "playing",
+      "level": 15,
+      "coins": 183,
+      "gems": 5,
+      "total": 1219,
+      "maxDrops": 600,
+      "firstKill": 0.45,
+      "kills10": 2,
+      "firstUpgrade": 22.83,
+      "firstEvolution": 151.32,
+      "bonus": null,
+      "spawns": [
+        165
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 92.05,
+          "level": 5,
+          "need": 38,
+          "share": 21.05,
+          "distance": 99.15,
+          "pickup": 29.92,
+          "heal": false,
+          "toLevel": 7.37
+        },
+        {
+          "boss": false,
+          "at": 143.15,
+          "level": 8,
+          "need": 78,
+          "share": 10.26,
+          "distance": 123.06,
+          "pickup": 1.63,
+          "heal": false,
+          "toLevel": 8.17
+        },
+        {
+          "boss": false,
+          "at": 156.73,
+          "level": 9,
+          "need": 97,
+          "share": 8.25,
+          "distance": 108.36,
+          "pickup": 2.04,
+          "heal": false,
+          "toLevel": 36.19
+        },
+        {
+          "boss": false,
+          "at": 222.35,
+          "level": 10,
+          "need": 120,
+          "share": 6.67,
+          "distance": 99.27,
+          "pickup": 108.45,
+          "heal": false,
+          "merged": true,
+          "toLevel": 24.15
+        },
+        {
+          "boss": false,
+          "at": 266.32,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 101.17,
+          "pickup": 59.63,
+          "heal": false,
+          "toLevel": 59.16
+        },
+        {
+          "boss": false,
+          "at": 333.62,
+          "level": 14,
+          "need": 266,
+          "share": 3.01,
+          "distance": 102.06,
+          "pickup": 0.35,
+          "heal": false,
+          "toLevel": 4.18
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "flora",
+      "starter": "pea",
+      "seed": 431,
+      "time": 323.57,
+      "status": "lost",
+      "level": 17,
+      "coins": 285,
+      "gems": 7,
+      "total": 1688,
+      "maxDrops": 600,
+      "firstKill": 0.38,
+      "kills10": 5,
+      "firstUpgrade": 14.15,
+      "firstEvolution": 116.22,
+      "bonus": null,
+      "spawns": [
+        165,
+        285
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 66.32,
+          "level": 5,
+          "need": 38,
+          "share": 26.32,
+          "distance": 93.84,
+          "pickup": 0.16,
+          "heal": false,
+          "toLevel": 5.9
+        },
+        {
+          "boss": false,
+          "at": 114,
+          "level": 8,
+          "need": 78,
+          "share": 12.82,
+          "distance": 66.97,
+          "pickup": 0.12,
+          "heal": false,
+          "toLevel": 2.22
+        },
+        {
+          "boss": false,
+          "at": 162.73,
+          "level": 11,
+          "need": 147,
+          "share": 6.8,
+          "distance": 162.78,
+          "pickup": 10.49,
+          "heal": false,
+          "toLevel": 22.17
+        },
+        {
+          "boss": false,
+          "at": 227.03,
+          "level": 13,
+          "need": 219,
+          "share": 4.57,
+          "distance": 120.12,
+          "pickup": 0.75,
+          "heal": false,
+          "toLevel": 26.55
+        },
+        {
+          "boss": true,
+          "at": 244.85,
+          "level": 13,
+          "need": 219,
+          "share": 11.42,
+          "distance": 268.22,
+          "pickup": 22.02,
+          "heal": false,
+          "toLevel": 8.73
+        },
+        {
+          "boss": false,
+          "at": 247.53,
+          "level": 13,
+          "need": 219,
+          "share": 4.57,
+          "distance": 109.18,
+          "pickup": 1.89,
+          "heal": false,
+          "toLevel": 6.05
+        },
+        {
+          "boss": false,
+          "at": 321.68,
+          "level": 17,
+          "need": 473,
+          "share": 2.11,
+          "distance": 142.14,
+          "pickup": null,
+          "heal": false,
+          "toLevel": null
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "flora",
+      "starter": "ice",
+      "seed": 431,
+      "time": 360,
+      "status": "playing",
+      "level": 16,
+      "coins": 268,
+      "gems": 5,
+      "total": 1672,
+      "maxDrops": 599,
+      "firstKill": 0.47,
+      "kills10": 5,
+      "firstUpgrade": 14.87,
+      "firstEvolution": 157.7,
+      "bonus": null,
+      "spawns": [
+        165,
+        315.57
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 73.28,
+          "level": 5,
+          "need": 38,
+          "share": 26.32,
+          "distance": 93.55,
+          "pickup": 0.22,
+          "heal": false,
+          "toLevel": 0.22
+        },
+        {
+          "boss": false,
+          "at": 140.52,
+          "level": 9,
+          "need": 97,
+          "share": 10.31,
+          "distance": 134.45,
+          "pickup": 4.08,
+          "heal": false,
+          "toLevel": 17.18
+        },
+        {
+          "boss": false,
+          "at": 157.57,
+          "level": 9,
+          "need": 97,
+          "share": 10.31,
+          "distance": 81.26,
+          "pickup": 0.13,
+          "heal": false,
+          "toLevel": 0.13
+        },
+        {
+          "boss": false,
+          "at": 242.92,
+          "level": 12,
+          "need": 180,
+          "share": 5.56,
+          "distance": 91.05,
+          "pickup": 0.2,
+          "heal": false,
+          "toLevel": 52.9
+        },
+        {
+          "boss": false,
+          "at": 285.38,
+          "level": 12,
+          "need": 180,
+          "share": 5.56,
+          "distance": 100.63,
+          "pickup": 36.62,
+          "heal": false,
+          "toLevel": 10.44
+        },
+        {
+          "boss": true,
+          "at": 315.55,
+          "level": 14,
+          "need": 266,
+          "share": 9.4,
+          "distance": 290.76,
+          "pickup": 10.33,
+          "heal": false,
+          "toLevel": 10.33
+        },
+        {
+          "boss": false,
+          "at": 336.77,
+          "level": 15,
+          "need": 323,
+          "share": 3.1,
+          "distance": 47.03,
+          "pickup": 0.11,
+          "heal": false,
+          "toLevel": 11.91
+        },
+        {
+          "boss": false,
+          "at": 355.78,
+          "level": 16,
+          "need": 391,
+          "share": 2.56,
+          "distance": 155.25,
+          "pickup": null,
+          "heal": false,
+          "toLevel": null
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "flora",
+      "starter": "boomerang",
+      "seed": 431,
+      "time": 360,
+      "status": "playing",
+      "level": 14,
+      "coins": 180,
+      "gems": 5,
+      "total": 1271,
+      "maxDrops": 588,
+      "firstKill": 0.45,
+      "kills10": 2,
+      "firstUpgrade": 19.87,
+      "firstEvolution": 120.63,
+      "bonus": null,
+      "spawns": [
+        165
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 78.62,
+          "level": 6,
+          "need": 49,
+          "share": 20.41,
+          "distance": 81.3,
+          "pickup": 0.15,
+          "heal": false,
+          "toLevel": 12.86
+        },
+        {
+          "boss": false,
+          "at": 111.87,
+          "level": 7,
+          "need": 62,
+          "share": 16.13,
+          "distance": 72.85,
+          "pickup": 0.11,
+          "heal": true,
+          "toLevel": 8.76
+        },
+        {
+          "boss": false,
+          "at": 163.12,
+          "level": 10,
+          "need": 120,
+          "share": 8.33,
+          "distance": 91.78,
+          "pickup": 0.15,
+          "heal": false,
+          "toLevel": 6.31
+        },
+        {
+          "boss": false,
+          "at": 209.83,
+          "level": 12,
+          "need": 180,
+          "share": 5.56,
+          "distance": 80.44,
+          "pickup": 0.15,
+          "heal": false,
+          "toLevel": 9.64
+        },
+        {
+          "boss": false,
+          "at": 252.72,
+          "level": 14,
+          "need": 266,
+          "share": 3.76,
+          "distance": 119.88,
+          "pickup": 1.23,
+          "heal": false,
+          "toLevel": null
+        },
+        {
+          "boss": false,
+          "at": 330.73,
+          "level": 14,
+          "need": 266,
+          "share": 3.76,
+          "distance": 32,
+          "pickup": 0.04,
+          "heal": false,
+          "toLevel": null
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "rusty",
+      "starter": "pea",
+      "seed": 431,
+      "time": 360,
+      "status": "playing",
+      "level": 16,
+      "coins": 378,
+      "gems": 13,
+      "total": 2181,
+      "maxDrops": 600,
+      "firstKill": 0.38,
+      "kills10": 5,
+      "firstUpgrade": 16.25,
+      "firstEvolution": 155.15,
+      "bonus": null,
+      "spawns": [
+        165,
+        285
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 61.47,
+          "level": 3,
+          "need": 21,
+          "share": 38.1,
+          "distance": 96.03,
+          "pickup": 0.25,
+          "heal": true,
+          "toLevel": 0.25
+        },
+        {
+          "boss": false,
+          "at": 100.32,
+          "level": 6,
+          "need": 49,
+          "share": 16.33,
+          "distance": 103.78,
+          "pickup": 2.26,
+          "heal": false,
+          "toLevel": 4.45
+        },
+        {
+          "boss": false,
+          "at": 162.2,
+          "level": 10,
+          "need": 120,
+          "share": 6.67,
+          "distance": 102.36,
+          "pickup": 0.3,
+          "heal": false,
+          "toLevel": 20.72
+        },
+        {
+          "boss": true,
+          "at": 240.35,
+          "level": 11,
+          "need": 147,
+          "share": 13.61,
+          "distance": 299.6,
+          "pickup": 27.32,
+          "heal": false,
+          "toLevel": 5.33
+        },
+        {
+          "boss": false,
+          "at": 242.53,
+          "level": 11,
+          "need": 147,
+          "share": 5.44,
+          "distance": 49.34,
+          "pickup": 0.14,
+          "heal": false,
+          "toLevel": 3.15
+        },
+        {
+          "boss": false,
+          "at": 255.17,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 84.28,
+          "pickup": 0.21,
+          "heal": false,
+          "toLevel": 6.46
+        },
+        {
+          "boss": false,
+          "at": 297.12,
+          "level": 15,
+          "need": 323,
+          "share": 2.48,
+          "distance": 168.92,
+          "pickup": 25.86,
+          "heal": false,
+          "toLevel": 39.75
+        },
+        {
+          "boss": true,
+          "at": 323.77,
+          "level": 15,
+          "need": 323,
+          "share": 6.19,
+          "distance": 86.49,
+          "pickup": 0.18,
+          "heal": false,
+          "toLevel": 13.1
+        },
+        {
+          "boss": false,
+          "at": 335.88,
+          "level": 15,
+          "need": 323,
+          "share": 2.48,
+          "distance": 99.5,
+          "pickup": 0.99,
+          "heal": false,
+          "toLevel": 0.99
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "rusty",
+      "starter": "ice",
+      "seed": 431,
+      "time": 336.67,
+      "status": "lost",
+      "level": 15,
+      "coins": 240,
+      "gems": 6,
+      "total": 1700,
+      "maxDrops": 600,
+      "firstKill": 0.47,
+      "kills10": 5,
+      "firstUpgrade": 17.45,
+      "firstEvolution": 131.33,
+      "bonus": null,
+      "spawns": [
+        165,
+        285
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 75.73,
+          "level": 5,
+          "need": 38,
+          "share": 21.05,
+          "distance": 78.44,
+          "pickup": 0.2,
+          "heal": false,
+          "toLevel": 8.92
+        },
+        {
+          "boss": false,
+          "at": 132.2,
+          "level": 8,
+          "need": 78,
+          "share": 10.26,
+          "distance": 32.11,
+          "pickup": 0.03,
+          "heal": false,
+          "toLevel": 14.42
+        },
+        {
+          "boss": false,
+          "at": 160.57,
+          "level": 9,
+          "need": 97,
+          "share": 8.25,
+          "distance": 315.36,
+          "pickup": 1.9,
+          "heal": false,
+          "toLevel": 11.01
+        },
+        {
+          "boss": false,
+          "at": 234.37,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 142.11,
+          "pickup": 63.45,
+          "heal": false,
+          "merged": true,
+          "toLevel": 36.86
+        },
+        {
+          "boss": false,
+          "at": 246.33,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 95.35,
+          "pickup": 36.64,
+          "heal": false,
+          "toLevel": 24.9
+        },
+        {
+          "boss": true,
+          "at": 266.65,
+          "level": 12,
+          "need": 180,
+          "share": 11.11,
+          "distance": 293.61,
+          "pickup": 11.78,
+          "heal": false,
+          "toLevel": 4.58
+        },
+        {
+          "boss": false,
+          "at": 325.4,
+          "level": 15,
+          "need": 323,
+          "share": 2.48,
+          "distance": 192.08,
+          "pickup": null,
+          "heal": false,
+          "toLevel": null
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "rusty",
+      "starter": "boomerang",
+      "seed": 431,
+      "time": 360,
+      "status": "playing",
+      "level": 13,
+      "coins": 196,
+      "gems": 7,
+      "total": 1323,
+      "maxDrops": 600,
+      "firstKill": 0.45,
+      "kills10": 2,
+      "firstUpgrade": 29.33,
+      "firstEvolution": 103.68,
+      "bonus": null,
+      "spawns": [
+        165
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 64.58,
+          "level": 4,
+          "need": 29,
+          "share": 27.59,
+          "distance": 101.93,
+          "pickup": 0.39,
+          "heal": false,
+          "toLevel": 0.39
+        },
+        {
+          "boss": false,
+          "at": 96.32,
+          "level": 6,
+          "need": 49,
+          "share": 16.33,
+          "distance": 95.57,
+          "pickup": 0.31,
+          "heal": false,
+          "toLevel": 7.36
+        },
+        {
+          "boss": false,
+          "at": 153.25,
+          "level": 8,
+          "need": 78,
+          "share": 10.26,
+          "distance": 90.54,
+          "pickup": 0.22,
+          "heal": false,
+          "toLevel": 4.65
+        },
+        {
+          "boss": false,
+          "at": 222.85,
+          "level": 11,
+          "need": 147,
+          "share": 5.44,
+          "distance": 118.2,
+          "pickup": 34.88,
+          "heal": false,
+          "toLevel": 32.98
+        },
+        {
+          "boss": false,
+          "at": 282.02,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 79.91,
+          "pickup": 0.13,
+          "heal": false,
+          "toLevel": 69.23
+        },
+        {
+          "boss": false,
+          "at": 290.48,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 134.87,
+          "pickup": 0.54,
+          "heal": false,
+          "toLevel": 60.77
+        },
+        {
+          "boss": false,
+          "at": 332.73,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 94.46,
+          "pickup": 0.25,
+          "heal": false,
+          "toLevel": 18.52
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "dave",
+      "starter": "pea",
+      "seed": 2026,
+      "time": 325.05,
+      "status": "lost",
+      "level": 15,
+      "coins": 283,
+      "gems": 9,
+      "total": 1517,
+      "maxDrops": 599,
+      "firstKill": 0.38,
+      "kills10": 4,
+      "firstUpgrade": 24.52,
+      "firstEvolution": 125.48,
+      "bonus": null,
+      "spawns": [
+        165,
+        285
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 92.1,
+          "level": 5,
+          "need": 38,
+          "share": 21.05,
+          "distance": 59.98,
+          "pickup": 0.1,
+          "heal": false,
+          "toLevel": 1.7
+        },
+        {
+          "boss": false,
+          "at": 129.03,
+          "level": 8,
+          "need": 78,
+          "share": 10.26,
+          "distance": 82.04,
+          "pickup": 0.2,
+          "heal": false,
+          "toLevel": 11.67
+        },
+        {
+          "boss": false,
+          "at": 153.97,
+          "level": 9,
+          "need": 97,
+          "share": 8.25,
+          "distance": 101.53,
+          "pickup": 0.63,
+          "heal": false,
+          "toLevel": 7.86
+        },
+        {
+          "boss": true,
+          "at": 221.65,
+          "level": 11,
+          "need": 147,
+          "share": 13.61,
+          "distance": 384.45,
+          "pickup": 16.02,
+          "heal": false,
+          "toLevel": 9.23
+        },
+        {
+          "boss": false,
+          "at": 238.13,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 125.37,
+          "pickup": 0.54,
+          "heal": false,
+          "toLevel": 5.45
+        },
+        {
+          "boss": false,
+          "at": 254.5,
+          "level": 13,
+          "need": 219,
+          "share": 3.65,
+          "distance": 36.56,
+          "pickup": 0.05,
+          "heal": false,
+          "toLevel": 12.38
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "dave",
+      "starter": "ice",
+      "seed": 2026,
+      "time": 360,
+      "status": "playing",
+      "level": 13,
+      "coins": 176,
+      "gems": 5,
+      "total": 1469,
+      "maxDrops": 600,
+      "firstKill": 0.47,
+      "kills10": 4,
+      "firstUpgrade": 21.32,
+      "firstEvolution": 120.33,
+      "bonus": null,
+      "spawns": [
+        165
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 125.72,
+          "level": 7,
+          "need": 62,
+          "share": 12.9,
+          "distance": 118.77,
+          "pickup": 13.1,
+          "heal": false,
+          "toLevel": 2.73
+        },
+        {
+          "boss": false,
+          "at": 131.9,
+          "level": 8,
+          "need": 78,
+          "share": 10.26,
+          "distance": 116.12,
+          "pickup": 4.33,
+          "heal": false,
+          "toLevel": 6.93
+        },
+        {
+          "boss": false,
+          "at": 153.78,
+          "level": 9,
+          "need": 97,
+          "share": 8.25,
+          "distance": 96.32,
+          "pickup": 0.67,
+          "heal": false,
+          "toLevel": 5.72
+        },
+        {
+          "boss": false,
+          "at": 233.67,
+          "level": 11,
+          "need": 147,
+          "share": 5.44,
+          "distance": 90.03,
+          "pickup": 0.33,
+          "heal": false,
+          "toLevel": 21.05
+        },
+        {
+          "boss": false,
+          "at": 248.55,
+          "level": 11,
+          "need": 147,
+          "share": 5.44,
+          "distance": 89.19,
+          "pickup": 32.17,
+          "heal": false,
+          "toLevel": 6.17
+        },
+        {
+          "boss": false,
+          "at": 334.83,
+          "level": 13,
+          "need": 219,
+          "share": 3.65,
+          "distance": 156.26,
+          "pickup": 0.8,
+          "heal": false,
+          "toLevel": null
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "dave",
+      "starter": "boomerang",
+      "seed": 2026,
+      "time": 360,
+      "status": "playing",
+      "level": 13,
+      "coins": 175,
+      "gems": 4,
+      "total": 1396,
+      "maxDrops": 591,
+      "firstKill": 0.45,
+      "kills10": 1,
+      "firstUpgrade": 23.38,
+      "firstEvolution": 228.33,
+      "bonus": null,
+      "spawns": [
+        165
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 80.62,
+          "level": 5,
+          "need": 38,
+          "share": 21.05,
+          "distance": 83.04,
+          "pickup": 0.21,
+          "heal": false,
+          "toLevel": 7.26
+        },
+        {
+          "boss": false,
+          "at": 116.97,
+          "level": 6,
+          "need": 49,
+          "share": 16.33,
+          "distance": 34.76,
+          "pickup": 0.05,
+          "heal": false,
+          "toLevel": 0.05
+        },
+        {
+          "boss": false,
+          "at": 157.73,
+          "level": 8,
+          "need": 78,
+          "share": 10.26,
+          "distance": 89.41,
+          "pickup": 0.24,
+          "heal": false,
+          "toLevel": 8.82
+        },
+        {
+          "boss": false,
+          "at": 252.12,
+          "level": 11,
+          "need": 147,
+          "share": 5.44,
+          "distance": 73.43,
+          "pickup": 0.11,
+          "heal": false,
+          "toLevel": 68.46
+        },
+        {
+          "boss": false,
+          "at": 271.65,
+          "level": 11,
+          "need": 147,
+          "share": 5.44,
+          "distance": 124.04,
+          "pickup": 53.83,
+          "heal": false,
+          "toLevel": 48.93
+        },
+        {
+          "boss": false,
+          "at": 338.52,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 75.45,
+          "pickup": 0.23,
+          "heal": false,
+          "toLevel": 6.75
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "flora",
+      "starter": "pea",
+      "seed": 2026,
+      "time": 360,
+      "status": "playing",
+      "level": 18,
+      "coins": 369,
+      "gems": 10,
+      "total": 2030,
+      "maxDrops": 600,
+      "firstKill": 0.38,
+      "kills10": 4,
+      "firstUpgrade": 18.37,
+      "firstEvolution": 161.68,
+      "bonus": null,
+      "spawns": [
+        165,
+        285
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 100.42,
+          "level": 7,
+          "need": 62,
+          "share": 16.13,
+          "distance": 49.67,
+          "pickup": 0.06,
+          "heal": false,
+          "toLevel": 14.08
+        },
+        {
+          "boss": false,
+          "at": 134.1,
+          "level": 9,
+          "need": 97,
+          "share": 10.31,
+          "distance": 94.75,
+          "pickup": 0.28,
+          "heal": false,
+          "toLevel": 8.2
+        },
+        {
+          "boss": false,
+          "at": 159.63,
+          "level": 10,
+          "need": 120,
+          "share": 8.33,
+          "distance": 135.28,
+          "pickup": 0.72,
+          "heal": false,
+          "toLevel": 2.05
+        },
+        {
+          "boss": false,
+          "at": 226.05,
+          "level": 13,
+          "need": 219,
+          "share": 4.57,
+          "distance": 126.98,
+          "pickup": 37.92,
+          "heal": false,
+          "toLevel": 23.38
+        },
+        {
+          "boss": false,
+          "at": 243.83,
+          "level": 13,
+          "need": 219,
+          "share": 4.57,
+          "distance": 77.24,
+          "pickup": 0.14,
+          "heal": false,
+          "toLevel": 5.6
+        },
+        {
+          "boss": true,
+          "at": 257.25,
+          "level": 14,
+          "need": 266,
+          "share": 9.4,
+          "distance": 203.72,
+          "pickup": 38.73,
+          "heal": false,
+          "toLevel": 18.27
+        },
+        {
+          "boss": false,
+          "at": 307.85,
+          "level": 16,
+          "need": 391,
+          "share": 2.56,
+          "distance": 76.8,
+          "pickup": 0.2,
+          "heal": false,
+          "toLevel": 23.2
+        },
+        {
+          "boss": false,
+          "at": 336.5,
+          "level": 17,
+          "need": 473,
+          "share": 2.11,
+          "distance": 95,
+          "pickup": 0.2,
+          "heal": false,
+          "toLevel": 15.65
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "flora",
+      "starter": "ice",
+      "seed": 2026,
+      "time": 360,
+      "status": "playing",
+      "level": 15,
+      "coins": 186,
+      "gems": 6,
+      "total": 1411,
+      "maxDrops": 600,
+      "firstKill": 0.47,
+      "kills10": 4,
+      "firstUpgrade": 18.12,
+      "firstEvolution": 178.27,
+      "bonus": null,
+      "spawns": [
+        165
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 86.7,
+          "level": 6,
+          "need": 49,
+          "share": 20.41,
+          "distance": 78.88,
+          "pickup": 0.13,
+          "heal": false,
+          "toLevel": 7.03
+        },
+        {
+          "boss": false,
+          "at": 132.68,
+          "level": 9,
+          "need": 97,
+          "share": 10.31,
+          "distance": 132.63,
+          "pickup": 1.72,
+          "heal": false,
+          "toLevel": 23.7
+        },
+        {
+          "boss": false,
+          "at": 161.45,
+          "level": 10,
+          "need": 120,
+          "share": 8.33,
+          "distance": 87.36,
+          "pickup": 0.22,
+          "heal": false,
+          "toLevel": 16.82
+        },
+        {
+          "boss": false,
+          "at": 224.97,
+          "level": 12,
+          "need": 180,
+          "share": 5.56,
+          "distance": 176.57,
+          "pickup": 47.88,
+          "heal": false,
+          "toLevel": 40.03
+        },
+        {
+          "boss": false,
+          "at": 244.93,
+          "level": 12,
+          "need": 180,
+          "share": 5.56,
+          "distance": 82.24,
+          "pickup": 0.14,
+          "heal": false,
+          "toLevel": 20.07
+        },
+        {
+          "boss": false,
+          "at": 333.78,
+          "level": 14,
+          "need": 266,
+          "share": 3.76,
+          "distance": 68.57,
+          "pickup": 0.19,
+          "heal": false,
+          "toLevel": 11.47
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "flora",
+      "starter": "boomerang",
+      "seed": 2026,
+      "time": 254.77,
+      "status": "lost",
+      "level": 13,
+      "coins": 144,
+      "gems": 5,
+      "total": 840,
+      "maxDrops": 357,
+      "firstKill": 0.45,
+      "kills10": 1,
+      "firstUpgrade": 20.08,
+      "firstEvolution": 119.9,
+      "bonus": null,
+      "spawns": [
+        165
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 78.65,
+          "level": 6,
+          "need": 49,
+          "share": 20.41,
+          "distance": 120.66,
+          "pickup": 1.1,
+          "heal": false,
+          "toLevel": 11.35
+        },
+        {
+          "boss": false,
+          "at": 119.6,
+          "level": 7,
+          "need": 62,
+          "share": 16.13,
+          "distance": 94.03,
+          "pickup": 0.3,
+          "heal": false,
+          "toLevel": 0.3
+        },
+        {
+          "boss": false,
+          "at": 158.87,
+          "level": 10,
+          "need": 120,
+          "share": 8.33,
+          "distance": 100.4,
+          "pickup": 0.2,
+          "heal": false,
+          "toLevel": 4.6
+        },
+        {
+          "boss": false,
+          "at": 203.38,
+          "level": 12,
+          "need": 180,
+          "share": 5.56,
+          "distance": 89.26,
+          "pickup": 0.15,
+          "heal": false,
+          "toLevel": 18.02
+        },
+        {
+          "boss": false,
+          "at": 246.28,
+          "level": 13,
+          "need": 219,
+          "share": 4.57,
+          "distance": 55.2,
+          "pickup": 0.14,
+          "heal": false,
+          "toLevel": null
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "rusty",
+      "starter": "pea",
+      "seed": 2026,
+      "time": 360,
+      "status": "playing",
+      "level": 16,
+      "coins": 249,
+      "gems": 8,
+      "total": 1675,
+      "maxDrops": 600,
+      "firstKill": 0.38,
+      "kills10": 4,
+      "firstUpgrade": 20.42,
+      "firstEvolution": 125.72,
+      "bonus": null,
+      "spawns": [
+        165,
+        285
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 61.65,
+          "level": 4,
+          "need": 29,
+          "share": 27.59,
+          "distance": 162.48,
+          "pickup": 0.73,
+          "heal": false,
+          "toLevel": 5.57
+        },
+        {
+          "boss": false,
+          "at": 87.77,
+          "level": 6,
+          "need": 49,
+          "share": 16.33,
+          "distance": 93.9,
+          "pickup": 2.2,
+          "heal": false,
+          "toLevel": 14.93
+        },
+        {
+          "boss": false,
+          "at": 150.93,
+          "level": 8,
+          "need": 78,
+          "share": 10.26,
+          "distance": 123.46,
+          "pickup": 1,
+          "heal": false,
+          "toLevel": 1
+        },
+        {
+          "boss": false,
+          "at": 242.38,
+          "level": 11,
+          "need": 147,
+          "share": 5.44,
+          "distance": 119.97,
+          "pickup": 43.92,
+          "heal": false,
+          "merged": true,
+          "toLevel": 20.62
+        },
+        {
+          "boss": false,
+          "at": 247.05,
+          "level": 11,
+          "need": 147,
+          "share": 5.44,
+          "distance": 91.29,
+          "pickup": 0.6,
+          "heal": false,
+          "toLevel": 15.95
+        },
+        {
+          "boss": true,
+          "at": 264.28,
+          "level": 12,
+          "need": 180,
+          "share": 11.11,
+          "distance": 174.75,
+          "pickup": 11.29,
+          "heal": false,
+          "toLevel": 22.02
+        },
+        {
+          "boss": false,
+          "at": 303.35,
+          "level": 15,
+          "need": 323,
+          "share": 2.48,
+          "distance": 66.61,
+          "pickup": 0.12,
+          "heal": false,
+          "toLevel": 53.25
+        },
+        {
+          "boss": false,
+          "at": 347.18,
+          "level": 15,
+          "need": 323,
+          "share": 2.48,
+          "distance": 96.75,
+          "pickup": 3.12,
+          "heal": false,
+          "toLevel": 9.42
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "rusty",
+      "starter": "ice",
+      "seed": 2026,
+      "time": 360,
+      "status": "playing",
+      "level": 14,
+      "coins": 284,
+      "gems": 10,
+      "total": 1865,
+      "maxDrops": 600,
+      "firstKill": 0.47,
+      "kills10": 4,
+      "firstUpgrade": 21.2,
+      "firstEvolution": 148.6,
+      "bonus": null,
+      "spawns": [
+        165,
+        318.72
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 86.48,
+          "level": 5,
+          "need": 38,
+          "share": 21.05,
+          "distance": 123.25,
+          "pickup": 1.87,
+          "heal": false,
+          "toLevel": 3.49
+        },
+        {
+          "boss": false,
+          "at": 100.85,
+          "level": 6,
+          "need": 49,
+          "share": 16.33,
+          "distance": 85.58,
+          "pickup": 0.18,
+          "heal": false,
+          "toLevel": 3.78
+        },
+        {
+          "boss": false,
+          "at": 155.53,
+          "level": 9,
+          "need": 97,
+          "share": 8.25,
+          "distance": 79.06,
+          "pickup": 0.15,
+          "heal": false,
+          "toLevel": 7.24
+        },
+        {
+          "boss": false,
+          "at": 248,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 98.21,
+          "pickup": 1.42,
+          "heal": false,
+          "toLevel": 33.65
+        },
+        {
+          "boss": false,
+          "at": 250.32,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 128.26,
+          "pickup": 31.33,
+          "heal": false,
+          "toLevel": 31.33
+        },
+        {
+          "boss": true,
+          "at": 318.7,
+          "level": 13,
+          "need": 219,
+          "share": 9.13,
+          "distance": 319.73,
+          "pickup": 28.97,
+          "heal": false,
+          "toLevel": 18.28
+        },
+        {
+          "boss": false,
+          "at": 349.42,
+          "level": 14,
+          "need": 266,
+          "share": 3.01,
+          "distance": 141.73,
+          "pickup": 5.66,
+          "heal": false,
+          "toLevel": null
+        },
+        {
+          "boss": false,
+          "at": 358.18,
+          "level": 14,
+          "need": 266,
+          "share": 3.01,
+          "distance": 69.85,
+          "pickup": 0.15,
+          "heal": false,
+          "toLevel": null
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "rusty",
+      "starter": "boomerang",
+      "seed": 2026,
+      "time": 360,
+      "status": "playing",
+      "level": 12,
+      "coins": 172,
+      "gems": 5,
+      "total": 1348,
+      "maxDrops": 600,
+      "firstKill": 0.45,
+      "kills10": 1,
+      "firstUpgrade": 22.38,
+      "firstEvolution": 183.57,
+      "bonus": null,
+      "spawns": [
+        165
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 78.33,
+          "level": 5,
+          "need": 38,
+          "share": 21.05,
+          "distance": 93.87,
+          "pickup": 0.29,
+          "heal": false,
+          "toLevel": 7.05
+        },
+        {
+          "boss": false,
+          "at": 103.77,
+          "level": 6,
+          "need": 49,
+          "share": 16.33,
+          "distance": 82.14,
+          "pickup": 0.18,
+          "heal": false,
+          "toLevel": 0.48
+        },
+        {
+          "boss": false,
+          "at": 165.65,
+          "level": 8,
+          "need": 78,
+          "share": 10.26,
+          "distance": 61.03,
+          "pickup": 0.08,
+          "heal": false,
+          "toLevel": 0.68
+        },
+        {
+          "boss": false,
+          "at": 232.18,
+          "level": 10,
+          "need": 120,
+          "share": 6.67,
+          "distance": 196.94,
+          "pickup": 27.07,
+          "heal": false,
+          "toLevel": 10.99
+        },
+        {
+          "boss": false,
+          "at": 242.98,
+          "level": 10,
+          "need": 120,
+          "share": 6.67,
+          "distance": 86.32,
+          "pickup": 0.19,
+          "heal": false,
+          "toLevel": 0.19
+        },
+        {
+          "boss": false,
+          "at": 332.43,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 115.27,
+          "pickup": 1.57,
+          "heal": false,
+          "toLevel": null
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "dave",
+      "starter": "pea",
+      "seed": 73,
+      "time": 360,
+      "status": "playing",
+      "level": 15,
+      "coins": 201,
+      "gems": 6,
+      "total": 1710,
+      "maxDrops": 600,
+      "firstKill": 0.38,
+      "kills10": 4,
+      "firstUpgrade": 22.43,
+      "firstEvolution": null,
+      "bonus": null,
+      "spawns": [
+        165
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 84.73,
+          "level": 5,
+          "need": 38,
+          "share": 21.05,
+          "distance": 69.26,
+          "pickup": 0.12,
+          "heal": false,
+          "toLevel": 0.12
+        },
+        {
+          "boss": false,
+          "at": 112.82,
+          "level": 7,
+          "need": 62,
+          "share": 12.9,
+          "distance": 81.3,
+          "pickup": 0.16,
+          "heal": false,
+          "toLevel": 9.21
+        },
+        {
+          "boss": false,
+          "at": 164.32,
+          "level": 10,
+          "need": 120,
+          "share": 6.67,
+          "distance": 130.46,
+          "pickup": 0.81,
+          "heal": false,
+          "toLevel": 40.4
+        },
+        {
+          "boss": false,
+          "at": 257.97,
+          "level": 11,
+          "need": 147,
+          "share": 5.44,
+          "distance": 79.71,
+          "pickup": 39.65,
+          "heal": false,
+          "toLevel": 1.65
+        },
+        {
+          "boss": false,
+          "at": 260.28,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 53.17,
+          "pickup": 0.15,
+          "heal": false,
+          "toLevel": 37.39
+        },
+        {
+          "boss": false,
+          "at": 347.52,
+          "level": 15,
+          "need": 323,
+          "share": 2.48,
+          "distance": 58.48,
+          "pickup": 0.16,
+          "heal": false,
+          "toLevel": null
+        },
+        {
+          "boss": false,
+          "at": 349.48,
+          "level": 15,
+          "need": 323,
+          "share": 2.48,
+          "distance": 93.26,
+          "pickup": null,
+          "heal": false,
+          "toLevel": null
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "dave",
+      "starter": "ice",
+      "seed": 73,
+      "time": 360,
+      "status": "playing",
+      "level": 14,
+      "coins": 198,
+      "gems": 5,
+      "total": 1605,
+      "maxDrops": 600,
+      "firstKill": 0.47,
+      "kills10": 3,
+      "firstUpgrade": 22.45,
+      "firstEvolution": 150.67,
+      "bonus": null,
+      "spawns": [
+        165,
+        333
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 84.95,
+          "level": 5,
+          "need": 38,
+          "share": 21.05,
+          "distance": 64.22,
+          "pickup": 0.12,
+          "heal": false,
+          "toLevel": 4.97
+        },
+        {
+          "boss": false,
+          "at": 138.42,
+          "level": 7,
+          "need": 62,
+          "share": 12.9,
+          "distance": 82.11,
+          "pickup": 0.2,
+          "heal": false,
+          "toLevel": 4.73
+        },
+        {
+          "boss": false,
+          "at": 159.13,
+          "level": 9,
+          "need": 97,
+          "share": 8.25,
+          "distance": 122.41,
+          "pickup": 0.64,
+          "heal": false,
+          "toLevel": 12.37
+        },
+        {
+          "boss": false,
+          "at": 242.13,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 115.63,
+          "pickup": 1.47,
+          "heal": false,
+          "toLevel": 71.1
+        },
+        {
+          "boss": false,
+          "at": 307.47,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 138.01,
+          "pickup": null,
+          "heal": false,
+          "merged": true,
+          "toLevel": 5.76
+        },
+        {
+          "boss": false,
+          "at": 309.9,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 91.39,
+          "pickup": 1.12,
+          "heal": false,
+          "toLevel": 3.33
+        },
+        {
+          "boss": true,
+          "at": 332.98,
+          "level": 13,
+          "need": 219,
+          "share": 9.13,
+          "distance": 337.26,
+          "pickup": 19.59,
+          "heal": true,
+          "toLevel": 25.59
+        },
+        {
+          "boss": false,
+          "at": 347.43,
+          "level": 13,
+          "need": 219,
+          "share": 3.65,
+          "distance": 95.62,
+          "pickup": 0.35,
+          "heal": false,
+          "toLevel": 11.14
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "dave",
+      "starter": "boomerang",
+      "seed": 73,
+      "time": 360,
+      "status": "playing",
+      "level": 12,
+      "coins": 158,
+      "gems": 5,
+      "total": 1177,
+      "maxDrops": 599,
+      "firstKill": 0.45,
+      "kills10": 2,
+      "firstUpgrade": 32.7,
+      "firstEvolution": 165.08,
+      "bonus": null,
+      "spawns": [
+        165
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 87.65,
+          "level": 5,
+          "need": 38,
+          "share": 21.05,
+          "distance": 111.91,
+          "pickup": 0.55,
+          "heal": false,
+          "toLevel": 9.98
+        },
+        {
+          "boss": false,
+          "at": 112.15,
+          "level": 6,
+          "need": 49,
+          "share": 16.33,
+          "distance": 95.25,
+          "pickup": 26.58,
+          "heal": false,
+          "toLevel": 17.88
+        },
+        {
+          "boss": false,
+          "at": 167.6,
+          "level": 10,
+          "need": 120,
+          "share": 6.67,
+          "distance": 103.9,
+          "pickup": 51.97,
+          "heal": false,
+          "toLevel": 45.7
+        },
+        {
+          "boss": false,
+          "at": 244.02,
+          "level": 11,
+          "need": 147,
+          "share": 5.44,
+          "distance": 65.53,
+          "pickup": 0.13,
+          "heal": false,
+          "toLevel": 30.01
+        },
+        {
+          "boss": false,
+          "at": 279.55,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 91.84,
+          "pickup": 0.27,
+          "heal": false,
+          "toLevel": null
+        },
+        {
+          "boss": false,
+          "at": 356.35,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 110.46,
+          "pickup": null,
+          "heal": false,
+          "toLevel": null
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "flora",
+      "starter": "pea",
+      "seed": 73,
+      "time": 360,
+      "status": "playing",
+      "level": 17,
+      "coins": 172,
+      "gems": 5,
+      "total": 1669,
+      "maxDrops": 600,
+      "firstKill": 0.38,
+      "kills10": 4,
+      "firstUpgrade": 14.67,
+      "firstEvolution": 112.77,
+      "bonus": null,
+      "spawns": [
+        165
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 81.52,
+          "level": 6,
+          "need": 49,
+          "share": 20.41,
+          "distance": 93.03,
+          "pickup": 0.16,
+          "heal": true,
+          "toLevel": 6.36
+        },
+        {
+          "boss": false,
+          "at": 115.42,
+          "level": 8,
+          "need": 78,
+          "share": 12.82,
+          "distance": 97.73,
+          "pickup": 0.18,
+          "heal": false,
+          "toLevel": 8.75
+        },
+        {
+          "boss": false,
+          "at": 156.72,
+          "level": 10,
+          "need": 120,
+          "share": 8.33,
+          "distance": 108.04,
+          "pickup": 0.26,
+          "heal": false,
+          "toLevel": 10.96
+        },
+        {
+          "boss": false,
+          "at": 238.42,
+          "level": 12,
+          "need": 180,
+          "share": 5.56,
+          "distance": 193.58,
+          "pickup": 54.85,
+          "heal": false,
+          "merged": true,
+          "toLevel": 2.86
+        },
+        {
+          "boss": false,
+          "at": 257.65,
+          "level": 13,
+          "need": 219,
+          "share": 4.57,
+          "distance": 120.19,
+          "pickup": 0.68,
+          "heal": true,
+          "toLevel": 35.62
+        },
+        {
+          "boss": false,
+          "at": 339.98,
+          "level": 16,
+          "need": 391,
+          "share": 2.56,
+          "distance": 254.39,
+          "pickup": null,
+          "heal": false,
+          "toLevel": 13.52
+        },
+        {
+          "boss": false,
+          "at": 345.63,
+          "level": 16,
+          "need": 391,
+          "share": 2.56,
+          "distance": 125.78,
+          "pickup": null,
+          "heal": false,
+          "toLevel": 7.87
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "flora",
+      "starter": "ice",
+      "seed": 73,
+      "time": 360,
+      "status": "playing",
+      "level": 15,
+      "coins": 171,
+      "gems": 4,
+      "total": 1567,
+      "maxDrops": 600,
+      "firstKill": 0.47,
+      "kills10": 3,
+      "firstUpgrade": 17.57,
+      "firstEvolution": 115.43,
+      "bonus": null,
+      "spawns": [
+        165
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 78.93,
+          "level": 6,
+          "need": 49,
+          "share": 20.41,
+          "distance": 89.23,
+          "pickup": 0.15,
+          "heal": false,
+          "toLevel": 13.44
+        },
+        {
+          "boss": false,
+          "at": 128.6,
+          "level": 8,
+          "need": 78,
+          "share": 12.82,
+          "distance": 204.3,
+          "pickup": 14.48,
+          "heal": false,
+          "toLevel": 12.3
+        },
+        {
+          "boss": false,
+          "at": 168.92,
+          "level": 11,
+          "need": 147,
+          "share": 6.8,
+          "distance": 190.17,
+          "pickup": 4.7,
+          "heal": false,
+          "toLevel": 21.36
+        },
+        {
+          "boss": false,
+          "at": 215.1,
+          "level": 12,
+          "need": 180,
+          "share": 5.56,
+          "distance": 168.55,
+          "pickup": 56.15,
+          "heal": false,
+          "toLevel": 32.03
+        },
+        {
+          "boss": false,
+          "at": 248.47,
+          "level": 13,
+          "need": 219,
+          "share": 4.57,
+          "distance": 176.94,
+          "pickup": 1.5,
+          "heal": false,
+          "toLevel": 35.05
+        },
+        {
+          "boss": false,
+          "at": 334.07,
+          "level": 14,
+          "need": 266,
+          "share": 3.76,
+          "distance": 87.98,
+          "pickup": 0.15,
+          "heal": false,
+          "toLevel": 0.15
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "flora",
+      "starter": "boomerang",
+      "seed": 73,
+      "time": 266.22,
+      "status": "lost",
+      "level": 14,
+      "coins": 164,
+      "gems": 5,
+      "total": 915,
+      "maxDrops": 311,
+      "firstKill": 0.45,
+      "kills10": 2,
+      "firstUpgrade": 22.93,
+      "firstEvolution": 179.5,
+      "bonus": null,
+      "spawns": [
+        165
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 76.42,
+          "level": 5,
+          "need": 38,
+          "share": 26.32,
+          "distance": 40.23,
+          "pickup": 0.05,
+          "heal": false,
+          "toLevel": 0.05
+        },
+        {
+          "boss": false,
+          "at": 111,
+          "level": 7,
+          "need": 62,
+          "share": 16.13,
+          "distance": 78.32,
+          "pickup": 0.13,
+          "heal": false,
+          "toLevel": 5.25
+        },
+        {
+          "boss": false,
+          "at": 159.3,
+          "level": 11,
+          "need": 147,
+          "share": 6.8,
+          "distance": 80.66,
+          "pickup": 0.22,
+          "heal": false,
+          "toLevel": 20.2
+        },
+        {
+          "boss": false,
+          "at": 203.53,
+          "level": 13,
+          "need": 219,
+          "share": 4.57,
+          "distance": 86.85,
+          "pickup": 0.19,
+          "heal": false,
+          "toLevel": 28.15
+        },
+        {
+          "boss": false,
+          "at": 259.77,
+          "level": 14,
+          "need": 266,
+          "share": 3.76,
+          "distance": 82.46,
+          "pickup": 0.2,
+          "heal": false,
+          "toLevel": null
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "rusty",
+      "starter": "pea",
+      "seed": 73,
+      "time": 360,
+      "status": "playing",
+      "level": 16,
+      "coins": 385,
+      "gems": 14,
+      "total": 1719,
+      "maxDrops": 575,
+      "firstKill": 0.38,
+      "kills10": 5,
+      "firstUpgrade": 21.53,
+      "firstEvolution": 134.63,
+      "bonus": null,
+      "spawns": [
+        165,
+        285
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 67.3,
+          "level": 4,
+          "need": 29,
+          "share": 27.59,
+          "distance": 73.68,
+          "pickup": 0.13,
+          "heal": false,
+          "toLevel": 2.08
+        },
+        {
+          "boss": false,
+          "at": 109.52,
+          "level": 7,
+          "need": 62,
+          "share": 12.9,
+          "distance": 123.51,
+          "pickup": 0.55,
+          "heal": false,
+          "toLevel": 11.48
+        },
+        {
+          "boss": false,
+          "at": 168.27,
+          "level": 10,
+          "need": 120,
+          "share": 6.67,
+          "distance": 146.45,
+          "pickup": 0.63,
+          "heal": false,
+          "toLevel": 13.56
+        },
+        {
+          "boss": false,
+          "at": 202,
+          "level": 11,
+          "need": 147,
+          "share": 5.44,
+          "distance": 94.7,
+          "pickup": 0.25,
+          "heal": false,
+          "toLevel": 18.1
+        },
+        {
+          "boss": true,
+          "at": 210.72,
+          "level": 11,
+          "need": 147,
+          "share": 13.61,
+          "distance": 284.27,
+          "pickup": 8.63,
+          "heal": false,
+          "toLevel": 9.38
+        },
+        {
+          "boss": false,
+          "at": 255.8,
+          "level": 13,
+          "need": 219,
+          "share": 3.65,
+          "distance": 66.05,
+          "pickup": 0.13,
+          "heal": false,
+          "toLevel": 3.35
+        },
+        {
+          "boss": true,
+          "at": 298.33,
+          "level": 14,
+          "need": 266,
+          "share": 7.52,
+          "distance": 146.47,
+          "pickup": 0.95,
+          "heal": false,
+          "toLevel": 0.95
+        },
+        {
+          "boss": false,
+          "at": 336.27,
+          "level": 15,
+          "need": 323,
+          "share": 2.48,
+          "distance": 192.8,
+          "pickup": 14.9,
+          "heal": true,
+          "toLevel": 0
+        },
+        {
+          "boss": false,
+          "at": 336.8,
+          "level": 16,
+          "need": 391,
+          "share": 2.05,
+          "distance": 105.91,
+          "pickup": 1.43,
+          "heal": false,
+          "toLevel": null
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "rusty",
+      "starter": "ice",
+      "seed": 73,
+      "time": 360,
+      "status": "playing",
+      "level": 15,
+      "coins": 302,
+      "gems": 10,
+      "total": 1908,
+      "maxDrops": 600,
+      "firstKill": 0.47,
+      "kills10": 5,
+      "firstUpgrade": 17.75,
+      "firstEvolution": 116.75,
+      "bonus": null,
+      "spawns": [
+        165,
+        320.38
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 76.6,
+          "level": 5,
+          "need": 38,
+          "share": 21.05,
+          "distance": 92.29,
+          "pickup": 0.28,
+          "heal": false,
+          "toLevel": 4.8
+        },
+        {
+          "boss": false,
+          "at": 111.3,
+          "level": 7,
+          "need": 62,
+          "share": 12.9,
+          "distance": 83.72,
+          "pickup": 0.2,
+          "heal": false,
+          "toLevel": 5.45
+        },
+        {
+          "boss": false,
+          "at": 159.95,
+          "level": 9,
+          "need": 97,
+          "share": 8.25,
+          "distance": 50.49,
+          "pickup": 0.08,
+          "heal": false,
+          "toLevel": 0.33
+        },
+        {
+          "boss": false,
+          "at": 242.87,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 117.58,
+          "pickup": 57.36,
+          "heal": false,
+          "toLevel": 54.63
+        },
+        {
+          "boss": false,
+          "at": 261.95,
+          "level": 12,
+          "need": 180,
+          "share": 4.44,
+          "distance": 108.52,
+          "pickup": 35.42,
+          "heal": false,
+          "toLevel": 35.55
+        },
+        {
+          "boss": true,
+          "at": 320.37,
+          "level": 14,
+          "need": 266,
+          "share": 7.52,
+          "distance": 280.37,
+          "pickup": 29.25,
+          "heal": false,
+          "toLevel": 24.55
+        },
+        {
+          "boss": false,
+          "at": 336.07,
+          "level": 14,
+          "need": 266,
+          "share": 3.01,
+          "distance": 100.44,
+          "pickup": 2.58,
+          "heal": false,
+          "toLevel": 8.85
+        },
+        {
+          "boss": false,
+          "at": 348.88,
+          "level": 15,
+          "need": 323,
+          "share": 2.48,
+          "distance": 185.3,
+          "pickup": null,
+          "heal": false,
+          "toLevel": null
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "hero": "rusty",
+      "starter": "boomerang",
+      "seed": 73,
+      "time": 360,
+      "status": "playing",
+      "level": 12,
+      "coins": 141,
+      "gems": 5,
+      "total": 1262,
+      "maxDrops": 600,
+      "firstKill": 0.45,
+      "kills10": 2,
+      "firstUpgrade": 36.47,
+      "firstEvolution": 146.47,
+      "bonus": null,
+      "spawns": [
+        165
+      ],
+      "kills": [
+        {
+          "boss": false,
+          "at": 68.2,
+          "level": 4,
+          "need": 29,
+          "share": 27.59,
+          "distance": 79.31,
+          "pickup": 0.17,
+          "heal": false,
+          "toLevel": 0.17
+        },
+        {
+          "boss": false,
+          "at": 132.15,
+          "level": 7,
+          "need": 62,
+          "share": 12.9,
+          "distance": 131.7,
+          "pickup": 19.38,
+          "heal": false,
+          "toLevel": 14.32
+        },
+        {
+          "boss": false,
+          "at": 157.48,
+          "level": 9,
+          "need": 97,
+          "share": 8.25,
+          "distance": 55.59,
+          "pickup": 0.09,
+          "heal": false,
+          "toLevel": 40.6
+        },
+        {
+          "boss": false,
+          "at": 237.4,
+          "level": 10,
+          "need": 120,
+          "share": 6.67,
+          "distance": 126.66,
+          "pickup": 0.75,
+          "heal": false,
+          "toLevel": 33.5
+        },
+        {
+          "boss": false,
+          "at": 242.57,
+          "level": 10,
+          "need": 120,
+          "share": 6.67,
+          "distance": 101.17,
+          "pickup": 1.88,
+          "heal": false,
+          "toLevel": 28.33
+        },
+        {
+          "boss": false,
+          "at": 293.37,
+          "level": 11,
+          "need": 147,
+          "share": 5.44,
+          "distance": 96.67,
+          "pickup": 1.83,
+          "heal": false,
+          "toLevel": 62.23
+        },
+        {
+          "boss": false,
+          "at": 335.07,
+          "level": 11,
+          "need": 147,
+          "share": 5.44,
+          "distance": 116.59,
+          "pickup": null,
+          "heal": false,
+          "toLevel": 20.53
+        }
+      ]
+    }
+  ]
+}

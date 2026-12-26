@@ -10,7 +10,9 @@
   <a href="https://github.com/holynova/plant-survivors-ui">GitHub Repository</a>
 </p>
 
-Plant Survivors is a mobile-first survival game: drag anywhere to move, your plants attack automatically. Three heroes roam three large scrolling worlds with a following camera. 26 plants, 18 enemy types, upgrades, evolutions, and a field guide — endless survival with four bosses rotating in; defeating a boss is a milestone, and dying after a boss kill unlocks the next map.
+Drag to move and let your plants attack. Play as one of three heroes across three endless maps with 27 plants and 18 enemy types. Defeating a boss immediately records your milestone and unlocks the next map.
+
+**v0.16.0** Choose a starter in camp or launch your saved lineup in one tap. Elites grant 8 sun and refresh one weapon. Bosses grant 20 sun. Your first boss grants a free weapon upgrade, later bosses refresh the team. A one-hit shield covers maxed builds or a team already ready to fire. Bosses leave at least eight seconds between encounters. [Test results](docs/reward-audit.md)
 
 **v0.15.2** repaints the lawn, moonlit pool and rooftop garden, and refreshes camp icons, hero cards, health and cooldowns. The bridge now matches the crossing where you can move at full speed. Upgrade cards preview their actual effects.
 
@@ -25,9 +27,12 @@ Plant Survivors is a mobile-first survival game: drag anywhere to move, your pla
 ## Screenshots
 
 <p align="center">
-  <img src="./assets/readme/screenshot-lobby.png" width="300" alt="Dave in camp beside the four shortcuts and the expedition button">
-  <img src="./assets/readme/screenshot-battle.png" width="300" alt="Boss fight: 02:15 on the clock, the Giant Lord's health bar, your plant lineup facing it">
+  <img src="./assets/readme/screenshot-lobby.png" width="245" alt="Dave in camp beside the four shortcuts and the expedition button">
+  <img src="./assets/readme/screenshot-battle.png" width="245" alt="Boss fight: 02:15 on the clock, the Giant Lord's health bar, your plant lineup facing it">
+  <img src="./assets/readme/screenshot-reward.png" width="245" alt="Choose a free upgrade after defeating a boss">
 </p>
+
+<p align="center"><a href="https://xiaosang.cc/plant-survivors-ui/"><img src="./assets/readme/qr.png" width="124" alt="Scan to play on a phone"><br>Scan to play on a phone</a></p>
 
 ## How to Play
 
@@ -36,32 +41,33 @@ Plant Survivors is a mobile-first survival game: drag anywhere to move, your pla
 - **Pick 1 of 3 on level-up**: choose one of three upgrades each time you level; re-rolls are available (limited per run).
 - **Evolve**: a main plant at Lv.5 with the right companion evolves. Three evolution paths — 豌豆射手 Peashooter → 烈焰机枪 Gatling Blaze, 寒冰射手 Ice Pea → 霜晶风暴 Frost Storm, 回旋镖 Boomerang → 追风回旋阵 Windchaser Array.
 - **Three heroes**: 戴夫 Dave (sturdy apron, high HP and damage reduction), 小葵 Flora (sun affinity, +25% XP), 阿栓 Rusty (overclocked backpack, faster attack and movement speed).
-- **Three maps**: 白天花园 Day Garden, 夜晚花园 Night Garden, 屋顶 Rooftop — each with its own terrain mechanics and rescue objectives.
-- **Enemies**: 12 regular zombies (普通 zombie, 路障 cone, 铁桶 bucket, 读报 newspaper, 橄榄球 football, 矿工 digger, 舞王 dancer, 巫师 wizard, 小鬼 imp, 气球 balloon, 喷气 jetpack, 纱门 screen-door) + 2 elites (疾走队长 Swift Captain, 铁桶统领 Bucket Commander) + 4 bosses (巨人领主 Giant Lord, 橄榄球队长 Football Captain, 沼泽大法师 Marsh Archmage, 屋顶机甲 Rooftop Mech) that rotate in — the first appears at 2:15, then one every 2 minutes.
-- **Endless runs & milestones**: no run timer; defeating a boss is a milestone, and dying after a boss kill unlocks the next map.
+- **Three maps**: 阳光后院 Backyard, 月光泳池 Moonlit Pool, 屋顶花园 Rooftop — each with its own terrain mechanics and rescue objectives.
+- **Enemies**: 12 regular zombies (普通 zombie, 路障 cone, 铁桶 bucket, 读报 newspaper, 橄榄球 football, 矿工 digger, 舞王 dancer, 巫师 wizard, 小鬼 imp, 气球 balloon, 喷气 jetpack, 纱门 screen-door) + 2 elites (疾走队长 Swift Captain, 铁桶统领 Bucket Commander) + 4 bosses (巨人领主 Giant Lord, 橄榄球队长 Football Captain, 沼泽大法师 Marsh Archmage, 屋顶机甲 Rooftop Mech) that rotate in — the first appears at 2:15, 2:45 or 3:15 depending on the map, followed by a two-minute schedule.
+- **Diamonds** can unlock cosmetic frames or be exchanged for coins. Retreating banks your loot and closes the save immediately.
 - **Out-of-run growth**: elites and the boss drop coins and diamonds for unlocking new plants and permanent upgrades; local saves, resumable runs.
 
 ## Content
 
-- **26 plants**: 豌豆 Pea, 寒冰 Ice Pea, 回旋镖 Boomerang, 大喷菇 Fume-shroom, 卷心菜 Cabbage, 玉米 Corn, 西瓜 Melon, 樱桃 Cherry, 火爆辣椒 Jalapeño, 土豆地雷 Potato Mine, 大嘴花 Chomper, 窝瓜 Squash, 杨桃 Starfruit, 仙人掌 Cactus, 菜问 Bonk Choy, 火龙草 Snapdragon, 闪电芦苇 Lightning Reed, 激光豆 Laser Bean, 竹笋炮手 Bamboo Shooter, 椰子加农炮 Coconut Cannon, 冰冻生菜 Iceberg Lettuce, 电能卷心菜 Electric Cabbage, plus 向日葵 Sunflower, 坚果 Wall-nut, 火炬树桩 Torchwood, 磁力菇 Magnet-shroom and other passives and gear. Carry up to 6 active + 3 passive plants at once.
+- **27 plants** include 23 possible starters and four passives. Equip up to six active plants and three passives. Your reserves determine which upgrades can appear.
 - **Field guide**: the garden guide documents every plant and enemy, with mechanics explained.
-- **Music**: the original soundtrack plays through the composer's official player (needs network + a play click); four offline synthesized tracks with pause/resume and independent volumes. Battle sound effects, pause, and local saves included.
+- **Garden music box** includes six original ChatGPT Sound themes and 59 effects. Audition each theme in Settings → More audio settings → Background music. Music, effects and danger alerts have separate volume controls. The optional composer-hosted soundtrack requires a connection and manual playback.
+- **Sound review** is available under Settings → More audio settings or via `?sounds=1`. Preview or mute any of 59 individual effects, filter by category and review the 26 remixed sounds. See the [combat scale and sound notes](docs/combat-readability.md) in Chinese.
 
 ## Run Locally
 
 ```bash
-npm ci
-npm run dev        # Vite dev server
-npm run build      # Production build
+pnpm install
+pnpm run dev        # Vite dev server
+pnpm run build      # Production build
 ```
 
 ## Tests
 
 ```bash
-npm run test:game  # Game-logic tests: 12 test files + campaign simulation
-npm run test:sites
-npm run test:mobile
-npm run test:performance
+pnpm run test:game  # Game logic and campaign simulation
+pnpm run test:sites
+pnpm run test:mobile
+pnpm run test:performance
 ```
 
 ## Tech
@@ -72,7 +78,7 @@ npm run test:performance
 ```
 src/Prototype.tsx     Main screen and game flow
 src/game/simulation.ts  Combat simulation core (movement / shooting / upgrades / evolutions / Boss)
-src/game/plants.ts    26 plant definitions
+src/game/plants.ts    27 plant definitions
 src/game/enemies.ts   12 enemy definitions
 src/game/catalog.ts   Heroes, elites, boss
 src/game/renderer.ts  Canvas rendering

@@ -9,4 +9,6 @@ export const bossIds=Object.keys(bosses);
 export function bossFor(stage:number,index:number){return bossIds[(index+[0,2,3][stage])%bossIds.length];}
 export const bossInterval=120;
 export function firstBossAt(stage:number){return 135+stage*30;}
-export function nextBossAt(s:{stage:number;bossWaves:number}){return firstBossAt(s.stage)+s.bossWaves*bossInterval;}
+export function nextBossAt(s:{stage:number;bossWaves:number;bossDefeatedAt?:number}){
+ return Math.max(firstBossAt(s.stage)+s.bossWaves*bossInterval,(s.bossDefeatedAt||0)+8);
+}

@@ -4,7 +4,7 @@ const srv=await createServer({server:{host:'127.0.0.1',port:0},logLevel:'error'}
 const dir='docs/reports/combat-readability';await mkdir(dir,{recursive:true});let browser;
 try{
  const mac='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';browser=await chromium.launch({executablePath:process.env.CHROME_BIN||(existsSync(mac)?mac:undefined)});
- const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});await p.goto(srv.resolvedUrls.local[0]);await p.locator('.loading-screen').waitFor({state:'detached'});for(const sel of ['.camp-actions .gold','.forge-map .gold','.forge-heroes .gold','.prepare-footer .gold'])await p.locator(sel).click();
+ const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});await p.goto(srv.resolvedUrls.local[0]);await p.locator('.loading-screen').waitFor({state:'detached'});await p.locator('.camp-actions .gold').click();
  const fixture=async patch=>p.evaluate(x=>window.__gardenQA.fixture(x),patch);
  const setup=await p.evaluate(()=>{const s=window.__gardenQA.snapshot();return {x:s.x,y:s.y}});
  await fixture({eliteWave:99,bossWaves:99,time:150,nextXp:1e6,spawn:999,plants:{pea:4,mushroom:3,lightning:2},enemies:[{id:145,kind:'boss-trim',boss:true,hp:1400,max:2200,x:setup.x+145,y:setup.y-90,speed:0,slow:0,attackCooldown:999}],invulnerable:0});

@@ -107,3 +107,11 @@ Camp rail has exactly four destinations: field guide, permanent growth, plant un
 On every phone aspect ratio, paint loading and camp scenery and battle terrain edge to edge. Fit interactive controls inside the safe area independently; never letterbox the artwork to the 202 × 408 reference board. Verify with the production build and node tests/full-bleed.mjs.
 
 Use visible (nontransparent) standing height as the battle scale reference, not atlas frame dimensions. Ground texture sampling density is separate from its physical world span. Audit UI art at mobile DPR, export from the original where available, and keep native lettering sharp.
+
+2026-12-26: User requested ChatGPT Sound for the score and a full replacement of the sound effects. Original game music is optional. Keep the new recorded effects independent of the music source.
+
+2026-12-26: The user finds piercing effects unpleasant. Keep the individual sound audition and persistent per-cue switches. Keep flying projectiles solid, scale to painted pixels at the 390-unit short axis, and check the hero silhouette, danger zones and enemy shots under six-weapon fire. See docs/combat-readability.md.
+
+2026-12-26: The user requested a complete UI rethink and identified selecting a plant to start a run as the key friction. This supersedes the mandatory map → hero → loadout sequence and the fixed Forge board measurements. The new camp launches the saved plan directly. Keep choosing a single starter separate from picking optional level-up candidates. Test repeated browsing, switching a full roster, cancel, old saves and the actual battle pool. Keep the single survival line, always-visible cooldowns, full-bleed art and native safe-area controls.
+
+2026-12-26: Elite and boss kills should grant a clear benefit during the current battle as well as resources for future runs. Keep immediate sun, boss choices and milestone persistence covered by tests/rewards.test.mjs and tests/reward-audit-browser.mjs.

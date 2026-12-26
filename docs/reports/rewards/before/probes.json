@@ -1,0 +1,52 @@
+{
+  "fullWell": {
+    "done": true,
+    "healed": 0,
+    "objectives": 1,
+    "notice": "水井恢复了生命"
+  },
+  "hurtWell": {
+    "done": true,
+    "healed": 45,
+    "objectives": 1,
+    "notice": "水井恢复了生命"
+  },
+  "overdue": {
+    "gapSeconds": 0.03333333333330302,
+    "kind": "boss-captain"
+  },
+  "bot": {
+    "seconds": 10.000000000000076,
+    "moved": 0,
+    "xp": 0,
+    "remaining": 2
+  },
+  "healing": [
+    [
+      "available",
+      [
+        25
+      ]
+    ],
+    [
+      "cooldown",
+      []
+    ],
+    [
+      "existing",
+      [
+        14
+      ]
+    ]
+  ],
+  "coins": {
+    "seeds": 1175,
+    "growth": 1980,
+    "total": 3155
+  },
+  "gems": {
+    "seeds": 19,
+    "growth": 6,
+    "total": 25
+  }
+}

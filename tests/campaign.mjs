@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {mkdirSync,writeFileSync} from 'node:fs';
 const runs=[];
 for(const seed of [431,2026,73])for(const hero of ['dave','flora','rusty'])for(let stage=0;stage<3;stage++)for(const starter of ['pea','ice','boomerang'])runs.push(play(api,{seed,hero,stage,starter,upgrades:{vigor:stage*2,magnetism:stage}}));
-mkdirSync('docs/reports/v10',{recursive:true});writeFileSync('docs/reports/v10/campaign.json',JSON.stringify({summary:summarize(runs),runs},null,2));console.log(JSON.stringify(summarize(runs),null,2));
+const out=process.env.GARDEN_QA_REPORT||'.artifacts/campaign';mkdirSync(out,{recursive:true});writeFileSync(out+'/campaign.json',JSON.stringify({summary:summarize(runs),runs},null,2));console.log(JSON.stringify(summarize(runs),null,2));
 assert.ok(runs.every(r=>r.status==='lost'||r.time>=599),'Each run reaches death or the explicit 10-minute observation boundary');
 for(const hero of ['dave','flora','rusty'])for(const starter of ['pea','ice','boomerang'])assert.ok(runs.some(r=>r.hero===hero&&r.starter===starter&&r.bossKills>0),`${hero}/${starter} must have a viable tested route`);
 for(let stage=0;stage<3;stage++)assert.ok(runs.some(r=>r.stage===stage&&r.bossKills>0),`stage ${stage} must have a reachable boss milestone`);

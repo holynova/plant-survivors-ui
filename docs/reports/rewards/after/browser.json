@@ -1,0 +1,118 @@
+{
+  "dropped": [
+    [
+      "coin",
+      6
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "gem",
+      1
+    ],
+    [
+      "gem",
+      1
+    ],
+    [
+      "gem",
+      1
+    ],
+    [
+      "gem",
+      1
+    ]
+  ],
+  "xp": 20,
+  "errors": [],
+  "afterKill": {
+    "coins": 28,
+    "gems": 0,
+    "unlocked": 1,
+    "best": 121,
+    "settled": 0,
+    "bossKills": 1,
+    "time": 160.68333333333388,
+    "status": "paused"
+  },
+  "replaced": {
+    "coins": 28,
+    "gems": 0,
+    "unlocked": 1,
+    "best": 121,
+    "settled": 1,
+    "bossKills": 0,
+    "time": 0,
+    "status": "playing"
+  },
+  "immediateRetreat": {
+    "coins": 38,
+    "gems": 0,
+    "unlocked": 1,
+    "best": 121,
+    "settled": 2
+  },
+  "result": "阳光后院 · 戴夫\n远征结算\n生存时间\n02:40\n本局击败\n121\n本局收获\n×10\n金币\n×0\n钻石\n×1\n击败首领\n\n已主动撤退\n\n豌豆射手 · 调整出战阵容\n实际伤害统计\n返回营地\n再来一局",
+  "objectives": 0,
+  "settled": {
+    "coins": 38,
+    "gems": 0,
+    "unlocked": 1,
+    "best": 121,
+    "settled": 2
+  },
+  "fullWell": {
+    "hp": 125,
+    "maxHp": 125,
+    "well": {
+      "id": "water",
+      "kind": "well",
+      "x": 2110,
+      "y": 2500,
+      "progress": 0,
+      "done": false
+    }
+  },
+  "resumableAfterRetreat": 0,
+  "afterQuickReload": {
+    "coins": 38,
+    "gems": 0,
+    "unlocked": 1,
+    "best": 121,
+    "settled": 3
+  }
+}

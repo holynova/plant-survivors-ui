@@ -1,0 +1,52 @@
+{
+  "fullWell": {
+    "done": false,
+    "healed": 0,
+    "objectives": 0,
+    "notice": ""
+  },
+  "hurtWell": {
+    "done": true,
+    "healed": 45,
+    "objectives": 1,
+    "notice": "水井 · 生命 +45"
+  },
+  "overdue": {
+    "gapSeconds": 8.016666666659376,
+    "kind": "boss-captain"
+  },
+  "bot": {
+    "seconds": 10.000000000000076,
+    "moved": 320.80134187856765,
+    "xp": 8,
+    "remaining": 1
+  },
+  "healing": [
+    [
+      "available",
+      [
+        25
+      ]
+    ],
+    [
+      "cooldown",
+      []
+    ],
+    [
+      "existing",
+      [
+        14
+      ]
+    ]
+  ],
+  "coins": {
+    "seeds": 1175,
+    "growth": 1980,
+    "total": 3155
+  },
+  "gems": {
+    "seeds": 19,
+    "growth": 6,
+    "total": 25
+  }
+}

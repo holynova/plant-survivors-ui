@@ -1,7 +1,7 @@
 import type {Run} from './simulation.ts';
 export type Landmark={id:string;kind:'cache'|'well'|'beacon';x:number;y:number;progress:number;done:boolean};
 export const stageStories=[
- {mission:'救回散落的种子箱',detail:'金色箱子装着种子；绿色水井可以恢复生命。',ending:'戴夫把种子搬回温室。下一季的花园有了希望。'},
+ {mission:'救回散落的种子箱',detail:'金色箱子装着种子；绿色水井可以恢复生命。',ending:'种子箱已送回温室。下一季的花园有了希望。'},
  {mission:'点亮泳池边的灯塔',detail:'池水会拖慢脚步，沿木桥绕行；点亮灯塔可带来补给。',ending:'月光映回池面，失散的植物终于找到了回家的路。'},
  {mission:'修复屋顶的集水装置',detail:'瓦片上的阵风会推动角色，沿挡风花盆接近装置。',ending:'最后一滴雨落进水箱，屋顶上的新芽重新抬起了头。'},
 ];
@@ -19,7 +19,7 @@ export function terrainEffect(s:Pick<Run,'x'|'y'|'stage'|'time'|'worldWidth'|'wo
 }
 export function stepExpedition(s:Run,dt:number,emit:(s:Run,type:string,x:number,y:number,kind?:string,value?:number)=>void){
  if(s.moving)s.tutorial.moved+=dt;
- for(const point of s.landmarks){if(point.done)continue;const near=Math.hypot(s.x-point.x,s.y-point.y)<42;if(near&&!(s.time-s.hitAt<1)){point.progress=Math.min(1,point.progress+dt/(point.kind==='cache'?1.3:s.hero==='flora'?1.8:3));if(point.progress>=1){point.done=true;s.objectives++;if(point.kind==='well')s.hp=Math.min(s.maxHp,s.hp+45);else{s.coins+=point.kind==='cache'?12:20;s.gems+=point.kind==='beacon'?1:0;s.xp+=point.kind==='cache'?4:7;}s.alert=point.kind==='well'?'水井恢复了生命':point.kind==='cache'?'种子已救回 · 金币 +12':'装置已修复 · 钻石 +1';s.warning=2;emit(s,'treasure',point.x,point.y,point.kind,35);}}}
+ for(const point of s.landmarks){if(point.done||(point.kind==='well'&&s.hp>=s.maxHp))continue;const near=Math.hypot(s.x-point.x,s.y-point.y)<42;if(near&&!(s.time-s.hitAt<1)){point.progress=Math.min(1,point.progress+dt/(point.kind==='cache'?1.3:s.hero==='flora'?1.8:3));if(point.progress>=1){point.done=true;s.objectives++;const before=s.hp;if(point.kind==='well')s.hp=Math.min(s.maxHp,s.hp+45);else{s.coins+=point.kind==='cache'?12:20;s.gems+=point.kind==='beacon'?1:0;s.xp+=point.kind==='cache'?4:7;}s.alert=point.kind==='well'?'水井 · 生命 +'+(s.hp-before):point.kind==='cache'?'种子箱 · 金币 +12 · 阳光 +4':'装置 · 金币 +20 · 钻石 +1 · 阳光 +7';s.warning=2;emit(s,'treasure',point.x,point.y,point.kind,35);}}}
  // Heroes ask for different positioning decisions, beyond base numerical attributes.
  s.heroAbility=Math.max(0,s.heroAbility-dt);
  if(s.hero==='dave'&&!s.moving&&s.time-s.hitAt>2)s.braced=Math.min(1,s.braced+dt/1.5);else s.braced=Math.max(0,s.braced-dt*2);

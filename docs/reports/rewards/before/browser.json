@@ -1,0 +1,128 @@
+{
+  "dropped": [
+    [
+      "sun",
+      20
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "coin",
+      6
+    ],
+    [
+      "gem",
+      1
+    ],
+    [
+      "gem",
+      1
+    ],
+    [
+      "gem",
+      1
+    ],
+    [
+      "gem",
+      1
+    ]
+  ],
+  "xp": 0,
+  "errors": [],
+  "afterKill": {
+    "coins": 40,
+    "gems": 1,
+    "unlocked": 0,
+    "best": 0,
+    "settled": 0,
+    "bossKills": 1,
+    "time": 162.30000000000183,
+    "status": "paused"
+  },
+  "replaced": {
+    "coins": 40,
+    "gems": 1,
+    "unlocked": 0,
+    "best": 0,
+    "settled": 0,
+    "bossKills": 0,
+    "time": 0,
+    "status": "playing"
+  },
+  "immediateRetreat": {
+    "coins": 50,
+    "gems": 1,
+    "unlocked": 0,
+    "best": 0,
+    "settled": 0,
+    "bossKills": 1,
+    "time": 161.23333333333431,
+    "status": "paused"
+  },
+  "result": "阳光后院 · 戴夫\n远征结算\n生存时间\n02:41\n本局击败\n121\n本局收获\n×10\n金币\n×0\n钻石\n×1\n击败首领\n\n最后受到的攻击 · 僵尸近身攻击\n\n豌豆射手 · 调整出战阵容\n\n戴夫把种子搬回温室。下一季的花园有了希望。\n\n实际伤害统计\n返回营地\n再来一局",
+  "objectives": 0,
+  "settled": {
+    "coins": 50,
+    "gems": 1,
+    "unlocked": 1,
+    "best": 121,
+    "settled": 1
+  },
+  "fullWell": {
+    "hp": 125,
+    "maxHp": 125,
+    "well": {
+      "id": "water",
+      "kind": "well",
+      "x": 2110,
+      "y": 2500,
+      "progress": 1,
+      "done": true
+    }
+  },
+  "resumableAfterRetreat": 1,
+  "afterQuickReload": {
+    "coins": 50,
+    "gems": 1,
+    "unlocked": 1,
+    "best": 121,
+    "settled": 1,
+    "bossKills": 0,
+    "time": 4.19999999999999,
+    "status": "paused"
+  }
+}

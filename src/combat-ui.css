@@ -1,0 +1,177 @@
+/* The world covers the display. The HUD stays inside system insets. */
+.live-arena{position:absolute;inset:0;isolation:isolate}
+.live-arena canvas,.live-arena>.modal-shade{
+ position:absolute;left:calc(0px - var(--safe-left));top:calc(0px - var(--safe-top));
+ width:calc(100% + var(--safe-left) + var(--safe-right));height:calc(100% + var(--safe-top) + var(--safe-bottom))}
+.live-arena canvas{touch-action:none}
+.hud,.weapon-dock,.touch-hint{position:absolute;left:50%;transform:translateX(-50%);z-index:var(--layer-hud);pointer-events:none}
+.hud{top:7px;width:min(550px,96%);display:grid;gap:4px}
+.hud-topline,.hud-life,.boss-health,.boss-health b,.health-value,.weapon-dock{display:flex;align-items:center}
+.hud-topline,.hud-life{gap:6px}
+.hud-life,.hud-topline time,.hud-topline button,.boss-health,.touch-hint{background:var(--deep);box-shadow:var(--depth);border:2px solid var(--night);border-radius:16px}
+.hud-life{flex:1;padding:4px 7px;min-width:0;height:40px}
+.hud-life>b{font-size:15px;color:var(--honey)}
+.hud-life .art{width:24px;height:24px;margin-right:-10px;z-index:1;filter:drop-shadow(0 1px 1px var(--night))}
+.health-meter,.boss-gauge{position:relative;flex:1;overflow:hidden;border-radius:11px;height:25px;background:var(--night);border:2px solid var(--night)}
+.health-loss,.health-fill,.health-value,.boss-gauge i,.boss-gauge strong{position:absolute;inset:0;transform-origin:left}
+.health-loss{background:var(--honey);transition:transform .25s .1s}
+.health-fill,.boss-gauge i{background:linear-gradient(var(--color-canopy-red),var(--color-canopy-health) 66%)}
+.health-value,.boss-gauge strong{color:var(--color-white);justify-content:center;gap:3px;font-size:15px;
+ text-shadow:0 1px var(--night),1px 0 var(--night),0 -1px var(--night),-1px 0 var(--night)}
+.health-value>span{display:none}
+.health-meter.is-hit{box-shadow:0 0 0 2px var(--cream)}
+.health-meter.is-low{border-color:var(--color-canopy-rose)}
+.hud-topline time{padding:6px 10px;font-size:18px;line-height:24px;font-weight:900}
+.hud-topline button{width:44px;height:44px;background:var(--tile);pointer-events:auto}
+.pause-symbol{height:18px;width:15px;border-inline:5px solid var(--cream)}
+.hud-xp{order:1;background:var(--night);border:2px solid var(--night);border-radius:8px;overflow:hidden;height:10px;box-shadow:0 2px var(--shadow)}
+.hud-xp i{height:100%;display:block;background:var(--color-canopy-violet);box-shadow:inset 0 2px var(--line)}
+.encounter-bar{order:2;margin:3px auto;width:min(310px,91%)}
+.boss-health{padding:4px 8px;gap:8px}
+.boss-health b{gap:4px;font-size:14px}.boss-health img{width:28px;height:28px;object-fit:contain}
+.boss-gauge{height:22px}.boss-gauge strong{text-align:center;font-size:13px}
+.weapon-dock{bottom:10px;gap:clamp(4px,1cqw,8px)}
+.weapon-dock .plant-card{pointer-events:auto;width:clamp(44px,14.5cqw,62px);height:clamp(56px,16.5cqw,72px);padding:1px;gap:0;
+ background:var(--deep);border-radius:14px;box-shadow:var(--depth)}
+.weapon-dock .plant-card .art{width:95%;height:65%;margin-top:-12px}
+.weapon-dock .dock-level{font-size:12px;line-height:1.1;color:var(--cream)}
+.cooldown-track{position:absolute;bottom:3px;left:8%;width:84%;height:5px;border-radius:6px;overflow:hidden;background:var(--night)}
+.cooldown-track i{display:block;height:100%;background:var(--lime)}
+.weapon-dock .plant-card[data-awake=true]{border-color:var(--honey)}
+.awakening-dot{position:absolute;right:-1px;top:-2px;width:11px;height:11px;background:var(--gold);border:1px solid var(--night);transform:rotate(45deg)}
+.touch-hint{width:max-content;max-width:90%;bottom:94px;font-size:14px;text-align:center;padding:7px 14px}
+.floating-stick{pointer-events:none;position:fixed;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
+ border:2px solid var(--line);background:var(--shadow);z-index:8}
+.floating-stick span{width:24px;height:24px;border-radius:50%;background:var(--cream);opacity:.84}
+@media(max-width:355px){.hud-topline time{font-size:16px;padding-inline:7px}.hud-life>b{font-size:13px}.hud-life{padding-inline:5px}}
+@media(orientation:landscape) and (max-height:520px){
+ .hud{top:2px;gap:2px;width:min(64%,435px)}.hud-xp{height:8px}
+ .weapon-dock{bottom:6px}.weapon-dock .plant-card{width:48px;height:52px}.touch-hint{bottom:66px}
+}
+
+/* Modal controls stay reachable above and below long scrollable content. */
+.modal-shade{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:var(--layer-modal);
+ background:color-mix(in srgb,var(--night) 78%,transparent);
+ padding:calc(var(--safe-top) + var(--gap)) calc(var(--safe-right) + var(--pad)) calc(var(--safe-bottom) + var(--gap)) calc(var(--safe-left) + var(--pad))}
+.game-modal,.upgrade-content{position:relative;width:min(100%,465px);max-height:100%;text-align:center;
+ display:flex;flex-direction:column;gap:var(--gap);padding:clamp(12px,4vw,20px);border-radius:26px;
+ background:linear-gradient(145deg,var(--pine),var(--deep) 50%);box-shadow:var(--depth);border:2px solid var(--night)}
+.game-modal>*,.upgrade-content>*{flex:none}
+.game-modal header{display:flex;align-items:center;justify-content:center;height:44px}
+.game-modal .pause-close,.game-modal .forge-unlock-close{position:absolute;right:12px;font-size:28px}
+.game-modal .forge-unlock-close{top:12px}
+.game-modal .modal-plant{width:48%;height:clamp(65px,17dvh,144px);margin-inline:auto}
+.game-modal .paper{display:grid;gap:6px;font-size:15px}
+.unlock-cost{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--honey)}
+.unlock-cost img{width:26px;height:26px}
+.forge-evolution-art img{width:34%;height:clamp(62px,20dvh,138px)}
+.new-run p{font-size:15px;color:var(--pale)}
+.new-run h1,.forge-evolution h1{color:var(--honey)}
+.pause-modal{height:min(100%,740px);width:min(100%,520px)}
+.pause-modal .pause-scroll{flex:1 1 auto;min-height:0;text-align:left;padding:2px 3px 8px}
+.forge-section-title{color:var(--honey);margin:2px 0 10px}
+.run-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.run-stats>div{display:grid;gap:4px;background:var(--night);padding:9px 11px;border-radius:14px}
+.run-stats>div:nth-child(5){grid-column:1/-1;display:flex;justify-content:space-between}
+.run-stats dt{display:flex;gap:5px;align-items:center;color:var(--pale);font-size:13px}
+.run-stats dt img,.run-stats dt svg{width:19px;height:19px}
+.run-stats dt .forge-hp-icon{color:var(--color-canopy-rose)}
+.run-stats dd{font-size:19px;font-weight:850}
+.pause-scroll .pause-encounters{margin:10px 0;padding:2px 10px}
+.pause-encounters p{display:flex;justify-content:space-between;font-size:13px;margin:8px 0}
+.pause-scroll .pause-build{width:100%}
+.pause-plants>div{display:flex;gap:10px;align-items:center;padding:9px;border-bottom:1px solid var(--line)}
+.pause-plants img{width:52px;height:52px;object-fit:contain}
+.pause-plants small{display:block;color:var(--pale);font-size:14px}
+.pause-map{display:block;width:min(100%,36dvh);margin:auto}
+.pause-map rect{fill:var(--night)}
+.pause-map .map-view{fill:var(--pine);stroke:var(--edge)}.pause-map .map-landmark{fill:var(--lime)}
+.map-player{fill:var(--honey)}.map-enemy{fill:var(--color-canopy-red)}
+.map-caption{font-size:13px;margin-top:10px;color:var(--pale);text-align:center}
+.pause-settings .forge-retreat{margin:15px auto 0;padding:8px 16px;color:var(--color-danger-light)}
+@media(max-width:355px){
+ .pause-modal{padding-inline:8px}
+ .pause-tabs button svg{width:16px!important}.run-stats>div{padding:6px}
+}
+@media(orientation:landscape) and (max-height:515px){
+ .pause-modal{width:min(100%,730px);display:grid;grid-template-columns:32% minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:16px}
+ .pause-modal header{position:relative;justify-content:flex-start;padding-left:6px}
+ .pause-modal .pause-close{right:0}
+ .pause-tabs{align-content:center;display:grid;grid-template-columns:1fr 1fr;align-self:center}
+ .pause-modal .pause-scroll{grid-area:1/2/4/3}
+ .pause-map{width:min(100%,67dvh)}
+ .forge-unlock,.forge-evolution{width:min(100%,760px);display:grid;align-items:center;grid-template-columns:30% 1fr}
+ .forge-unlock>*:not(.modal-plant,.forge-unlock-close),.forge-evolution>*:not(.forge-evolution-art){grid-column:2}
+ .forge-unlock .modal-plant,.forge-evolution-art{grid-area:1/1/6/2;width:100%;height:100%;max-height:150px}
+ .game-modal .forge-unlock-close{left:10px;top:8px}.forge-unlock .paper{padding:8px}
+}
+
+/* Three live offers. Keep the name, level and next effect together. */
+.upgrade-shade .upgrade-content{padding:4px 4px 9px;background:transparent;border:0;box-shadow:none;gap:10px}
+.upgrade-content .sign h1{font-size:28px}
+.level-up{color:var(--honey);margin-top:-9px;letter-spacing:.04em;text-shadow:0 2px var(--night)}
+.upgrade-list{display:grid;gap:clamp(9px,1.6dvh,16px)}
+.upgrade-list .upgrade-choice{display:grid;grid-template-columns:30% minmax(0,1fr);gap:10px;background:var(--paper);
+ color:var(--ink);border:3px solid var(--night);border-radius:22px;padding:7px 12px 10px 6px;
+ box-shadow:inset 0 -4px var(--sand),0 3px var(--night),0 8px 17px var(--shadow);text-align:left}
+.upgrade-list .upgrade-choice[data-suggested=true]{border-color:var(--lime)}
+.upgrade-list .upgrade-choice[data-evolution=true]{border-color:var(--gold)}
+.upgrade-art{position:relative;display:grid;justify-items:center;align-content:center;min-height:clamp(75px,13dvh,130px);
+ background:radial-gradient(closest-side,var(--color-leaf-light),transparent)}
+.upgrade-art img{width:92%;height:clamp(62px,9dvh,100px);filter:drop-shadow(0 3px 2px var(--shadow))}
+.upgrade-art b{border-radius:9px;padding:3px 6px;background:var(--pine);color:var(--cream);text-align:center;font-size:12px;line-height:1.3;margin-top:-5px;z-index:1}
+.upgrade-art .combo-change span{display:block}
+.upgrade-art .combo-change,.upgrade-choice[data-evolution=true] .upgrade-art b{background:var(--gold);color:var(--night)}
+.upgrade-art b+b{margin-top:2px}
+.upgrade-copy,.upgrade-copy>span{display:grid;gap:5px}
+.upgrade-copy strong{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:clamp(16px,4.7vw,20px)}
+.upgrade-copy em{font-size:13px;font-style:normal;color:var(--color-leaf-dark);white-space:nowrap}
+.upgrade-copy>span{font-size:15px;line-height:1.38}
+.upgrade-copy small{color:var(--dim);font-size:13px}
+.replacement button{width:100%}
+@media(max-height:710px){
+ .upgrade-shade .upgrade-content{gap:7px}.upgrade-content .sign{min-height:30px}.upgrade-content .sign h1{font-size:22px}
+ .level-up{font-size:14px;margin-top:-4px}
+ .upgrade-list .upgrade-choice{padding:5px 8px 8px 3px;gap:6px}
+ .upgrade-copy,.upgrade-copy>span{gap:2px}.upgrade-copy>span{font-size:14px}.upgrade-copy small,.upgrade-copy em{font-size:12px}
+ .upgrade-art img{height:52px}.upgrade-art b{font-size:11px}
+}
+@media(orientation:landscape){
+ .upgrade-shade .upgrade-content{width:min(100%,960px)}
+ .upgrade-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .upgrade-list .upgrade-choice{display:flex;flex-direction:column;text-align:center;padding:10px;justify-content:flex-start}
+ .upgrade-art{width:100%}
+ .upgrade-copy strong{justify-content:center}
+ .upgrade-content>.gold{align-self:center;min-width:220px}
+}
+@media(orientation:landscape) and (max-height:515px){
+ .upgrade-shade .upgrade-content{display:grid;grid-template-columns:auto 1fr auto;align-items:center}
+ .upgrade-list{grid-area:2/1/3/4}
+ .upgrade-content .level-up{margin:0}
+ .upgrade-content>.gold{grid-area:1/3;min-width:145px}
+ .upgrade-content .replacement{grid-column:1/-1}
+ .upgrade-list .upgrade-choice{padding:7px 5px 9px}
+ .upgrade-copy strong{font-size:16px}
+}
+
+.battle-award,.ready-shield{order:3;justify-self:center;border:2px solid var(--night);border-radius:14px;
+ padding:5px 12px;background:var(--deep);box-shadow:var(--rim);color:var(--honey);font-size:14px;text-align:center}
+.ready-shield{position:absolute;left:0;top:100%;display:flex;align-items:center;gap:2px;font-size:12px;padding:2px 5px}
+.ready-shield .art{width:21px;height:22px}
+.hud:has(.ready-shield) .battle-award{max-width:calc(100% - 102px)}
+.hud:has(.ready-shield) .encounter-bar{margin-left:auto;margin-right:0;width:calc(100% - 54px)}
+.weapon-dock .plant-card[data-refreshed=true]{box-shadow:0 0 0 2px var(--honey),0 0 9px var(--gold)}
+[data-frame="frost"]{--rim-color:var(--color-frost)}
+[data-frame="bloom"]{--rim-color:var(--color-canopy-violet)}
+[data-frame="solar"]{--rim-color:var(--gold)}
+.frame-preview,.weapon-dock:not([data-frame="garden"]) .plant-card{
+ border:2px solid var(--rim-color,var(--edge));
+ background:linear-gradient(155deg,color-mix(in srgb,var(--rim-color,var(--edge)) 62%,var(--night)),var(--night) 83%)}
+.frame-preview{width:18%;max-width:56px;border-radius:13px;box-shadow:0 2px 0 var(--night);padding:3px;aspect-ratio:1}
+.frame-preview .art{width:100%;height:100%;object-fit:contain}
+.forge-shop-list>.forge-section-title{grid-column:1/-1}
+.upgrade-content[aria-label="首领奖励"] .upgrade-choice{border-color:var(--honey)}
+@media(orientation:landscape){
+ .upgrade-content[aria-label="首领奖励"] .upgrade-list{grid-template-columns:repeat(auto-fit,minmax(27%,1fr))}
+ .upgrade-content[aria-label="首领奖励"] .level-up{grid-column:2/-1}
+}

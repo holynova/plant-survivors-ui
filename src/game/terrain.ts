@@ -111,7 +111,7 @@ export function terrain(c:CanvasRenderingContext2D,s:Run,images:Images,time:numb
       c.strokeStyle=colors['sun-light'];c.lineWidth=4;c.beginPath();
       c.arc(x,y,36,-Math.PI/2,-Math.PI/2+Math.PI*2*progress);c.stroke();
     }
-    cachedText(c,done?'已完成':kind==='cache'?'种子箱 · 停留救援':kind==='well'?'水井 · 停留恢复':'装置 · 停留修复',x,y+51,color,11);
+    cachedText(c,done?'已完成':kind==='cache'?'种子箱 · 停留救援':kind==='well'?(s.hp>=s.maxHp?'水井 · 生命已满':'水井 · 停留恢复'):'装置 · 停留修复',x,y+51,color,11);
     c.restore();
   }
   c.strokeStyle='#4d542d';c.lineWidth=24;c.strokeRect(12,12,s.worldWidth-24,s.worldHeight-24);

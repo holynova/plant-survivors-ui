@@ -4,7 +4,7 @@ export function damageAt(kind:string,level:number){const d=damage[kind];return d
 import type {Run} from './simulation.ts';
 import {plants} from './plants.ts';
 import {heroes} from './catalog.ts';
-export function attackPeriod(s:Run,kind:string,level=s.plants[kind]||1){const base=plants[kind]?.interval||0;return base?base*heroes[s.hero].attackRate/(1+level*.13+(s.plants.bag||0)*.08+(s.evolved&&kind===s.starter?.6:0)+(s.hero==='rusty'&&s.heroAbility>0?.45:0)):0;}
+export function attackPeriod(s:Run,kind:string,level=s.plants[kind]||1){const base=plants[kind]?.interval||0;const opening=s.level===1&&kind===s.starter&&kind==='iceberg' ? 0.72 : 1;return base?base*opening*heroes[s.hero].attackRate/(1+level*.13+(s.plants.bag||0)*.08+(s.evolved&&kind===s.starter?.6:0)+(s.hero==='rusty'&&s.heroAbility>0?.45:0)):0;}
 
 export function weaponPower(s:Run,kind:string){
  return heroes[s.hero].damage*(s.evolved&&s.starter===kind?1.25:1);

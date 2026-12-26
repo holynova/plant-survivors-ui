@@ -1,19 +1,21 @@
 import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync,readdirSync,cpSync,existsSync,rmSync} from 'node:fs';
 import {join,extname} from 'node:path';
-execFileSync('npm',['run','build'],{stdio:'inherit'});
+execFileSync('pnpm',['run','build'],{stdio:'inherit'});
 const prefix='/plant-survivors-ui',appVersion=JSON.parse(readFileSync('package.json')).version;
-function visit(dir){for(const e of readdirSync(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())visit(p);else if(['.js','.css','.html'].includes(extname(p))){let text=readFileSync(p,'utf8');text=text.replace(/<link rel="icon"[^>]*sunflower\.png[^>]*>/,'<link rel="icon" type="image/webp" href="/assets/game/release/sunflower.webp" />').replace(/(<meta name="application-version" content=")[^"]*(")/,(_,before,after)=>before+'v'+appVersion+after).replaceAll('/assets/',`${prefix}/assets/`);writeFileSync(p,text);}}}
+function visit(dir){for(const e of readdirSync(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())visit(p);else if(['.js','.css','.html'].includes(extname(p))){let text=readFileSync(p,'utf8');text=text.replace(/<link rel="icon"[^>]*sunflower\.png[^>]*>/,'<link rel="icon" type="image/webp" href="/assets/game/release/sunflower.webp" />').replace(/(<meta name="application-version" content=")[^"]*(")/,(_,before,after)=>before+'v'+appVersion+after).replaceAll('/assets/',extname(p)==='.html'?'./assets/':`${prefix}/assets/`);writeFileSync(p,text);}}}
 // Only ship runtime assets; keep source sheets in the repository.
 for(const e of readdirSync('dist/client/assets/game'))if(!['release','animations','audio'].includes(e))rmSync(join('dist/client/assets/game',e),{recursive:true,force:true});
 const runtimePaths=new Set(JSON.parse(readFileSync('src/game/asset-manifest.json')).map(item=>item.path));
 for(const dir of ['release','animations'])for(const f of readdirSync('dist/client/assets/game/'+dir))if(!runtimePaths.has(dir+'/'+f))rmSync(join('dist/client/assets/game',dir,f));
 // Legacy simulator art is kept in source for its fixtures, but the real phone game never mounts it.
 for(const dir of ['android','iphone','status'])rmSync(join('dist/client/assets',dir),{recursive:true,force:true});
+// Design reference is never loaded by the game.
+rmSync('dist/client/reference.png',{force:true});
 visit('dist/client');
 writeFileSync('dist/client/release.json',JSON.stringify({version:JSON.parse(readFileSync('package.json')).version,commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()},null,2));
 
-if(!existsSync('docs/reports/mobile/index.html'))throw Error('Run npm run test:mobile before publishing the QA report');
+if(!existsSync('docs/reports/mobile/index.html'))throw Error('Run pnpm run test:mobile before publishing the QA report');
 cpSync('docs/reports/mobile','dist/client/qa',{recursive:true,filter:path=>!path.endsWith('.png')&&!/\/(partial|results|first-pass)\.json$/.test(path)&&!(/\/performance\/(?:v08-fresh|v09|v10-(?:baseline|current))\/r[01]-/.test(path)&&path.endsWith('.json'))});
 
 if(existsSync('docs/reports/v09/index.html'))cpSync('docs/reports/v09','dist/client/qa/v09',{recursive:true,filter:path=>!path.endsWith('.png')});

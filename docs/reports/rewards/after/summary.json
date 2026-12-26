@@ -1,0 +1,923 @@
+{
+  "version": "0.16.0",
+  "beforeFocus": {
+    "current": {
+      "summary": {
+        "evolvedBeforeBoss": 29,
+        "repeat": 35,
+        "underOne": 0,
+        "underEight": 0,
+        "coins": 21075,
+        "gems": 597,
+        "runs": 81,
+        "firstUpgrade": 22.17,
+        "before30": 75,
+        "level": 16,
+        "kills10": 4,
+        "dead": 18,
+        "bossReached": 81,
+        "firstBoss": 38,
+        "secondBoss": 26,
+        "boosts": 38,
+        "elite": {
+          "count": 488,
+          "within3": 488,
+          "within10": 488,
+          "nextLevel3": 83,
+          "pickupAndLevel3": 83,
+          "groundAtEnd": 0,
+          "heal": 16,
+          "share": 6.67,
+          "distance": 92.6
+        },
+        "boss": {
+          "hurtWithin10": 11,
+          "count": 62,
+          "within3": 62,
+          "within10": 62,
+          "nextLevel3": 11,
+          "pickupAndLevel3": 11,
+          "groundAtEnd": 0,
+          "heal": 3,
+          "share": 11.11,
+          "distance": 120.54
+        }
+      },
+      "byStage": [
+        {
+          "stage": 0,
+          "firstBoss": 27,
+          "secondBoss": 26,
+          "dead": 2,
+          "medianSpawnToFirstKill": 22.95,
+          "deaths": {
+            "橄榄球队长重击": 1,
+            "巫师僵尸的远程攻击": 1
+          }
+        },
+        {
+          "stage": 1,
+          "firstBoss": 6,
+          "secondBoss": 0,
+          "dead": 3,
+          "medianSpawnToFirstKill": 167.97,
+          "deaths": {
+            "喷气僵尸的远程攻击": 2,
+            "僵尸近身攻击": 1
+          }
+        },
+        {
+          "stage": 2,
+          "firstBoss": 5,
+          "secondBoss": 0,
+          "dead": 13,
+          "medianSpawnToFirstKill": 123.08,
+          "deaths": {
+            "屋顶机甲的远程攻击": 9,
+            "僵尸近身攻击": 2,
+            "精英范围重击": 2
+          }
+        }
+      ]
+    },
+    "safe": {
+      "summary": {
+        "evolvedBeforeBoss": 22,
+        "repeat": 31,
+        "underOne": 0,
+        "underEight": 0,
+        "coins": 17823,
+        "gems": 562,
+        "runs": 81,
+        "firstUpgrade": 22.17,
+        "before30": 71,
+        "level": 14,
+        "kills10": 4,
+        "dead": 24,
+        "bossReached": 80,
+        "firstBoss": 32,
+        "secondBoss": 27,
+        "boosts": 32,
+        "elite": {
+          "count": 475,
+          "within3": 475,
+          "within10": 475,
+          "nextLevel3": 81,
+          "pickupAndLevel3": 81,
+          "groundAtEnd": 0,
+          "heal": 14,
+          "share": 8.25,
+          "distance": 91.66
+        },
+        "boss": {
+          "hurtWithin10": 17,
+          "count": 58,
+          "within3": 58,
+          "within10": 58,
+          "nextLevel3": 15,
+          "pickupAndLevel3": 15,
+          "groundAtEnd": 0,
+          "heal": 5,
+          "share": 13.61,
+          "distance": 119.15
+        }
+      },
+      "byStage": [
+        {
+          "stage": 0,
+          "firstBoss": 26,
+          "secondBoss": 24,
+          "dead": 5,
+          "medianSpawnToFirstKill": 25.84,
+          "deaths": {
+            "巫师僵尸的远程攻击": 1,
+            "喷气僵尸的远程攻击": 2,
+            "巨人领主重击": 1,
+            "精英范围重击": 1
+          }
+        },
+        {
+          "stage": 1,
+          "firstBoss": 4,
+          "secondBoss": 2,
+          "dead": 2,
+          "medianSpawnToFirstKill": 90.26,
+          "deaths": {
+            "喷气僵尸的远程攻击": 2
+          }
+        },
+        {
+          "stage": 2,
+          "firstBoss": 2,
+          "secondBoss": 1,
+          "dead": 17,
+          "medianSpawnToFirstKill": 78.88,
+          "deaths": {
+            "僵尸近身攻击": 2,
+            "屋顶机甲的远程攻击": 12,
+            "冲锋路径": 1,
+            "喷气僵尸的远程攻击": 1,
+            "巫师僵尸的远程攻击": 1
+          }
+        }
+      ]
+    },
+    "melee": {
+      "summary": {
+        "evolvedBeforeBoss": 20,
+        "repeat": 23,
+        "underOne": 0,
+        "underEight": 0,
+        "coins": 10682,
+        "gems": 335,
+        "runs": 81,
+        "firstUpgrade": 18.23,
+        "before30": 81,
+        "level": 7,
+        "kills10": 5,
+        "dead": 57,
+        "bossReached": 35,
+        "firstBoss": 27,
+        "secondBoss": 16,
+        "boosts": 27,
+        "elite": {
+          "count": 235,
+          "within3": 235,
+          "within10": 235,
+          "nextLevel3": 48,
+          "pickupAndLevel3": 48,
+          "groundAtEnd": 0,
+          "heal": 7,
+          "share": 8.25,
+          "distance": 87.8
+        },
+        "boss": {
+          "hurtWithin10": 10,
+          "count": 43,
+          "within3": 43,
+          "within10": 43,
+          "nextLevel3": 10,
+          "pickupAndLevel3": 10,
+          "groundAtEnd": 0,
+          "heal": 3,
+          "share": 13.61,
+          "distance": 119.25
+        }
+      },
+      "byStage": [
+        {
+          "stage": 0,
+          "firstBoss": 17,
+          "secondBoss": 13,
+          "dead": 14,
+          "medianSpawnToFirstKill": 26.15,
+          "deaths": {
+            "喷气僵尸的远程攻击": 6,
+            "僵尸近身攻击": 8
+          }
+        },
+        {
+          "stage": 1,
+          "firstBoss": 7,
+          "secondBoss": 2,
+          "dead": 17,
+          "medianSpawnToFirstKill": 69.23,
+          "deaths": {
+            "僵尸近身攻击": 12,
+            "喷气僵尸的远程攻击": 3,
+            "巫师僵尸的远程攻击": 2
+          }
+        },
+        {
+          "stage": 2,
+          "firstBoss": 3,
+          "secondBoss": 1,
+          "dead": 26,
+          "medianSpawnToFirstKill": 40.55,
+          "deaths": {
+            "僵尸近身攻击": 22,
+            "屋顶机甲的远程攻击": 1,
+            "冲锋路径": 1,
+            "巫师僵尸的远程攻击": 2
+          }
+        }
+      ]
+    }
+  },
+  "afterFocus": {
+    "current": {
+      "summary": {
+        "evolvedBeforeBoss": 39,
+        "repeat": 47,
+        "underOne": 0,
+        "underEight": 0,
+        "coins": 21653,
+        "gems": 634,
+        "runs": 81,
+        "firstUpgrade": 22.17,
+        "before30": 75,
+        "level": 16,
+        "kills10": 4,
+        "dead": 18,
+        "bossReached": 81,
+        "firstBoss": 48,
+        "secondBoss": 30,
+        "boosts": 48,
+        "elite": {
+          "count": 485,
+          "within3": 485,
+          "within10": 485,
+          "nextLevel3": 83,
+          "pickupAndLevel3": 83,
+          "groundAtEnd": 0,
+          "heal": 19,
+          "share": 6.67,
+          "distance": 92.96
+        },
+        "boss": {
+          "hurtWithin10": 20,
+          "count": 76,
+          "within3": 76,
+          "within10": 76,
+          "nextLevel3": 10,
+          "pickupAndLevel3": 10,
+          "groundAtEnd": 0,
+          "heal": 4,
+          "share": 9.13,
+          "distance": 138.21
+        }
+      },
+      "byStage": [
+        {
+          "stage": 0,
+          "firstBoss": 27,
+          "secondBoss": 26,
+          "dead": 2,
+          "medianSpawnToFirstKill": 22.95,
+          "deaths": {
+            "橄榄球队长重击": 1,
+            "巫师僵尸的远程攻击": 1
+          }
+        },
+        {
+          "stage": 1,
+          "firstBoss": 11,
+          "secondBoss": 1,
+          "dead": 2,
+          "medianSpawnToFirstKill": 138.82,
+          "deaths": {
+            "喷气僵尸的远程攻击": 1,
+            "僵尸近身攻击": 1
+          }
+        },
+        {
+          "stage": 2,
+          "firstBoss": 10,
+          "secondBoss": 3,
+          "dead": 14,
+          "medianSpawnToFirstKill": 96.81,
+          "deaths": {
+            "屋顶机甲的远程攻击": 9,
+            "喷气僵尸的远程攻击": 1,
+            "僵尸近身攻击": 2,
+            "精英范围重击": 2
+          }
+        }
+      ]
+    },
+    "safe": {
+      "summary": {
+        "evolvedBeforeBoss": 30,
+        "repeat": 37,
+        "underOne": 0,
+        "underEight": 0,
+        "coins": 17956,
+        "gems": 580,
+        "runs": 81,
+        "firstUpgrade": 22.17,
+        "before30": 71,
+        "level": 14,
+        "kills10": 4,
+        "dead": 24,
+        "bossReached": 80,
+        "firstBoss": 40,
+        "secondBoss": 28,
+        "boosts": 40,
+        "elite": {
+          "count": 471,
+          "within3": 471,
+          "within10": 471,
+          "nextLevel3": 79,
+          "pickupAndLevel3": 79,
+          "groundAtEnd": 0,
+          "heal": 17,
+          "share": 8.25,
+          "distance": 91.67
+        },
+        "boss": {
+          "hurtWithin10": 21,
+          "count": 65,
+          "within3": 65,
+          "within10": 65,
+          "nextLevel3": 15,
+          "pickupAndLevel3": 15,
+          "groundAtEnd": 0,
+          "heal": 3,
+          "share": 13.61,
+          "distance": 123.72
+        }
+      },
+      "byStage": [
+        {
+          "stage": 0,
+          "firstBoss": 26,
+          "secondBoss": 24,
+          "dead": 5,
+          "medianSpawnToFirstKill": 25.84,
+          "deaths": {
+            "巫师僵尸的远程攻击": 1,
+            "喷气僵尸的远程攻击": 2,
+            "巨人领主重击": 1,
+            "精英范围重击": 1
+          }
+        },
+        {
+          "stage": 1,
+          "firstBoss": 9,
+          "secondBoss": 2,
+          "dead": 3,
+          "medianSpawnToFirstKill": 67.07,
+          "deaths": {
+            "喷气僵尸的远程攻击": 1,
+            "沼泽大法师的远程攻击": 1,
+            "巫师僵尸的远程攻击": 1
+          }
+        },
+        {
+          "stage": 2,
+          "firstBoss": 5,
+          "secondBoss": 2,
+          "dead": 16,
+          "medianSpawnToFirstKill": 97.18,
+          "deaths": {
+            "僵尸近身攻击": 2,
+            "屋顶机甲的远程攻击": 9,
+            "巫师僵尸的远程攻击": 2,
+            "喷气僵尸的远程攻击": 2,
+            "冲锋路径": 1
+          }
+        }
+      ]
+    },
+    "melee": {
+      "summary": {
+        "evolvedBeforeBoss": 20,
+        "repeat": 24,
+        "underOne": 0,
+        "underEight": 0,
+        "coins": 10659,
+        "gems": 336,
+        "runs": 81,
+        "firstUpgrade": 18.23,
+        "before30": 81,
+        "level": 7,
+        "kills10": 5,
+        "dead": 55,
+        "bossReached": 35,
+        "firstBoss": 27,
+        "secondBoss": 19,
+        "boosts": 27,
+        "elite": {
+          "count": 230,
+          "within3": 230,
+          "within10": 230,
+          "nextLevel3": 52,
+          "pickupAndLevel3": 52,
+          "groundAtEnd": 0,
+          "heal": 10,
+          "share": 8.25,
+          "distance": 83.99
+        },
+        "boss": {
+          "hurtWithin10": 11,
+          "count": 45,
+          "within3": 45,
+          "within10": 45,
+          "nextLevel3": 13,
+          "pickupAndLevel3": 13,
+          "groundAtEnd": 0,
+          "heal": 3,
+          "share": 13.61,
+          "distance": 124.71
+        }
+      },
+      "byStage": [
+        {
+          "stage": 0,
+          "firstBoss": 17,
+          "secondBoss": 13,
+          "dead": 14,
+          "medianSpawnToFirstKill": 26.15,
+          "deaths": {
+            "喷气僵尸的远程攻击": 6,
+            "僵尸近身攻击": 8
+          }
+        },
+        {
+          "stage": 1,
+          "firstBoss": 8,
+          "secondBoss": 6,
+          "dead": 16,
+          "medianSpawnToFirstKill": 53.66,
+          "deaths": {
+            "僵尸近身攻击": 12,
+            "喷气僵尸的远程攻击": 4
+          }
+        },
+        {
+          "stage": 2,
+          "firstBoss": 2,
+          "secondBoss": 0,
+          "dead": 25,
+          "medianSpawnToFirstKill": 23.74,
+          "deaths": {
+            "僵尸近身攻击": 22,
+            "屋顶机甲的远程攻击": 1,
+            "冲锋路径": 1,
+            "巫师僵尸的远程攻击": 1
+          }
+        }
+      ]
+    }
+  },
+  "campaignBefore": {
+    "runs": 81,
+    "milestones": 42,
+    "losses": 56,
+    "survivingAtLimit": 25,
+    "firstUpgradeMedian": 20.9,
+    "level60Median": 4,
+    "level120Median": 7,
+    "finalLevelMedian": 17,
+    "evolutionMedian": 138.3,
+    "eliteCombatMedian": 16.9,
+    "byStage": [
+      {
+        "stage": 0,
+        "milestones": 26,
+        "total": 27
+      },
+      {
+        "stage": 1,
+        "milestones": 12,
+        "total": 27
+      },
+      {
+        "stage": 2,
+        "milestones": 4,
+        "total": 27
+      }
+    ]
+  },
+  "campaignAfter": {
+    "runs": 81,
+    "milestones": 44,
+    "losses": 50,
+    "survivingAtLimit": 31,
+    "firstUpgradeMedian": 20.9,
+    "level60Median": 4,
+    "level120Median": 7,
+    "finalLevelMedian": 17,
+    "evolutionMedian": 138.3,
+    "eliteCombatMedian": 18,
+    "byStage": [
+      {
+        "stage": 0,
+        "milestones": 26,
+        "total": 27
+      },
+      {
+        "stage": 1,
+        "milestones": 12,
+        "total": 27
+      },
+      {
+        "stage": 2,
+        "milestones": 6,
+        "total": 27
+      }
+    ]
+  },
+  "starters": [
+    {
+      "id": "pea",
+      "runs": 9,
+      "firstUpgrade": 23.52,
+      "before30": 9,
+      "level": 6,
+      "kills10": 5
+    },
+    {
+      "id": "ice",
+      "runs": 9,
+      "firstUpgrade": 22.47,
+      "before30": 9,
+      "level": 6,
+      "kills10": 5
+    },
+    {
+      "id": "boomerang",
+      "runs": 9,
+      "firstUpgrade": 25.65,
+      "before30": 7,
+      "level": 6,
+      "kills10": 2
+    },
+    {
+      "id": "mushroom",
+      "runs": 9,
+      "firstUpgrade": 21.18,
+      "before30": 9,
+      "level": 6,
+      "kills10": 1
+    },
+    {
+      "id": "cabbage",
+      "runs": 9,
+      "firstUpgrade": 22.17,
+      "before30": 9,
+      "level": 6,
+      "kills10": 5
+    },
+    {
+      "id": "kernel",
+      "runs": 9,
+      "firstUpgrade": 23.38,
+      "before30": 9,
+      "level": 6,
+      "kills10": 5
+    },
+    {
+      "id": "melon",
+      "runs": 9,
+      "firstUpgrade": 23.08,
+      "before30": 9,
+      "level": 6,
+      "kills10": 4
+    },
+    {
+      "id": "cherry",
+      "runs": 9,
+      "firstUpgrade": 27.08,
+      "before30": 6,
+      "level": 6,
+      "kills10": 2
+    },
+    {
+      "id": "jalapeno",
+      "runs": 9,
+      "firstUpgrade": 27.37,
+      "before30": 8,
+      "level": 5,
+      "kills10": 3
+    },
+    {
+      "id": "potato",
+      "runs": 9,
+      "firstUpgrade": 27.72,
+      "before30": 7,
+      "level": 6,
+      "kills10": 2
+    },
+    {
+      "id": "chomper",
+      "runs": 9,
+      "firstUpgrade": 25.23,
+      "before30": 9,
+      "level": 5,
+      "kills10": 1
+    },
+    {
+      "id": "squash",
+      "runs": 9,
+      "firstUpgrade": 26.55,
+      "before30": 7,
+      "level": 6,
+      "kills10": 3
+    },
+    {
+      "id": "starfruit",
+      "runs": 9,
+      "firstUpgrade": 21.9,
+      "before30": 9,
+      "level": 6,
+      "kills10": 5
+    },
+    {
+      "id": "cactus",
+      "runs": 9,
+      "firstUpgrade": 22.53,
+      "before30": 9,
+      "level": 6,
+      "kills10": 5
+    },
+    {
+      "id": "magnet",
+      "runs": 9,
+      "firstUpgrade": 29.78,
+      "before30": 5,
+      "level": 5,
+      "kills10": 2
+    },
+    {
+      "id": "bonk",
+      "runs": 9,
+      "firstUpgrade": 24.62,
+      "before30": 9,
+      "level": 6,
+      "kills10": 1
+    },
+    {
+      "id": "snapdragon",
+      "runs": 9,
+      "firstUpgrade": 21.2,
+      "before30": 9,
+      "level": 6,
+      "kills10": 3
+    },
+    {
+      "id": "lightning",
+      "runs": 9,
+      "firstUpgrade": 21.23,
+      "before30": 9,
+      "level": 6,
+      "kills10": 4
+    },
+    {
+      "id": "laser",
+      "runs": 9,
+      "firstUpgrade": 23.83,
+      "before30": 9,
+      "level": 6,
+      "kills10": 5
+    },
+    {
+      "id": "bamboo",
+      "runs": 9,
+      "firstUpgrade": 22.13,
+      "before30": 9,
+      "level": 6,
+      "kills10": 4
+    },
+    {
+      "id": "coconut",
+      "runs": 9,
+      "firstUpgrade": 26.33,
+      "before30": 7,
+      "level": 6,
+      "kills10": 3
+    },
+    {
+      "id": "iceberg",
+      "runs": 9,
+      "firstUpgrade": 28.28,
+      "before30": 6,
+      "level": 5,
+      "kills10": 1
+    },
+    {
+      "id": "cabbagevolt",
+      "runs": 9,
+      "firstUpgrade": 21.53,
+      "before30": 9,
+      "level": 6,
+      "kills10": 5
+    }
+  ],
+  "viewports": [
+    {
+      "name": "small-320",
+      "w": 320,
+      "h": 568,
+      "scenes": 24,
+      "passed": 24
+    },
+    {
+      "name": "android-360",
+      "w": 360,
+      "h": 640,
+      "scenes": 24,
+      "passed": 24
+    },
+    {
+      "name": "compact-375",
+      "w": 375,
+      "h": 667,
+      "scenes": 24,
+      "passed": 24
+    },
+    {
+      "name": "standard-390",
+      "w": 390,
+      "h": 844,
+      "scenes": 24,
+      "passed": 24
+    },
+    {
+      "name": "standard-393",
+      "w": 393,
+      "h": 852,
+      "scenes": 24,
+      "passed": 24
+    },
+    {
+      "name": "large-412",
+      "w": 412,
+      "h": 915,
+      "scenes": 24,
+      "passed": 24
+    },
+    {
+      "name": "large-430",
+      "w": 430,
+      "h": 932,
+      "scenes": 24,
+      "passed": 24
+    },
+    {
+      "name": "browser-short",
+      "w": 360,
+      "h": 560,
+      "scenes": 24,
+      "passed": 24
+    },
+    {
+      "name": "landscape-667",
+      "w": 667,
+      "h": 375,
+      "scenes": 24,
+      "passed": 24
+    },
+    {
+      "name": "landscape-844",
+      "w": 844,
+      "h": 390,
+      "scenes": 24,
+      "passed": 24
+    },
+    {
+      "name": "safe-portrait",
+      "w": 390,
+      "h": 844,
+      "scenes": 24,
+      "passed": 24
+    },
+    {
+      "name": "safe-landscape",
+      "w": 844,
+      "h": 390,
+      "scenes": 24,
+      "passed": 24
+    }
+  ],
+  "concurrent": [
+    {
+      "name": "normal",
+      "cpuRate": 1,
+      "workP95ms": 2.7,
+      "frameP95ms": 34.2,
+      "samples": 180,
+      "valid": true
+    },
+    {
+      "name": "ceiling",
+      "cpuRate": 1,
+      "workP95ms": 4.1,
+      "frameP95ms": 34.2,
+      "samples": 180,
+      "valid": true
+    },
+    {
+      "name": "extreme",
+      "cpuRate": 1,
+      "workP95ms": 7,
+      "frameP95ms": 34.2,
+      "samples": 180,
+      "valid": true
+    },
+    {
+      "name": "normal",
+      "cpuRate": 4,
+      "workP95ms": 7.1,
+      "frameP95ms": 34.2,
+      "samples": 180,
+      "valid": true
+    },
+    {
+      "name": "ceiling",
+      "cpuRate": 4,
+      "workP95ms": 12.1,
+      "frameP95ms": 34.2,
+      "samples": 180,
+      "valid": true
+    },
+    {
+      "name": "extreme",
+      "cpuRate": 4,
+      "workP95ms": 34,
+      "frameP95ms": 66.9,
+      "samples": 180,
+      "valid": true
+    }
+  ],
+  "retest": [
+    {
+      "name": "normal",
+      "cpuRate": 1,
+      "workP95ms": 2.6,
+      "frameP95ms": 34.2,
+      "samples": 180,
+      "valid": true
+    },
+    {
+      "name": "ceiling",
+      "cpuRate": 1,
+      "workP95ms": 4.4,
+      "frameP95ms": 34.2,
+      "samples": 180,
+      "valid": true
+    },
+    {
+      "name": "extreme",
+      "cpuRate": 1,
+      "workP95ms": 6.1,
+      "frameP95ms": 34.3,
+      "samples": 180,
+      "valid": true
+    },
+    {
+      "name": "normal",
+      "cpuRate": 4,
+      "workP95ms": 4.5,
+      "frameP95ms": 34.3,
+      "samples": 180,
+      "valid": true
+    },
+    {
+      "name": "ceiling",
+      "cpuRate": 4,
+      "workP95ms": 12.2,
+      "frameP95ms": 34.2,
+      "samples": 180,
+      "valid": true
+    },
+    {
+      "name": "extreme",
+      "cpuRate": 4,
+      "workP95ms": 20.4,
+      "frameP95ms": 34.3,
+      "samples": 180,
+      "valid": true
+    }
+  ]
+}

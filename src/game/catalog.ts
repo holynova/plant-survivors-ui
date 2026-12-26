@@ -9,6 +9,6 @@ export const heroIds=Object.keys(heroes) as HeroId[];
 export {activePlants,plantLore} from './plants.ts';
 import {enemyDefinitions} from './enemies.ts';
 export const enemyLore=[...Object.entries(enemyDefinitions).map(([id,d])=>({id,art:d.art,name:d.name,role:d.role,description:d.description})),
-{id:'runner',art:'cone',name:'疾走队长',role:'精英 · 冲锋',description:'第 40 秒登场，锁定方向后冲锋。必掉金币和钻石，用于局外解锁。'},
-{id:'guard',art:'bucket',name:'铁桶统领',role:'精英 · 重甲',description:'第 80 秒和后期登场；重甲减伤，抬手时暴露破绽。必掉金币与钻石。'},
-...Object.entries(bosses).map(([id,b])=>({id,art:id,name:b.name,role:'首领 · '+b.role,description:b.description+' 击败后仍可继续生存，掉落大量金币、钻石和回复果实。'}))];
+{id:'runner',art:'cone',name:'疾走队长',role:'精英 · 冲锋',description:'第 40 秒登场，锁定方向后冲锋。立即获得 8 阳光，刷新一株植物冷却，另掉金币和钻石。'},
+{id:'guard',art:'bucket',name:'铁桶统领',role:'精英 · 重甲',description:'第 80 秒和后期登场；重甲减伤，抬手时暴露破绽。立即获得 8 阳光并刷新冷却，另掉金币与钻石。'},
+...Object.entries(bosses).map(([id,b])=>({id,art:id,name:b.name,role:'首领 · '+b.role,description:b.description+' 击败后立即获得 20 阳光，每局首胜强化已装备植物，后续刷新全队冷却。掉落金币、钻石，可能掉落回复果实。'}))];

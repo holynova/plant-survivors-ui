@@ -17,6 +17,6 @@ if(phase==='after'){
   await p.locator('.forge-guide .back').click();
  }
 }
-await p.goto(url);await p.locator('.loading-screen').waitFor({state:'detached'});await cdp.send('Emulation.setDeviceMetricsOverride',{width:390,height:844,mobile:true,deviceScaleFactor:3});for(const sel of ['.camp-actions .gold','.forge-map .gold','.forge-heroes .gold','.prepare-footer .gold'])await p.locator(sel).click();
+await p.goto(url);await p.locator('.loading-screen').waitFor({state:'detached'});await cdp.send('Emulation.setDeviceMetricsOverride',{width:390,height:844,mobile:true,deviceScaleFactor:3});await p.locator('.camp-actions .gold').click();
 for(const stage of [0,1,2]){await p.evaluate(stage=>{const q=window.__gardenQA,s=q.snapshot();q.fixture({stage,spawn:999,hp:125,hero:'dave',tutorial:{moved:99,collected:true,upgraded:true},time:55,invulnerable:999,eliteWave:99,plants:{},events:[],shots:[],enemies:['zombie','imp','bucket','football'].map((kind,i)=>({kind,id:40+i,hp:999,max:999,boss:false,slow:0,skill:999,speed:0,x:s.x-105+i*63,y:s.y-97+(i%2)*14}))});},stage);await p.waitForTimeout(110);await record('biome-'+stage);}
 }finally{await writeFile(dir+'/ui.json',JSON.stringify(audit));await b?.close();await server.close();await rm(tmp,{recursive:true,force:true});}

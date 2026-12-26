@@ -1,3 +1,5 @@
+import {reactionChange} from './reactions.ts';
+import {buildPower} from './director.ts';
 import {awakeningText} from './awakening.ts';
 import {damageAt,attackPeriod,weaponPower} from './combat-stats.ts';
 import type {Run} from './simulation.ts';
@@ -24,11 +26,38 @@ function upgradeSpecial(id:string,n:number){
  return '';
 }
 
+function withUpgrade(s:Run,id:string){
+ const next={...s,plants:{...s.plants,[id]:(s.plants[id]||0)+1}};
+ if(canEvolve(next))next.evolved=true;
+ return next;
+}
+
+// The shuffled pool has already applied unlocks and slot limits. Only the
+// initial hand is nudged. A reroll remains a way out of a suggested build.
+export function offerReaction(s:Run,pool:string[],hand:string[]){
+ if(s.level<8||(s.level-8)%3!==0||hand.length<3)return;
+ const improves=(id:string)=>reactionChange(s,withUpgrade(s,id)).length>0;
+ if(hand.some(improves))return;
+ const partner=pool.find(improves);
+ if(partner)hand[hand.findIndex(id=>id!==s.starter)]=partner;
+}
+
+// Compare this hand only. Never consume RNG or overwrite the evolution labels.
+export function suggestUpgrade(s:Run){
+ if(s.hp<=s.maxHp*.35&&s.choices.includes('walnut'))return {id:'walnut',label:'应急回血'};
+ const base=buildPower(s).dps;
+ let best=base*1.08,id='';
+ for(const candidate of s.choices){
+  const power=buildPower(withUpgrade(s,candidate)).dps;
+  if(power>best){id=candidate;best=power;}
+ }
+ return id?{id,label:'火力优选'}:null;
+}
+
 export function upgradePreview(s:Run,id:string){
  const n=s.plants[id]||0,p=plants[id],recipe=evolutionRecipe(s.starter);
- const next={...s,plants:{...s.plants,[id]:n+1}};
- const evolves=canEvolve(next);
- if(evolves)next.evolved=true;
+ const next=withUpgrade(s,id);
+ const evolves=!s.evolved&&next.evolved;
  const partner=!s.evolved&&!s.plants.bag&&!s.plants[recipe.partner]&&(id==='bag'||id===recipe.partner);
  const badge=evolves?'立即进化':partner?'进化搭档':id===s.starter?'主武器':'';
  const damage=(run:Run,kind:string)=>Math.round(damageAt(kind,run.plants[kind])*weaponPower(run,kind));
@@ -58,6 +87,8 @@ export function upgradePreview(s:Run,id:string){
   secondary=conciseStats(s.starter);
   detail.push(summary,...stats(s.starter));
  }
- return {summary,secondary,badge,detail:[...new Set(detail.filter(Boolean))].join(' · ')};
+ const changes=reactionChange(s,next);
+ detail.push(...changes);
+ return {summary,secondary,badge,changes,detail:[...new Set(detail.filter(Boolean))].join(' · ')};
 }
 export function upgradeBenefit(s:Run,id:string){return upgradePreview(s,id).detail;}

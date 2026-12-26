@@ -21,7 +21,7 @@ try {
   await page.goto(url,{waitUntil:'domcontentloaded'});await page.locator('.forge-loading-backdrop').waitFor();
   for(const scene of ['loading','camp','battle']){
     if(scene==='camp'){release();await page.locator('.loading-screen').waitFor({state:'detached'});}
-    if(scene==='battle'){for(const sel of ['.camp-actions .gold','.forge-map .gold','.forge-heroes .gold','.prepare-footer .gold'])await page.locator(sel).click();}
+    if(scene==='battle'){await page.locator('.camp-actions .gold').click();}
     for(const cfg of phoneCases){
       await page.setViewportSize({width:cfg.w,height:cfg.h});await page.evaluate(safe=>['top','right','bottom','left'].forEach((s,i)=>document.documentElement.style.setProperty('--safe-'+s,safe[i]+'px')),cfg.safe||[0,0,0,0]);
       await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));

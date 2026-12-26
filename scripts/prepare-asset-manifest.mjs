@@ -10,7 +10,7 @@ async function writeGenerated(path,text){try{if(await readFile(path,'utf8')===te
 const animations=['dave','flora','rusty','zombie','cone','bucket',...bossIds,...newEnemyIds];
 const characters=['dave','flora','rusty','zombie','cone','bucket',...bossIds,...newEnemyIds];
 const css=await readFile(new URL('../src/prototype.css',import.meta.url),'utf8');
-const cssIds=[...css.matchAll(/assets\/game\/(?:release\/)?([\w-]+)\.(?:png|webp)/g)].map(m=>m[1]);
+const cssIds=[...css.matchAll(/assets\/game\/(?:release\/)?([\w-]+)\.(?:png|webp)/g)].map(m=>m[1]).filter(id=>!id.startsWith('forge-'));
 const ids=[...new Set([...plantIds.filter(id=>id!=='bag'),'bag-v2','gatling','sun','logo-trim','seed-v2','crystal-v2','chest-v2',...cssIds])];
 await mkdir(new URL('release/',root),{recursive:true});
 const manifest=[];
@@ -26,4 +26,10 @@ await writeGenerated(new URL('../src/game/asset-manifest.json',import.meta.url),
 const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));await writeGenerated(new URL('../src/game/version.ts',import.meta.url),`// Generated from package.json.\nexport const versionLabel=${JSON.stringify('v'+pkg.version)};\n`);
 console.log(`Runtime images: ${manifest.length}, ${(manifest.reduce((n,m)=>n+m.bytes,0)/1048576).toFixed(2)} MiB`);
 
-const audioWeights={};for(const f of await readdir(new URL('audio/',root)))if(f.endsWith('.wav'))audioWeights[f.replace('.wav','')]=(await stat(new URL('audio/'+f,root))).size;const audioBytes=Object.values(audioWeights).reduce((a,b)=>a+b,0);await writeGenerated(new URL('../src/game/audio-manifest.ts',import.meta.url),`// Generated from shipped audio.\nexport const audioWeights:Record<string,number>=${JSON.stringify(audioWeights)};\nexport const audioBytes=${audioBytes};\n`);
+const audioWeights={};
+for(const file of (await readdir(new URL('audio/',root))).sort()){
+ if(!/\.(wav|mp3)$/.test(file))continue;
+ audioWeights[file]=(await stat(new URL('audio/'+file,root))).size;
+}
+const audioBytes=Object.values(audioWeights).reduce((a,b)=>a+b,0);
+await writeGenerated(new URL('../src/game/audio-manifest.ts',import.meta.url),`// Generated from shipped audio.\nexport const audioWeights:Record<string,number>=${JSON.stringify(audioWeights)};\nexport const audioBytes=${audioBytes};\n`);

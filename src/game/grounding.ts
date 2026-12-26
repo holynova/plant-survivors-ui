@@ -1,8 +1,9 @@
+import {pickupSize} from './art-scale.ts';
 import metadata from './orchard-anchors.json' with {type:'json'};
 import type {Prop} from './scenery';
 /** The opaque base, not the texture center, is the shared world-space sort point. */
 export function propPlacement(p:Prop){const m=metadata[p.index];return {left:p.x-p.size/2,top:p.y-p.size*m.anchor,size:p.size,footY:p.y,shadowWidth:p.size*m.width*.44};}
-export function lootPlacement(kind:string,x:number,y:number,age:number,reduced=false){const size=kind==='heal'?24:kind==='sun'?16:20,lift=!reduced&&age>=0&&age<.32?Math.sin(age/.32*Math.PI)*9:0;return {left:x-size/2,top:y-size*(60/64)-lift,size,footY:y,lift,shadowWidth:size*.34};}
+export function lootPlacement(kind:string,x:number,y:number,age:number,reduced=false){const size=pickupSize[kind]??pickupSize.coin,lift=!reduced&&age>=0&&age<.32?Math.sin(age/.32*Math.PI)*9:0;return {left:x-size/2,top:y-size*(60/64)-lift,size,footY:y,lift,shadowWidth:size*.34};}
 const shadows=new Map<number,HTMLCanvasElement>();
 /** Prebaked soft AO, reused per biome; no per-object blur or dynamic lights. */
 export function contactShadow(c:CanvasRenderingContext2D,x:number,y:number,w:number,stage=0,strength=1){let im=shadows.get(stage);if(!im){im=document.createElement('canvas');im.width=96;im.height=32;const g=im.getContext('2d')!;g.scale(1,1/3);const fade=g.createRadialGradient(48,48,0,48,48,48);const rgb=stage===2?'53,30,21':stage===1?'12,30,29':'24,43,17';fade.addColorStop(0,`rgba(${rgb},.48)`);fade.addColorStop(.45,`rgba(${rgb},.25)`);fade.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=fade;g.fillRect(0,0,96,96);shadows.set(stage,im)}const alpha=c.globalAlpha;c.globalAlpha=alpha*strength;c.drawImage(im,x-w,y-w*.22,w*2,w*.44);c.globalAlpha=alpha;}
